@@ -1,0 +1,3 @@
+Verdict: the bytes of ch07_till are verified.
+250
+exit status 0

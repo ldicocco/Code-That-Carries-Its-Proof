@@ -361,6 +361,7 @@ class Case:
 
 
 VERIFIED = {
+    "ch07_verus_view": Case("verus view.rs", True, ("4 verified, 0 errors",)),
     "ch17_kani_split_into": Case("kani split_into_is_fair", True, ("SUCCESSFUL",)),
     "ch17_kani_naive_into": Case("kani naive_into_is_fair", False, ("no cent is lost",)),
     "ch17_kani_bound_too_small": Case("kani bound_too_small", False, ("unwinding assertion",)),
@@ -428,6 +429,19 @@ CRATES = {
     "ch02_rust": Case("verify ch02_rust", True, ("Verdict", "exit status 0")),
     "ch02_moved": Case("verify ch02_moved", True, ("Verdict", "nobody to pay")),
     "ch02_unchecked": Case("prove refused/ch02_unchecked", False, ("goal divide-share-requires",)),
+    "ch07_average": Case("verify ch07_average", True, ("Verdict", "150")),
+    "ch07_average_refused": Case("prove refused/ch07_average", False, ("goal overflow_add-result",)),
+    "ch07_borrows": Case("verify ch07_borrows", True, ("Verdict", "true")),
+    "ch07_last": Case("verify ch07_last", True, ("Verdict", "[334, 333, 433]")),
+    "ch07_end": Case("prove refused/ch07_end", False, ("goal returns", "end-value")),
+    "ch07_future": Case("prove refused/ch07_future", False, ("can't read a parameter's `new`",)),
+    "ch07_till": Case("verify ch07_till", True, ("Verdict", "250")),
+    "ch07_fields": Case("prove refused/ch07_fields", False, ("goal returns",)),
+    "ch07_two_tills": Case("verify ch07_two_tills", True, ("Verdict", "200")),
+    "ch07_count": Case("prove refused/ch07_count", False, ("goal returns",)),
+    "ch07_compare": Case("prove refused/ch07_compare", False, ("projects from a record",)),
+    "ch07_buffers": Case("verify ch07_buffers", True, ("Verdict", "0 and 1000")),
+    "ch07_cells": Case("verify ch07_cells", True, ("Verdict", "2")),
     "ch12_operations": Case("verify /work/rattle/rattle/tests/programs/operations", True,
                             ("Verdict", "exit status 7")),
     "ch16_split": Case("prove ch16_split", True),

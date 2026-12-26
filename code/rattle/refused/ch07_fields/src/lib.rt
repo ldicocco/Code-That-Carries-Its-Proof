@@ -1,0 +1,28 @@
+//! Chapter 7: a till without a model of its own, and a contract that forgets a field.
+
+// ANCHOR: fields
+#[derive(Drop)]
+pub struct Till {
+    cents: u32,
+    euros: u32,
+}
+
+impl Till {
+    #[total]
+    pub fn put_euro(&mut self)
+        requires { self.old.euros + 1 < 2 ^ 32 }
+        ensures { self.new.euros ≡ self.old.euros + 1 }
+    {
+        self.euros += 1;
+    }
+}
+
+#[total]
+pub fn cents_of_seven() -> u32
+    ensures { result ≡ 7 }
+{
+    let mut till = Till { cents: 7, euros: 0 };
+    till.put_euro();
+    till.cents
+}
+// ANCHOR_END: fields

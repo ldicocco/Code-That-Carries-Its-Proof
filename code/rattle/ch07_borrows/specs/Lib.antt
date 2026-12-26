@@ -1,0 +1,12 @@
+from Prim.Native.Nat use ℕ, ◌<◌, ◌≤◌
+from RattleOwnership.References use MutValue
+from std.Logic use ◌⊎◌
+from std.Path use ◌≡◌
+
+-- ANCHOR: lends
+-- `lent` is one of the two, and the other one stays as it is.
+abbrev pub LendsLarger : (x y lent : MutValue ℕ) → Type 0
+LendsLarger x y lent =
+    ((x.old < y.old) × (lent.old ≡ y.old) × (y.new ≡ lent.new) × (x.new ≡ x.old))
+    ⊎ ((y.old ≤ x.old) × (lent.old ≡ x.old) × (x.new ≡ lent.new) × (y.new ≡ y.old))
+-- ANCHOR_END: lends

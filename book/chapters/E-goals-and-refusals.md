@@ -6,8 +6,8 @@ context. This appendix shows how they are built, so that you find the one line t
 matters. All AnTT messages here are captured from the files in `code/antt/messages`.
 
 > [!NOTE]
-> **Draft.** The section on Rattle has captured goals from the crates of Chapters 2 and 16. Those about
-> borrows, unsafe code and calls that may panic will follow with Chapters 7 to 11 and 13.
+> **Draft.** The section on Rattle has captured goals from the crates of Chapters 2, 7 and 16. Those
+> about unsafe code and calls that may panic will follow with Chapters 8 to 11 and 13.
 
 ## The parts of a goal
 
@@ -210,6 +210,33 @@ error: `add_tip` has goals that its tactic doesn't prove
 A counterexample comes from the tactic, and nobody has checked it. If you find it possible, the code,
 the contract or an invariant is wrong. If it cannot happen, a fact is missing among those above the
 goal. A message without values, such as that for `ch16_no_limit`, decides nothing.
+
+Above the goal, some names come back again and again. They tell where a fact comes from:
+
+| Name | What it is |
+|---|---|
+| `args`, `requires` | the arguments, and what the contract says about them |
+| `ranges` | what is left of the types of numbers: `args.x < 2 ^ 8` |
+| `f` | the result of a call to `f`, and what `f` ensures |
+| `borrow-f` | what was lent to `f`, with the value `new` that it will have when the borrow ends |
+| `end-x` | what became known when `x` was given back |
+| `fields_of-x` | the fields of a value whose type has a model, and the equation `is` between them and the model |
+
+This is Chapter 7's function that overwrites a share instead of adding to it. `end-value` shows what the
+program wrote:
+
+```text
+borrow-last : { new : List ℕ; length : length borrow-last.new ≡ length args.shares.old; }
+end-value : last.result.new ≡ args.tip
+end-shares : args.shares.new ≡ borrow-last.new
+```
+
+Two refusals come from the front end, before there are any goals:
+
+| Message | What it means |
+|---|---|
+| "this kind of clause can't read a parameter's `new`" | a `requires` speaks about the value after the call |
+| "`.cents` projects from a record, but this has type …" | a clause, or a derived impl, names a field of a type whose model has no such field |
 
 Three causes account for most of the goals that stay open:
 

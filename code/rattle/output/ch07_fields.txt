@@ -1,0 +1,23 @@
+error: `cents_of_seven` has goals that its tactic doesn't prove
+  --> refused/ch07_fields/src/lib.rt:21:1
+   |
+21 | pub fn cents_of_seven() -> u32
+   | ^
+      this-call : ThisCall
+      borrow-put_euro : { new : Till-Value; }
+      put_euro : { result : ⊤; ensures : { value : ⟦self.new.euros ≡ self.old.euros + 1⟧ where self = { old = { cents = 7; euros = 0; }; new = borrow-put_euro.new; }; }; }
+      ranges-returned-till : { till-cents : borrow-put_euro.new.cents < (2 ^ 32); till-euros : borrow-put_euro.new.euros < (2 ^ 32); }
+    goal returns, line 26 : ⟦result ≡ 7⟧ where result = borrow-put_euro.new.cents
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- The hypotheses hold, and the goal fails, where it asks for `Rattle.ch07_fields.contracts.cents_of_seven-ensures-as-written {𝓁} record {} known.this-call known.borrow-put_euro.new.cents`
+      -- at `known.borrow-put_euro.new.cents` = `8`, `known.borrow-put_euro.new.euros` = `1`
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.ch07_fields.crate.needs use cents_of_seven-returns-goal
+      pub cents_of_seven-returns {𝓁} : cents_of_seven-returns-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      cents_of_seven-returns known = grind_qf
+
+found 1 error

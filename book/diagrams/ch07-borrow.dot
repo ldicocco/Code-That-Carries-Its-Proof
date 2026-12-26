@@ -1,0 +1,19 @@
+digraph G {
+  graph [bgcolor="white", fontname="Helvetica", fontsize=11, pad=0.2, nodesep=0.55, ranksep=0.5];
+  node  [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11,
+         color="#475569", fillcolor="#f1f5f9", penwidth=1.2, margin="0.12,0.07"];
+  edge  [color="#475569", fontname="Helvetica", fontsize=10, arrowsize=0.7];
+  so [label="shares.old\n[334, 333, 333]", fillcolor="#dbeafe", color="#1d4ed8"];
+  gap [label="lent: nobody\ncan look at shares", style="dashed,rounded", fillcolor="white"];
+  sn [label="shares.new\n[334, 333, 433]", fillcolor="#dbeafe", color="#1d4ed8"];
+  ro [label="result.old\n333", fillcolor="#dcfce7", color="#15803d"];
+  w  [label="+= 100", shape=ellipse, fillcolor="white"];
+  rn [label="result.new\n433", fillcolor="#dcfce7", color="#15803d"];
+  { rank=same; so; gap; sn; }
+  { rank=same; ro; w; rn; }
+  so -> gap [arrowhead=none]; gap -> sn;
+  ro -> w [arrowhead=none]; w -> rn;
+  so -> ro [label="  last returns"];
+  gap -> w [style=invis];
+  sn -> rn [dir=back, label="  the borrow ends"];
+}

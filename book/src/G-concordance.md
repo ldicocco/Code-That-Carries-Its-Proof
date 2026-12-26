@@ -15,7 +15,7 @@ where the long version is.
 | 4 AnTT for Lean Readers | 2 Lean 4 for Rust Programmers | the language that this chapter compares with |
 | 5 Types That Mention Values | 30 Dependent Types | Π and Σ, `Vect`, `Fin`, universes, const generics |
 | 6 Equality and Computation | 30; 7 for reduction | β-reduction, confluence |
-| 7 Values and Their Models | 31; 26 for references | functional models of mutation |
+| 7 Values and Their Models | 31; 26 for references | a Lean model that a Rust program is tested against; regions and permissions |
 | 8 Contracts and Operators | 31 | `requires` and `ensures` as hypotheses and conclusions |
 | 9 Invariants, Ghosts and Laws | 14, 25, 30 | dictionaries, typestate, refinement types |
 | 10 Linear by Default | 6, 21 to 25 | structural rules, linear logic, the affine calculus and its safety proof |

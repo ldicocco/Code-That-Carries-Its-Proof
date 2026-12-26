@@ -1,0 +1,4 @@
+Verdict: the bytes of ch07_average are verified.
+150
+0
+exit status 0

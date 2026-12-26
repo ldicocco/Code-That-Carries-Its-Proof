@@ -1,0 +1,4 @@
+Verdict: the bytes of ch07_two_tills are verified.
+200
+200
+exit status 0

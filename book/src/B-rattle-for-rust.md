@@ -6,7 +6,7 @@ Rattle's guide and reference at the book's pin. Chapters 2 and 7 to 13 explain t
 
 > [!NOTE]
 > **Draft.** The tables follow Rattle's documentation. Those about crates, contracts and operators have
-> been tried in Chapters 2 and 16. The others wait for Chapters 7 to 11 and 13.
+> been tried in Chapters 2, 7 and 16. The others wait for Chapters 8 to 11 and 13.
 
 ## Two dialects
 
@@ -89,7 +89,23 @@ What a contract sees of a value is its **model**:
 | `Vec<T>`, `&[T]` | a list | `length v`, `v ++ w` |
 | `&T` | what it points to | `x.now` |
 | `&mut T` | before the call, and when the borrow ends | `x.old`, `x.new` |
-| your type | its fields, or what its `impl Model` says | `p.price`, or `p` |
+| `Cell<T>`, `RefCell<T>`, `Mutex<T>`, atomics | nothing about the contents | |
+| a struct or an enum of yours | its fields, or what its `impl Model` says | `p.price`, or `p` |
+
+`≡` compares models. So two cells are always equal in a contract, whatever they hold (Chapter 7).
+
+A model of your own gives the type of the value, and then one function for a struct, or one for each
+variant of an enum:
+
+```rattle
+{{#include ../../code/rattle/ch07_till/src/till.rt:type}}
+```
+
+A trait can leave the definition to each `impl`, with a ghost member that its contracts use:
+
+```rattle
+{{#include ../../code/rattle/ch07_two_tills/src/main.rt:trait}}
+```
 
 In `ensures`, the return value is `result`. The prefix `specs.` leads to the crate's
 definitions, `types.` to what the compiler generates for your types and constants.

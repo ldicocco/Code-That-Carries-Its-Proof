@@ -1,0 +1,4 @@
+Verdict: the bytes of ch07_borrows are verified.
+1100
+true
+exit status 0

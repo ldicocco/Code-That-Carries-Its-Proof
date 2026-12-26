@@ -1,0 +1,15 @@
+//! Chapter 7: two buffers that no contract can tell apart.
+
+// ANCHOR: buffers
+pub fn buffers() -> (Vec<u8>, Vec<u8>)
+    ensures { result.0 ≡ result.1 }
+{
+    (Vec::new(), Vec::with_capacity(1000))
+}
+// ANCHOR_END: buffers
+
+#[unconfined]
+fn main() {
+    let (small, large) = buffers();
+    println!("{} and {}", small.capacity(), large.capacity());
+}

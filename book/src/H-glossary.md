@@ -3,6 +3,9 @@
 
 Terms as this book uses them, with the chapter that introduces each.
 
+**Abstraction function.** The function from a program's data to the mathematical value that they stand
+for. In Rattle it is what an `impl Model` defines. (Chapter 7)
+
 **Affine.** A value that may be used at most once. Rust's types are affine unless they are
 `Copy`. In Rattle, a type is affine if it implements `Drop`. (Chapter 10)
 
@@ -66,6 +69,8 @@ theorems are proved. Aeneas extracts Lean from Rust. (Chapter 17)
 **Family.** A function from values to types, such as `Vect A`, which takes a length to the type
 of the lists of that length. A predicate is a family too. (Chapter 5)
 
+**Frame condition.** A clause that says what a function leaves as it is. (Chapter 7)
+
 **Frame rule.** The rule of separation logic by which a proof about some memory stays valid
 in the presence of any other memory. (Chapter 12)
 
@@ -115,7 +120,7 @@ which shows that it ends. Also called a variant. (Chapter 11)
 which Rattle's proofs speak. Rattle's is similar to rustc's. (Chapter 18)
 
 **Model.** The mathematical value that stands for a program's value in statements: a natural
-number for a `u8`, a list for a `Vec`. (Chapter 7)
+number for a `u8`, a list for a `Vec`. Contracts see it and nothing else. (Chapter 7)
 
 **Mutant.** A program with a mistake put in on purpose, to see whether the tests or the contract
 notice. (Chapter 19)
@@ -141,7 +146,7 @@ checks before running it. (Chapter 1)
 it by definition for `Prop`. (Chapters 3 and 14)
 
 **Prophecy.** A name for a value that will be known only later, such as what a `&mut` will hold when
-its borrow ends. (Chapter 17)
+its borrow ends. (Chapters 7 and 17)
 
 **Proposition.** A statement that may or may not hold, read as the type of its evidence.
 (Chapter 3)
@@ -209,3 +214,5 @@ has it as a theorem that computes. (Chapter 14)
 **Verdict.** What a checker says about a program or a library: accepted, refused, or not
 decided within the limits. In Rattle also the last step of a build, which joins the theorems of all
 crates and covers the bytes of the executable. (Chapter 2)
+
+**View.** What Verus and Creusot call a model. (Chapters 7 and 17)

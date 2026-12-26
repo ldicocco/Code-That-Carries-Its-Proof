@@ -103,7 +103,8 @@ How the verifiers of Chapter 17 and Rattle write the same things about a paramet
 | what they get | `ensures { … }` | `ensures` | `#[ensures(…)]` | `f x ⦃ r => … ⦄` |
 | the value before | `x.old` | `old(x)` | `*x` | the argument |
 | the value when the borrow ends | `x.new` | `final(x)` | `^x` | the result |
-| the mathematical model | a type's `Model` | `x@` | `x@` | `x.val` |
+| the mathematical model | `x` itself, by its type's `Model` | `x@`, by `View` | `x@`, by `View` | `x.val` |
+| equality of | models | values, or models with `@` | values, or models with `@` | values |
 | a loop | in `proofs/Invariants.antt` | `invariant`, `decreases` | `#[invariant]`, `#[variant]` | `loop.spec_decr_nat` |
 | a lemma | a term in AnTT | `proof fn` | `#[logic] fn` | `theorem` |
 | an old state, for the proof | a ghost | `let ghost` | `snapshot!` | not needed |

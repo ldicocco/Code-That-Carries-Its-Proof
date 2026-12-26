@@ -1,0 +1,30 @@
+//! Chapter 7: the tip replaces the last share, and the end of a borrow says so.
+
+ghost { from Rattle.core.specs.Sequences.Slice use HasAt, set };
+ghost { from native.List use get_or };
+
+// ANCHOR: last
+#[total]
+pub fn last(shares: &mut [u32]) -> &mut u32
+    requires { 0 < length shares.old }
+    ensures value { HasAt shares.old (length shares.old - 1) result.old }
+    ensures writes_back { shares.new ≡ set shares.old (length shares.old - 1) result.new }
+{
+    let end = shares.len() - 1;
+    &mut shares[end]
+}
+// ANCHOR_END: last
+
+// ANCHOR: tip
+#[total]
+pub fn tip_from_last(shares: &mut [u32], tip: u32)
+    requires { 0 < length shares.old }
+    requires { get_or shares.old (length shares.old - 1) 0 + tip < 2 ^ 32 }
+    ensures {
+        shares.new ≡ set shares.old (length shares.old - 1)
+            (get_or shares.old (length shares.old - 1) 0 + tip)
+    }
+{
+    *last(shares) = tip;
+}
+// ANCHOR_END: tip

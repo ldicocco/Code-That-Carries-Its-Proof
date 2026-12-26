@@ -1,0 +1,39 @@
+//! Chapter 7: a till that counts its coins.
+use crate::Till;
+use std::marker::Model;
+
+// ANCHOR: coins
+#[derive(Drop)]
+pub struct Coins {
+    cents: u32,
+    euros: u32,
+}
+
+impl Model for Coins {
+    ghost Value = { ℕ };
+    ghost Coins = { λ cents euros. cents + 100 * euros };
+}
+// ANCHOR_END: coins
+
+impl Coins {
+    #[total]
+    pub fn new() -> Coins
+        ensures { result ≡ 0 }
+    {
+        Coins { cents: 0, euros: 0 }
+    }
+}
+
+impl Till for Coins {
+    ghost amount = { λ till. till };
+
+    #[total]
+    fn put_euro(&mut self) {
+        self.euros += 1;
+    }
+
+    #[total]
+    fn total(&self) -> u32 {
+        self.cents + 100 * self.euros
+    }
+}

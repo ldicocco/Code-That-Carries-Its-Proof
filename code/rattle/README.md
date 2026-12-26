@@ -19,6 +19,19 @@ goal. `output/` has what the compiler printed, written by the harness.
 | `refused/ch02_tip` | 2 | the sum may not fit; the harness also runs it without proofs |
 | `refused/ch02_index` | 2 | an index may be out of bounds; without proofs it reads past the slice |
 | `refused/ch02_unchecked` | 2 | Rust code that does not check what the contract requires |
+| `ch07_average` | 7 | clauses calculate without an upper end, and stop at zero below |
+| `ch07_borrows` | 7 | `old`, `new` and `now`; a function that lends one of two places |
+| `ch07_last` | 7 | a function that lends a place of a slice, and its caller |
+| `ch07_till` | 7 | a type with a model; a method whose effect the model does not show |
+| `ch07_two_tills` | 7 | two types with one model behind a trait, and a generic client |
+| `ch07_buffers` | 7 | two vectors that differ only in capacity are equal |
+| `ch07_cells` | 7 | verified and wrong: a contract sees nothing inside a `Cell` |
+| `refused/ch07_average` | 7 | the same formula in the clause and in the code: the sum may not fit |
+| `refused/ch07_end` | 7 | `=` instead of `+=` through a lent place; what is known when a borrow ends |
+| `refused/ch07_future` | 7 | a `requires` that reads `new` |
+| `refused/ch07_fields` | 7 | no model, and a contract that forgets a field |
+| `refused/ch07_count` | 7 | a question that the model cannot answer |
+| `refused/ch07_compare` | 7 | a derived `==` that would see more than the model |
 | `ch16_split` | 16 | the bill, split in place; its contract uses `Fair` from `code/antt/src/Ch16.antt` |
 | `ch16_bill` | 16 | a program that calls it |
 | `refused/ch16_naive` | 16 | the remainder is lost: the goal `fair` stays open |

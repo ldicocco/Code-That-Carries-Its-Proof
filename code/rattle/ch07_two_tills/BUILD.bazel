@@ -1,0 +1,6 @@
+load("@rattle//bazel:rules.bzl", "rattle_binary")
+
+rattle_binary(
+    name = "ch07_two_tills",
+    deps = ["@rattle//library/std"],
+)

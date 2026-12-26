@@ -1,0 +1,38 @@
+//! Chapter 7: a till that knows only how much there is.
+use crate::Till;
+use std::marker::Model;
+
+// ANCHOR: plain
+#[derive(Drop)]
+pub struct Plain {
+    total: u32,
+}
+
+impl Model for Plain {
+    ghost Value = { ℕ };
+    ghost Plain = { λ total. total };
+}
+// ANCHOR_END: plain
+
+impl Plain {
+    #[total]
+    pub fn new() -> Plain
+        ensures { result ≡ 0 }
+    {
+        Plain { total: 0 }
+    }
+}
+
+impl Till for Plain {
+    ghost amount = { λ till. till };
+
+    #[total]
+    fn put_euro(&mut self) {
+        self.total += 100;
+    }
+
+    #[total]
+    fn total(&self) -> u32 {
+        self.total
+    }
+}

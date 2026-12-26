@@ -1,0 +1,68 @@
+//! Chapter 7: a till that counts two kinds of coins.
+use std::marker::Model;
+
+// ANCHOR: type
+#[derive(Drop)]
+pub struct Till {
+    cents: u32,
+    euros: u32,
+}
+
+impl Model for Till {
+    ghost Value = { ℕ };
+    ghost Till = { λ cents euros. cents + 100 * euros };
+}
+// ANCHOR_END: type
+
+// ANCHOR: methods
+impl Till {
+    #[total]
+    pub fn new() -> Till
+        ensures { result ≡ 0 }
+    {
+        Till { cents: 0, euros: 0 }
+    }
+
+    #[total]
+    pub fn put_euro(&mut self)
+        requires { self.old + 100 < 2 ^ 32 }
+        ensures { self.new ≡ self.old + 100 }
+    {
+        self.euros += 1;
+    }
+
+    #[total]
+    pub fn put_cents(&mut self, count: u32)
+        requires { self.old + count < 2 ^ 32 }
+        ensures { self.new ≡ self.old + count }
+    {
+        self.cents += count;
+    }
+
+    #[total]
+    pub fn amount(&self) -> u32
+        requires { self.now < 2 ^ 32 }
+        ensures { result ≡ self.now }
+    {
+        self.cents + 100 * self.euros
+    }
+}
+// ANCHOR_END: methods
+
+// ANCHOR: change
+impl Till {
+    /// Takes a hundred cents out and puts a euro in.
+    #[total]
+    pub fn change(&mut self) -> bool
+        requires { self.old < 2 ^ 32 }
+        ensures { self.new ≡ self.old }
+    {
+        if self.cents < 100 {
+            return false;
+        }
+        self.cents -= 100;
+        self.euros += 1;
+        true
+    }
+}
+// ANCHOR_END: change

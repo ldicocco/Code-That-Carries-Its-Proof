@@ -1,0 +1,25 @@
+//! Chapter 7: arithmetic in a clause has no upper end, and arithmetic in the code has.
+
+// ANCHOR: average
+#[total]
+pub fn average(x: u8, y: u8) -> u8
+    ensures { result ≡ (x + y) / 2 }
+{
+    ((x as u16 + y as u16) / 2) as u8
+}
+// ANCHOR_END: average
+
+// ANCHOR: discount
+#[total]
+pub fn after_discount(price: u32, discount: u32) -> u32
+    ensures { result ≡ price - discount }
+{
+    if discount < price { price - discount } else { 0 }
+}
+// ANCHOR_END: discount
+
+#[unconfined]
+fn main() {
+    println!("{}", average(200, 100));
+    println!("{}", after_discount(300, 500));
+}

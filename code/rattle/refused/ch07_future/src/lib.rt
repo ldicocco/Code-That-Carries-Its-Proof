@@ -1,0 +1,10 @@
+//! Chapter 7: a promise that is needed before anybody can keep it.
+
+// ANCHOR: future
+#[total]
+pub fn set_to_five(place: &mut u32)
+    requires { place.new ≡ 5 }
+    ensures { place.new ≡ 5 }
+{
+}
+// ANCHOR_END: future

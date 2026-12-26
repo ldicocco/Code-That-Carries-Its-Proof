@@ -1,0 +1,7 @@
+error: this kind of clause can't read a parameter's `new`; its value at the call is `old`
+ --> refused/ch07_future/src/lib.rt:5:1
+  |
+5 | pub fn set_to_five(place: &mut u32)
+  | ^
+
+found 1 error

@@ -1,0 +1,13 @@
+error: `.cents` projects from a record, but this has type `Till-Value`
+ --> refused/ch07_compare/src/lib.rt:6:1
+  |
+6 | pub struct Till {
+  | ^
+
+error: `.euros` projects from a record, but this has type `Till-Value`
+ --> refused/ch07_compare/src/lib.rt:6:1
+  |
+6 | pub struct Till {
+  | ^
+
+found 2 errors

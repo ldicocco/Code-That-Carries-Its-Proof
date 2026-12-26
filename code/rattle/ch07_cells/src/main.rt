@@ -1,0 +1,16 @@
+//! Chapter 7: a verified function that returns the wrong cell.
+use std::cell::Cell;
+
+// ANCHOR: first
+#[total]
+pub fn first(one: Cell<u32>, two: Cell<u32>) -> Cell<u32>
+    ensures { result ≡ one }
+{
+    two
+}
+// ANCHOR_END: first
+
+#[unconfined]
+fn main() {
+    println!("{}", first(Cell::new(1), Cell::new(2)).get());
+}

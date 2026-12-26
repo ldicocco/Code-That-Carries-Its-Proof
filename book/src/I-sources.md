@@ -112,6 +112,11 @@ most likely to want:
 ## Logic of programs
 
 - C. A. R. Hoare, *An Axiomatic Basis for Computer Programming*, 1969.
+- C. A. R. Hoare, *Proof of Correctness of Data Representations*, Acta Informatica 1, 1972,
+  <https://doi.org/10.1007/BF00289507>. Models of data types, called abstraction functions.
+- Martín Abadi and Leslie Lamport, *The Existence of Refinement Mappings*, Theoretical Computer Science
+  82(2), 1991, and LICS 1988 before. Prophecy variables. The sentence in Chapter 7 is from Lamport's
+  remarks on his papers, <https://lamport.azurewebsites.net/pubs/pubs.html>.
 - Edsger W. Dijkstra, *Guarded Commands, Nondeterminacy and Formal Derivation of Programs*,
   1975. Weakest preconditions.
 - Peter O'Hearn, John Reynolds and Hongseok Yang, *Local Reasoning about Programs that Alter Data
@@ -143,7 +148,8 @@ most likely to want:
 - Creusot 0.16.0, <https://github.com/creusot-rs/creusot>, and the chapter on mutable borrows in its
   guide, which is part of the repository.
 - Yusuke Matsushita, Takeshi Tsukada and Naoki Kobayashi, *RustHorn: CHC-based Verification for Rust
-  Programs*, 2020, <https://arxiv.org/abs/2002.09002>. A `&mut` as a pair of values.
+  Programs*, ESOP 2020, <https://arxiv.org/abs/2002.09002>. A `&mut` as a pair of values. Its example
+  `inc_max` is `differ` in Chapter 7.
 - Yusuke Matsushita, Xavier Denis, Jacques-Henri Jourdan and Derek Dreyer, *RustHornBelt*, PLDI 2022.
 - Aeneas, build of 26 December 2026, <https://github.com/AeneasVerif/aeneas>. The README lists what it
   does not translate yet.

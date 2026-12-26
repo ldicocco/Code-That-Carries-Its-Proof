@@ -1,0 +1,40 @@
+//! Chapter 7: what a contract says about references.
+
+// ANCHOR: add_tip
+#[total]
+pub fn add_tip(bill: &mut u32, tip: &u32)
+    requires { bill.old + tip.now < 2 ^ 32 }
+    ensures { bill.new ≡ bill.old + tip.now }
+{
+    *bill += *tip;
+}
+// ANCHOR_END: add_tip
+
+// ANCHOR: larger_mut
+/// Lends the larger of the two numbers.
+#[total]
+pub fn larger_mut<'a>(x: &'a mut u32, y: &'a mut u32) -> &'a mut u32
+    ensures { specs.LendsLarger x y result }
+{
+    if *x < *y { y } else { x }
+}
+// ANCHOR_END: larger_mut
+
+// ANCHOR: differ
+#[total]
+pub fn differ(mut x: u32, mut y: u32) -> bool
+    requires { (x < 2 ^ 31) × (y < 2 ^ 31) }
+    ensures { result ≡ true }
+{
+    *larger_mut(&mut x, &mut y) += 1;
+    x != y
+}
+// ANCHOR_END: differ
+
+#[unconfined]
+fn main() {
+    let mut bill = 1000;
+    add_tip(&mut bill, &100);
+    println!("{bill}");
+    println!("{}", differ(7, 7));
+}

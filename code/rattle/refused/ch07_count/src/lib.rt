@@ -1,0 +1,25 @@
+//! Chapter 7: a question that the model cannot answer.
+use std::marker::Model;
+
+#[derive(Drop)]
+pub struct Till {
+    cents: u32,
+    euros: u32,
+}
+
+impl Model for Till {
+    ghost Value = { ℕ };
+    ghost Till = { λ cents euros. cents + 100 * euros };
+}
+
+impl Till {
+    // ANCHOR: coins
+    /// How many euro coins there are.
+    #[total]
+    pub fn euros(&self) -> u32
+        ensures { result ≡ self.now / 100 }
+    {
+        self.euros
+    }
+    // ANCHOR_END: coins
+}

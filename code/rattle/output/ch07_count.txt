@@ -1,0 +1,23 @@
+error: `impl-Till-euros` has goals that its tactic doesn't prove
+  --> refused/ch07_count/src/lib.rt:19:5
+   |
+19 |     pub fn euros(&self) -> u32
+   |     ^
+      this-call : ThisCall
+      args : { self : RefValue Till-Value; }
+      fields_of-self : { cents : ℕ; euros : ℕ; is : args.self.now ≡ Till-make-Till fields_of-self.cents fields_of-self.euros; }
+      ranges-fields_of-self : { self-cents : fields_of-self.cents < (2 ^ 32); self-euros : fields_of-self.euros < (2 ^ 32); }
+    goal returns, line 22 : ⟦result ≡ self.now / 100⟧ where self = args.self, result = fields_of-self.euros
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- The hypotheses hold, and the goal fails, where it asks for `Rattle.ch07_count.contracts.impl-Till-euros-ensures-as-written {𝓁} record {} known.this-call known.args.self known.fields_of-self.euros`
+      -- at `Prim.Native.Nat.◌/◌ known.args.self.now 100` = `1`, `known.args.self.now` = `100`, `known.fields_of-self.euros` = `0`, `known.fields_of-self.cents` = `100`, `Prim.Native.Nat.◌%◌ known.args.self.now 100` = `0`
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.ch07_count.crate.needs use impl-Till-euros-returns-goal
+      pub impl-Till-euros-returns {𝓁} : impl-Till-euros-returns-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      impl-Till-euros-returns known = grind_qf
+
+found 1 error

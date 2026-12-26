@@ -1,0 +1,15 @@
+//! Chapter 7: a comparison that sees more than the model.
+use std::marker::Model;
+
+// ANCHOR: compare
+#[derive(Drop, PartialEq)]
+pub struct Till {
+    cents: u32,
+    euros: u32,
+}
+// ANCHOR_END: compare
+
+impl Model for Till {
+    ghost Value = { ℕ };
+    ghost Till = { λ cents euros. cents + 100 * euros };
+}

@@ -1,0 +1,22 @@
+//! Chapter 7: a till, and what contracts see of it.
+mod till;
+
+use till::Till;
+
+// ANCHOR: main
+#[total]
+fn morning() -> u32
+    ensures { result ≡ 250 }
+{
+    let mut till = Till::new();
+    till.put_euro();
+    till.put_cents(50);
+    till.put_euro();
+    till.amount()
+}
+// ANCHOR_END: main
+
+#[unconfined]
+fn main() {
+    println!("{}", morning());
+}

@@ -1,0 +1,22 @@
+error: `average` has goals that its tactic doesn't prove
+ --> refused/ch07_average/src/lib.rt:5:1
+  |
+5 | pub fn average(x: u8, y: u8) -> u8
+  | ^
+      this-call : ThisCall
+      args : { x : ℕ; y : ℕ; }
+      ranges : { x : args.x < (2 ^ 8); y : args.y < (2 ^ 8); }
+    goal overflow_add-result, line 8 : (args.x + args.y) < (2 ^ 8)
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- The hypotheses hold, and the goal fails, where it asks for `Prim.Native.Nat.◌<◌ (Prim.Native.Nat.◌+◌ known.args.x known.args.y) (Prim.Native.Nat.◌^◌ 2 8)`, at `known.args.x` = `255`
+      -- `known.args.y` = `1`
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.ch07_average.crate.needs use average-overflow_add-result-goal
+      pub average-overflow_add-result {𝓁} : average-overflow_add-result-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      average-overflow_add-result known = grind_qf
+
+found 1 error

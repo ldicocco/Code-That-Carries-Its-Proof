@@ -1,0 +1,3 @@
+Verdict: the bytes of ch07_last are verified.
+[334, 333, 433]
+exit status 0
