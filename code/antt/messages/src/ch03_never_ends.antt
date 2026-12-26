@@ -1,0 +1,9 @@
+-- harness: refused NotStructural
+-- Every recursive call has to be on a smaller argument.
+from Prim.Native.Nat use ℕ, suc, zero
+
+-- ANCHOR: code
+search : ℕ → ⊥
+search zero = search zero
+search (suc n) = search (suc (suc n))
+-- ANCHOR_END: code

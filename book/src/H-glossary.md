@@ -1,0 +1,135 @@
+<!-- draft: rattle 3237c14 -->
+# Glossary
+
+Terms as this book uses them, with the chapter that introduces each.
+
+**Affine.** A value that may be used at most once. Rust's types are affine unless they are
+`Copy`. In Rattle, a type is affine if it implements `Drop`. (Chapter 10)
+
+**AnTT.** The proof assistant in which Rattle's contracts and proofs are written. It is a
+dependent type theory of the cubical kind, with a syntax that follows Agda. (Chapter 4)
+
+**Axiom.** A statement that is taken for granted. Checkers list the axioms on which a
+theorem rests, and you should read that list. (Chapters 1 and 14)
+
+**Certificate.** Data that makes a claim easy to check without trusting its producer. A proof
+is a certificate. (Chapter 1)
+
+**Certified.** Said of a result that comes together with evidence of its properties, or of a
+function that returns such a result. (Chapter 5)
+
+**Contract.** The statement attached to a function: what it requires of its caller and what
+it ensures. In Rattle, both are types in AnTT. (Chapter 8)
+
+**Cubical type theory.** A type theory in which an equation is a path, a function from an
+interval. It makes function extensionality a theorem. (Chapter 6)
+
+**Definitional equality.** Two terms are definitionally equal if the checker sees that they
+compute to the same thing. No proof is needed. Compare *propositional equality*. (Chapter 6)
+
+**Dependent type.** A type that mentions a value, such as the type of lists of length `n`.
+(Chapters 1 and 5)
+
+**Elaborator.** The part of a proof assistant that turns what you write into terms that the
+kernel checks. It fills in implicit arguments and runs tactics. (Chapter 14)
+
+**Extraction.** Turning a program in one language into a model in another, about which
+theorems are proved. Aeneas extracts Lean from Rust. (Chapter 17)
+
+**Family.** A function from values to types, such as `Vect A`, which takes a length to the type
+of the lists of that length. A predicate is a family too. (Chapter 5)
+
+**Frame rule.** The rule of separation logic by which a proof about some memory stays valid
+in the presence of any other memory. (Chapter 12)
+
+**Ghost.** Something that exists only in proofs and not when the program runs: a ghost field,
+a ghost argument. (Chapter 9)
+
+**Goal.** A statement that remains to be proved, together with what is known. (Chapter 4)
+
+**Hole.** A place in a proof, written `?`, that is not filled in. The checker answers with
+its goal. (Chapter 4)
+
+**Index.** An argument of a data type that its constructors choose, such as the length in
+`Vect A n`. An argument that is the same in all constructors is a **parameter**. (Chapter 5)
+
+**Induction hypothesis.** The statement for a smaller case, used in the proof for a larger
+one. In AnTT it is a recursive call. (Chapter 3)
+
+**Invariant.** A fact that holds of every value of a type, or before every round of a loop.
+(Chapters 9 and 11)
+
+**Kernel.** The small part of a proof assistant that decides whether a term has a type.
+Everything else may contain mistakes without making a false statement provable. (Chapter 14)
+
+**Linear.** A value that must be used exactly once. This is Rattle's default. (Chapter 10)
+
+**Measure.** A number that gets smaller with each round of a loop or each recursive call,
+which shows that it ends. Also called a variant. (Chapter 11)
+
+**Mere proposition.** A type with at most one value. (Chapters 3 and 14)
+
+**MIR.** The intermediate representation to which the compiler lowers source code, and about
+which Rattle's proofs speak. Rattle's is similar to rustc's. (Chapter 18)
+
+**Model.** The mathematical value that stands for a program's value in statements: a natural
+number for a `u8`, a list for a `Vec`. (Chapter 7)
+
+**Obligation.** A statement that a tool requires you to prove, for example that an addition
+does not overflow. (Chapter 8)
+
+**Opaque.** Said of a definition that a proof cannot see through. In AnTT, definitions are
+opaque unless they are marked. (Chapters 4 and 6)
+
+**Path.** What an equation is in AnTT: a function on a line with two ends, whose values at the ends
+are the two sides. (Chapter 6)
+
+**Postcondition, precondition.** What a function ensures, and what it requires. (Chapter 8)
+
+**Proof-carrying code.** Necula's idea that a program comes with a proof that the consumer
+checks before running it. (Chapter 1)
+
+**Proof irrelevance.** The principle that any two proofs of a proposition are equal. Lean has
+it by definition for `Prop`. (Chapters 3 and 14)
+
+**Proposition.** A statement that may or may not hold, read as the type of its evidence.
+(Chapter 3)
+
+**Propositional equality.** The statement, with a proof, that two terms are equal. (Chapter 6)
+
+**Rattle.** A programming language close to Rust whose functions carry contracts and whose
+compiler checks proofs of them. (Chapter 2)
+
+**Refinement type.** A type together with a condition that its values satisfy. (Chapters 5
+and 9)
+
+**Separation logic.** A logic for programs with pointers in which a statement also says which
+memory it speaks about. (Chapter 12)
+
+**SMT solver.** An automatic prover for formulas with arithmetic, equality and arrays. Verus
+and Creusot use one. (Chapter 17)
+
+**Stuck.** Said of a computation that cannot go on because it waits for the value of a variable.
+(Chapter 6)
+
+**Tactic.** A procedure that searches for a proof. (Chapters 4 and 15)
+
+**Total.** Said of a function that returns a value for every argument: it ends and does not
+panic. (Chapters 3 and 8)
+
+**Transport.** Carrying a value along an equation between types or between the values that a
+type mentions. (Chapter 6)
+
+**Truncation.** The type `∥ A ∥₁`, which says that `A` has a value without telling which.
+(Chapter 3)
+
+**Trusted base.** Everything that has to be right for a verdict to mean what it says.
+(Chapters 14 and 18, Appendix F)
+
+**Univalence.** The principle that types with an invertible map between them are equal. AnTT
+has it as a theorem that computes. (Chapter 14)
+
+**Vacuous.** Said of a statement that holds because its condition is never met. (Chapter 19)
+
+**Verdict.** What a checker says about a program or a library: accepted, refused, or not
+decided within the limits. (Chapter 2)

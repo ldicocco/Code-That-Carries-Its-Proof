@@ -1,0 +1,46 @@
+%YAML 1.2
+---
+# A small AnTT grammar for Typst's syntax highlighter (```antt blocks in the PDF). It
+# covers comments, keywords, tactics, sorts and numbers; simple rather than complete.
+name: AnTT
+file_extensions: [antt]
+scope: source.antt
+
+contexts:
+  main:
+    - match: '\{-'
+      scope: punctuation.definition.comment.antt
+      push: block_comment
+    - match: '(?<![^\s(){}])--.*$'
+      scope: comment.line.double-dash.antt
+    - match: '"'
+      scope: punctuation.definition.string.begin.antt
+      push: string
+    - match: '\?[A-Za-z]*|\{!|!\}'
+      scope: invalid.illegal.hole.antt
+    - match: '(?<![\w-])(data|record|where|mod|pub|package|open|as|use|from|unfoldable|abbrev|axiom|unfold|unfolding|ruleset|mutual|infix|infixl|infixr|instance|instances|pattern)(?![\w-])'
+      scope: keyword.declaration.antt
+    - match: '(?<![\w-])(elim|let|in|do|λ)(?![\w-])'
+      scope: keyword.control.antt
+    - match: '(?<![\w-])(rw|simp|search|grw|cc|omega|grind|grind_qf|hlevel|assumption|reify|first_of|only)(?![\w-])'
+      scope: support.function.tactic.antt
+    - match: '(?<![\w-])Type(?![\w-])|𝕀|𝔽'
+      scope: storage.type.antt
+    - match: '(?<![\w-])[0-9]+(?![\w-])'
+      scope: constant.numeric.antt
+    - match: '[→←↔↦×⊎¬≡≢≤≥∙⊢∷]'
+      scope: keyword.operator.antt
+
+  block_comment:
+    - meta_scope: comment.block.antt
+    - match: '\{-'
+      push: block_comment
+    - match: '-\}'
+      pop: true
+
+  string:
+    - meta_scope: string.quoted.double.antt
+    - match: '\\.'
+      scope: constant.character.escape.antt
+    - match: '"'
+      pop: true

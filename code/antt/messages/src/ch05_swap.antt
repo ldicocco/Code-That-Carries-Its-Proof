@@ -1,0 +1,9 @@
+-- harness: refused TypeMismatch
+-- The vector has the right length, but not by computation.
+from book.Ch05Vect use Vect, append
+from std.Nat use ℕ, ◌+◌
+
+-- ANCHOR: code
+swap : {A : Type 0} {m n : ℕ} → Vect A n → Vect A m → Vect A (m + n)
+swap front back = append back front
+-- ANCHOR_END: code

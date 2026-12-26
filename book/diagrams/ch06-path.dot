@@ -1,0 +1,22 @@
+digraph G {
+  graph [bgcolor="white", fontname="Helvetica", fontsize=11, pad=0.2, nodesep=0.7, ranksep=0.9, rankdir=LR];
+  node  [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11,
+         color="#475569", fillcolor="#f1f5f9", penwidth=1.2, margin="0.12,0.07"];
+  edge  [color="#475569", fontname="Helvetica", fontsize=10, arrowsize=0.7];
+  a  [label="a  =  p 0", fillcolor="#dbeafe", color="#1d4ed8"];
+  pi [label="p i", shape=ellipse, fillcolor="white"];
+  b  [label="b  =  p 1", fillcolor="#dbeafe", color="#1d4ed8"];
+  fa [label="f a", fillcolor="#dcfce7", color="#15803d"];
+  fi [label="f (p i)", shape=ellipse, fillcolor="white"];
+  fb [label="f b", fillcolor="#dcfce7", color="#15803d"];
+  a -> pi [dir=none, penwidth=1.8, color="#1d4ed8"];
+  pi -> b [dir=none, penwidth=1.8, color="#1d4ed8"];
+  fa -> fi [dir=none, penwidth=1.8, color="#15803d"];
+  fi -> fb [dir=none, penwidth=1.8, color="#15803d"];
+  { rank=same; a; fa; }
+  { rank=same; pi; fi; }
+  { rank=same; b; fb; }
+  a -> fa [style=dashed, label=" f", constraint=false];
+  pi -> fi [style=dashed, label=" f", constraint=false];
+  b -> fb [style=dashed, label=" f", constraint=false];
+}

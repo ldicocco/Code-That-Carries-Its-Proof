@@ -1,0 +1,8 @@
+# The book's Lean project. It uses core Lean only: no Mathlib, nothing to download.
+name = "book"
+version = "0.1.0"
+defaultTargets = ["Book"]
+
+[[lean_lib]]
+name = "Book"
+globs = ["Book.+"]

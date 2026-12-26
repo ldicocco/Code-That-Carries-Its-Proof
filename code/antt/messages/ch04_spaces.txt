@@ -1,0 +1,1 @@
+ch04_spaces.antt:7:11: Scope: `n+n` is not in scope: it was read as one name; if the `+` in it belongs to the operator in scope, write `n + n` (in `twice`)

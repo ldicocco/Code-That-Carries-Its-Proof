@@ -1,0 +1,83 @@
+<!-- draft: rattle 3237c14 -->
+# Appendix I · Sources and Further Reading
+
+Where the book's facts come from, and where to read on. Web pages were read on 26 December
+2026.
+
+## Rattle and AnTT
+
+The repository <https://github.com/anthropics/rattle>, at commit `3237c14` of 17 December
+2026, is the source for everything the book says about the two. The documents that you are
+most likely to want:
+
+| Document | What is in it |
+|---|---|
+| `rattle/docs/GUIDE.md` | the language, briefly |
+| `rattle/docs/REFERENCE.md` | the detailed rules |
+| `rattle/docs/THREAT_MODEL.md` and `THREAT_MODEL_DETAILS.md` | what is trusted, known holes, contracts that mislead |
+| `rattle/docs/BY_HAND.md` | proofs in separation logic |
+| `antt/docs/primer.md` | AnTT, for an agent that writes proofs; dense and complete |
+| `antt/docs/overview.md` | AnTT's design, its record of faults, comparisons |
+| `skills/` | instructions for language models that write Rattle and AnTT |
+
+## Code that nobody read
+
+- Anthropic, *Migrating our Messages API to Rust*, 25 November 2026,
+  <https://www.anthropic.com/engineering/migrating-api-to-rust>. The figures at the start of
+  Chapter 1.
+- Modestas Valauskas, *Three bugs in Anthropic's verified Rattle parser*, 19 December 2026,
+  <https://modulovalue.com/blog/bugs-in-a-verified-parser/>. A proof that is right about a
+  specification that is not. It reports that the three bugs were fixed in a fork.
+- George C. Necula, *Proof-Carrying Code*, POPL 1997.
+
+## Proofs in practice
+
+- *L4.verified: Proof Statistics*,
+  <https://trustworthy.systems/projects/OLD/l4.verified/numbers>. The size of seL4 and of its
+  proof in 2009.
+- *Scaling Verification of Cryptographic Software with Aeneas, Rust, and Lean*, 2026,
+  <https://arxiv.org/abs/2609.15648>. SymCrypt.
+- Craig Disselkoen and others, *How We Built Cedar: A Verification-Guided Approach*, 2024,
+  <https://arxiv.org/abs/2407.01688>.
+- Xavier Leroy, *Formal Verification of a Realistic Compiler*, Communications of the ACM,
+  2009. CompCert.
+
+## Type theory
+
+- Philip Wadler, *Propositions as Types*, Communications of the ACM, 2015. The best short
+  introduction to the subject of Chapter 3.
+- Per Martin-Löf, *Intuitionistic Type Theory*, 1984.
+- The Univalent Foundations Program, *Homotopy Type Theory*, 2013,
+  <https://homotopytypetheory.org/book/>. Mere propositions, truncation, univalence.
+- Carlo Angiuli and others, on Cartesian cubical type theory, Mathematical Structures in
+  Computer Science, 2021. The theory on which AnTT is based.
+- *Theorem Proving in Lean 4*, <https://lean-lang.org/theorem_proving_in_lean4/>.
+
+## Logic of programs
+
+- C. A. R. Hoare, *An Axiomatic Basis for Computer Programming*, 1969.
+- Edsger W. Dijkstra, *Guarded Commands, Nondeterminacy and Formal Derivation of Programs*,
+  1975. Weakest preconditions.
+- John C. Reynolds, *Separation Logic: A Logic for Shared Mutable Data Structures*, 2002.
+- Peter O'Hearn, *Separation Logic*, Communications of the ACM, 2019.
+- Philip Wadler, *Linear Types Can Change the World!*, 1990.
+- Ralf Jung and others, *RustBelt: Securing the Foundations of the Rust Programming
+  Language*, POPL 2018, <https://plv.mpi-sws.org/rustbelt/>.
+- The Iris project, <https://iris-project.org/>.
+
+## Tools for Rust
+
+- Aeneas, <https://github.com/AeneasVerif/aeneas>
+- Verus, <https://github.com/verus-lang/verus>
+- Creusot, <https://github.com/creusot-rs/creusot>
+- Kani, <https://github.com/model-checking/kani>
+- The state of arithmetic in const generics: the tracking issues
+  <https://github.com/rust-lang/rust/issues/76560> and
+  <https://github.com/rust-lang/rust/issues/132980>. Chapter 5.
+
+## Forks of Rattle
+
+Appendix A says how the book treats them.
+
+- Open Rattle, <https://github.com/openrattleorg/rattle>
+- The Apple silicon port, <https://github.com/xymoxy/rattle>

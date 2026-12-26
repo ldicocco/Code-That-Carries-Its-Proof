@@ -1,0 +1,114 @@
+<!-- draft: rattle 3237c14 -->
+# Rattle for Rust Programmers
+
+A summary of what differs, for looking things up while you read. The facts are from
+Rattle's guide and reference at the book's pin. Chapters 2 and 7 to 13 explain them.
+
+> [!NOTE]
+> **Draft.** The listings here are fragments from Rattle's documentation. They will be
+> replaced by files that the book's harness builds.
+
+## Two dialects
+
+| | Plain Rattle (`.rt`) | The Rust dialect (`.rs`, or `#![dialect(Rust)]`) |
+|---|---|---|
+| `a + b` overflows | you prove that it does not | panics |
+| `a[i]` out of bounds | you prove that it is not | panics |
+| `f64` result is NaN | you prove that it is not | allowed |
+| a type without `Drop` | linear: must be consumed | affine, as in Rust |
+| IO | only in `#[unconfined]` functions | generally allowed |
+| the verdict without contracts | no undefined behavior | no undefined behavior |
+
+The two can call each other. Ordinary Rust often gets its safety verdict in the second
+dialect with no change but the first line.
+
+## A crate
+
+| Path | Contents | Do you review it? |
+|---|---|---|
+| `src/` | code and contracts | the contracts |
+| `specs/` | AnTT definitions that contracts use | yes |
+| `proofs/` | proofs; `Invariants.antt` has loop invariants and measures | no |
+| `lemmas/` | proofs that other crates import | the statements |
+| `BUILD.bazel` | the build rule, with any axioms and unproved modules | yes |
+
+| Command | What it does |
+|---|---|
+| `bazel build //pkg:name` | proves and compiles; a failure means that something is unproved |
+| `bazel run //pkg:name` | the same, and runs it |
+| `bazel run //pkg:name.dev` | checks quickly what changed; gives no verdict |
+| `rattle build --unproved` | compiles without proofs; no guarantees at all |
+
+## Contracts
+
+| Clause or attribute | Meaning |
+|---|---|
+| none | no undefined behavior, no IO except through arguments or a static; may panic or never return |
+| `requires { P }` | the caller proves `P`; nothing checks it at run time |
+| `ensures { Q }` | if the function returns, `Q` holds |
+| `#[never_panics]` | does not panic |
+| `#[total]` | does not panic, and ends; so it does no IO |
+| `#[unconfined]` | may exit and do any IO |
+| `#[partial]` | opts out of a crate-wide `#![total]` |
+| `prove! { P };` | states a fact in the middle of a body and proves it once |
+| `ghost name: { P }` | a field that exists only in proofs: an invariant |
+
+What a contract sees of a value is its **model**:
+
+| Rust type | Model | How to write it |
+|---|---|---|
+| `u8` to `u128`, `usize` | a natural number | `x` |
+| `i8` to `i128`, `isize` | an integer | `x`, with `<ℤ`, `+ℤ`, `pos 5` |
+| `bool` | `Bool` | `x ≡ true` |
+| `Vec<T>`, `&[T]` | a list | `length v`, `v ++ w` |
+| `&T` | what it points to | `x.now` |
+| `&mut T` | before the call, and when the borrow ends | `x.old`, `x.new` |
+| your type | its fields, or what its `impl Model` says | `p.price`, or `p` |
+
+In `ensures`, the return value is `result`. The prefix `specs.` leads to the crate's
+definitions, `types.` to what the compiler generates for your types and constants.
+
+## Operators are obligations
+
+| You write | You prove |
+|---|---|
+| `a + b`, `a - b`, `a * b`, `-a` | the result fits the type |
+| `a / b`, `a % b` | `b` is not zero, and the quotient fits |
+| `a << n`, `a >> n` | `n` is less than the number of bits |
+| `a[i]`, `&a[i..j]` | the index or the range is within bounds |
+| `n as u8` | the number fits |
+| arithmetic on floats | the result is not NaN |
+
+When you *want* wrapping, say so: `wrapping_add` and its relatives have no obligation.
+
+## Ownership
+
+| | Rust | Rattle |
+|---|---|---|
+| a value goes out of scope | it is dropped | an error, unless its type is `Drop` or `Copy` |
+| a type parameter `T` | may be dropped | linear, unless you write `T: Drop` |
+| the usual behavior for a type | by default | `#[derive(Drop)]` |
+| a panic | unwinds, and runs destructors | ends the process, runs nothing |
+| `mem::forget` | safe | `unsafe`, as `mem::forget_linear` |
+| generics | always specialized | may be compiled once, with sizes passed at run time |
+| `str`, `[T]`, `dyn Trait` | types without a size | not types; `&[T]`, `Box<dyn T>` are library structs |
+| `T: Trait` in two ways | newtype | a named impl, `impl Ord for P as ByX` |
+
+## Common goals and what they ask
+
+| Goal's name | It asks |
+|---|---|
+| `returns` | the `ensures` at the function's end |
+| `f-requires` | the `requires` of a call to `f` |
+| `overflow…` | an arithmetic result fits |
+| `loop-i-init`, `loop-i-preserved` | the invariant of the loop over `i` holds at first, and after each round |
+| `prove` | the fact in a `prove!` |
+
+Appendix E shows how to read them.
+
+## Not in Rattle
+
+`static mut`, `union`, `asm!`, `core::arch`, `include_bytes!`, procedural macros, build
+scripts and a package manager are missing. So is unwinding, and any target other than
+x86-64 Linux. Most of the standard library is proven safe but has no contract about what it
+computes, so there are calls about which you can prove nothing.

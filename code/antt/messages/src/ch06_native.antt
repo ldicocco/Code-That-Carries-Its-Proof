@@ -1,0 +1,16 @@
+-- harness: refused TypeMismatch
+-- The column "AnTT, native" of the table in Chapter 6: what is refused.
+from Prim.Native.Nat use ℕ, suc, ◌+◌
+from std.Path use refl, ◌≡◌
+
+closed_numbers : 2 + 3 ≡ 5
+closed_numbers = refl
+
+add_zero : (n : ℕ) → n + 0 ≡ n
+add_zero n = refl
+
+add_suc : (n m : ℕ) → n + suc m ≡ suc (n + m)
+add_suc n m = refl
+
+zero_add : (n : ℕ) → 0 + n ≡ n
+zero_add n = refl

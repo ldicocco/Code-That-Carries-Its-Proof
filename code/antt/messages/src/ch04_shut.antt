@@ -1,0 +1,12 @@
+-- harness: refused TypeMismatch
+-- A definition does not unfold unless the declaration says so.
+from Prim.Native.Nat use ℕ, ◌+◌
+from std.Path use refl, ◌≡◌
+
+-- ANCHOR: code
+twice : ℕ → ℕ
+twice n = n + n
+
+twice_is : (n : ℕ) → twice n ≡ n + n
+twice_is n = refl
+-- ANCHOR_END: code

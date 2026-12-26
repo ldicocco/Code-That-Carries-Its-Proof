@@ -1,0 +1,82 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      antt:
+        description: Build AnTT from source and check its proofs (about an hour)
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  book:
+    name: Book sources
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Check includes, anchors, references and image links
+        run: python3 tools/build_book.py check
+      - name: Check that the generated Markdown and README are up to date
+        run: |
+          python3 tools/build_book.py md
+          python3 tools/build_book.py readme
+          git diff --exit-code -- book/chapters README.md
+
+  rust:
+    name: Rust examples
+    runs-on: ubuntu-latest
+    env:
+      RUSTFLAGS: -D warnings
+    steps:
+      - uses: actions/checkout@v5
+      # rustup on the runner installs the toolchain of code/rust/rust-toolchain.toml.
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: code/rust
+      - name: Formatting
+        working-directory: code/rust
+        run: cargo fmt --all --check
+      - name: Clippy
+        working-directory: code/rust
+        run: cargo clippy --workspace --all-targets
+      - name: Examples and refused programs
+        run: python3 tools/run_examples.py --kind rust compile-fail
+
+  lean:
+    name: Lean proofs
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Install elan
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build every Lean file (no messages allowed)
+        run: python3 tools/run_examples.py --kind lean
+
+  # AnTT has no binaries, and compiling it takes most of the job. It runs on request, on
+  # x86-64, the platform on which AnTT's authors vouch for its verdicts.
+  antt:
+    name: AnTT proofs on x86-64
+    if: github.event_name == 'workflow_dispatch' && inputs.antt
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v5
+      - name: Build the workbench image
+        run: docker build --target workbench -t rattle-book/workbench docker
+      - name: Check the proofs and the refusals
+        run: python3 tools/run_examples.py --kind antt antt-message

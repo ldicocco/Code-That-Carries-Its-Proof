@@ -1,0 +1,8 @@
+-- harness: nf three_ways
+from Prim.Native.Nat use ℕ
+from book.Ch16 use split
+from std.List use List
+
+three_ways : List ℕ
+unfolding split
+three_ways = split 1000 3

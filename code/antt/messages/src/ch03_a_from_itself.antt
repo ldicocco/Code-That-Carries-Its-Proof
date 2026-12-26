@@ -1,0 +1,6 @@
+-- harness: refused Unsupported
+-- A proof may not assume what it proves.
+-- ANCHOR: code
+everything : {A : Type 0} → A
+everything = everything
+-- ANCHOR_END: code

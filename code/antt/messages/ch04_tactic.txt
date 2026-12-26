@@ -1,0 +1,2 @@
+ch04_tactic.antt:8:12: TacticRefused: in `back`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `r` = 1, `g` = 0, `g - r` = 0. It read 0 hypotheses about numbers, and split 1 time(s), of which this is one case. A fact that it needs may stand in no hypothesis: hand it over in the list, `omega h`
+  `grind` with the same list may prove it: it also splits on the premise of a hypothesis, opens more records and compares products by their factors

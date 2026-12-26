@@ -1,0 +1,15 @@
+-- harness: goals
+-- One goal, seen with the definition closed and with the definition open.
+from Prim.Native.Nat use ℕ, ◌<◌
+from book.Ch16 use split
+from native.List use length
+from std.Path use ◌≡◌
+
+-- ANCHOR: code
+closed : (total guests : ℕ) → 0 < guests → length (split total guests) ≡ guests
+closed total guests some = ?
+
+opened : (total guests : ℕ) → 0 < guests → length (split total guests) ≡ guests
+unfolding split
+opened total guests some = ?
+-- ANCHOR_END: code

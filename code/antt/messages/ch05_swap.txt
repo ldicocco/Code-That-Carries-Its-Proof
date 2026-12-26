@@ -1,0 +1,4 @@
+ch05_swap.antt:8:19: TypeMismatch: in `swap`: expected type `Vect A (m + n)`, but this has type `Vect A (n + m)`
+  computed as far as they go, the two types are `Vect A (m + n)` (expected) and `Vect A (n + m)` (found)
+  `A`, `m`, `n` are not in scope here, so what is shown does not paste back as it stands; those that their clause passes over on the left, as `_` or implicit arguments, name there first: `{name = …}`
+  `m + n` computes no further: `◌+◌` matches on `n`

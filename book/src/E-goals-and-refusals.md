@@ -1,0 +1,122 @@
+<!-- draft: rattle 3237c14 -->
+# Reading Goals and Refusals
+
+A proof checker's messages are longer than a compiler's, and most of their length is
+context. This appendix shows how they are built, so that you find the one line that
+matters. All AnTT messages here are captured from the files in `code/antt/messages`.
+
+> [!NOTE]
+> **Draft.** The section on Rattle describes the goals in words, after Rattle's own list of
+> messages. Captured ones will follow with Chapter 2.
+
+## The parts of a goal
+
+```text
+{{#include ../../code/antt/messages/ch04_goals.txt}}
+```
+
+| Part | What it is |
+|---|---|
+| `ch04_goals.antt:12:26` | file, line, column of the hole |
+| `x : ℕ` … | the context: what you have |
+| `unfolding sum` | definitions that are open here |
+| after `⊢` | the goal as it was written |
+| `(computed: …)` | the goal after computing; read this first |
+| "computes no further" | which argument has to be known before a call can go on |
+
+If the last part names a variable, a case distinction on that variable is the usual next
+step. If it names a closed definition, open it or use a lemma about it.
+
+## A refused proof
+
+**The two types differ.** Look at the end of the first message, where the expected type and
+the one that was found stand next to each other, and then at any note about unfolding:
+
+```text
+{{#include ../../code/antt/messages/ch04_shut.txt}}
+```
+
+**A tactic found nothing.** When it prints values, the goal is false for them. Compare them
+with what you know. If your context excludes them, the tactic lacks a fact. If it does not,
+your claim is wrong:
+
+```text
+{{#include ../../code/antt/messages/ch04_tactic.txt}}
+```
+
+The message for the bill splitter that loses cents is of this kind. `grind` prints a total
+of 1 and 2 guests, the counterexample that Chapter 1 found by searching:
+
+```text
+{{#include ../../code/antt/messages/ch16_naive.txt}}
+```
+
+**A case is missing.** AnTT writes the clause that you have to add:
+
+```text
+{{#include ../../code/antt/messages/ch03_a_from_or.txt}}
+```
+
+**The recursion does not get smaller.**
+
+```text
+{{#include ../../code/antt/messages/ch03_never_ends.txt}}
+```
+
+**A name is not in scope.** Think of the missing spaces first:
+
+```text
+{{#include ../../code/antt/messages/ch04_spaces.txt}}
+```
+
+## Kinds of errors
+
+| Kind | Meaning | First thing to try |
+|---|---|---|
+| `Scope` | a name is unknown | the `use` line that the message prints; spaces |
+| `TypeMismatch` | a term has another type | `unfolding`, or `omega` for arithmetic |
+| `MissingCases` | a clause is missing | paste the one that it prints |
+| `NotStructural` | a recursive call is not on a smaller part | recurse on something that shrinks |
+| `ConstructorOfWrongType` | a pattern does not belong to this type | is the value truncated (`∥ … ∥₁`)? |
+| `ExpectedRecord` | a tuple pattern or `.0` stands where AnTT does not see a pair | `abbrev` or `unfolding` for the type's definition; give an implicit argument |
+| `TacticRefused`, `NoProofFound` | a tactic gave up | read the values; list a lemma |
+| `CannotInfer` | nothing says what type is expected | parentheses round a tactic's list; a typed `let` |
+| `DependsOnUnadmitted` | something it uses was refused | repair that first |
+| `ResourceLimit` | the step limit was reached | smaller steps, fewer lemmas |
+| `Parse`, `Layout` | the file could not be read; nothing in it was checked | repair this before all else |
+
+The exit status is 0 for "accepted", 1 for "refused", 2 for a wrong call and 3 when a limit
+was reached. A script must not treat 3 like 1: nothing was decided.
+
+## Goals from Rattle
+
+Rattle turns each function into goals and prints those that no tactic closed, with what is
+known at that place in the program. The names are made from the code:
+
+| Name | What has to be proved |
+|---|---|
+| `returns` | the `ensures`, at the end of the function |
+| `g-requires` | what `g` requires, at the call |
+| `overflow…` | that an operation's result fits |
+| `loop-i-init` | that the invariant holds before the loop over `i` |
+| `loop-i-preserved` | that one round preserves it |
+| `prove` | the fact in a `prove!` |
+| `…-allowed` | that a call that may panic or not end is allowed here |
+
+Three causes account for most of the goals that stay open:
+
+1. **A specification that is closed.** A plain `pub f` in `specs/` is opaque to proofs. Mark
+   a shorthand `abbrev pub`, or prove a lemma about it.
+2. **A loop that says too little.** After a loop, only its invariant is known.
+3. **A callee that says too little.** A call is known only by its contract. If `count()` says
+   nothing about its result, nothing follows.
+
+## Errors in Lean, for comparison
+
+| AnTT | Lean 4 |
+|---|---|
+| `TypeMismatch` | `type mismatch` |
+| `MissingCases` | `missing cases` |
+| `NotStructural` | `fail to show termination` |
+| `NoProofFound` | the tactic's own message, with the goal |
+| `Scope` | `unknown identifier` |

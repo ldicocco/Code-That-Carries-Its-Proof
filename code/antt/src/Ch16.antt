@@ -1,0 +1,93 @@
+-- Chapter 16: one theorem, three ways. The bill of Chapter 1, in AnTT.
+from Prim.Native.Nat use ℕ, zero, suc, ◌%◌, ◌*◌, ◌+◌, ◌-◌, ◌/◌, ◌<◌, ◌≤◌
+from book.Ch04 use sum, sum_append
+from native.List use length, length-append, length-replicate, replicate
+from native.Nat use div-add-mod, mod-lt
+from std.List use List, Mem, eq-or-mem_of_mem-cons, mem-append, not-mem-nil, ◌++◌
+from std.Logic use inl, inr, ∥∥₁_map, ◌∨₁◌
+from std.Path use ap, ap₂, ◌∙◌, ◌≡◌
+
+-- ANCHOR: split
+unfoldable pub split : ℕ → ℕ → List ℕ
+split total guests =
+    replicate (total % guests) (total / guests + 1)
+    ++ replicate (guests - total % guests) (total / guests)
+-- ANCHOR_END: split
+
+-- ANCHOR: fair
+pub record Fair (total guests : ℕ) (shares : List ℕ) : Type 0 where
+  pub count : length shares ≡ guests
+  pub exact : sum shares ≡ total
+  pub close : (a b : ℕ) → Mem a shares → Mem b shares → a ≤ b + 1
+-- ANCHOR_END: fair
+
+-- ANCHOR: sum_replicate
+pub sum_replicate : (n x : ℕ) → sum (replicate n x) ≡ n * x
+unfolding sum replicate
+sum_replicate zero x = omega
+sum_replicate (suc n) x = omega (sum_replicate n x)
+-- ANCHOR_END: sum_replicate
+
+-- ANCHOR: sum_by_hand
+-- r guests pay q + 1 and k guests pay q
+blocks : (q r k : ℕ) → r * (q + 1) + k * q ≡ (r + k) * q + r
+blocks q r k = omega
+
+pub split_sum : (total guests : ℕ) → 0 < guests → sum (split total guests) ≡ total
+unfolding split
+split_sum total guests some =
+  let r = total % guests in
+  let q = total / guests in
+  let r<g : r < guests = mod-lt total some in
+  let all : r + (guests - r) ≡ guests = omega in
+      sum_append (replicate r (q + 1)) (replicate (guests - r) q)
+    ∙ ap₂ ◌+◌ (sum_replicate r (q + 1)) (sum_replicate (guests - r) q)
+    ∙ blocks q r (guests - r)
+    ∙ ap (λ g. g * q + r) all
+    ∙ div-add-mod total guests
+-- ANCHOR_END: sum_by_hand
+
+-- ANCHOR: sum_by_grind
+pub split_sum' : (total guests : ℕ) → 0 < guests → sum (split total guests) ≡ total
+unfolding split
+split_sum' total guests some =
+  grind (sum_append, sum_replicate, mod-lt total some, div-add-mod total guests)
+-- ANCHOR_END: sum_by_grind
+
+-- ANCHOR: length
+pub split_length : (total guests : ℕ) → 0 < guests → length (split total guests) ≡ guests
+unfolding split
+split_length total guests some = omega (length-append, length-replicate, mod-lt total some)
+-- ANCHOR_END: length
+
+-- ANCHOR: members
+pub mem_replicate : (n x a : ℕ) → Mem a (replicate n x) → a ≡ x
+unfolding replicate
+mem_replicate zero x a m = absurd (not-mem-nil m)
+mem_replicate (suc n) x a m = grind (eq-or-mem_of_mem-cons m, mem_replicate n x a)
+
+-- every share is one of two amounts
+pub shares_of_split : (total guests a : ℕ) → Mem a (split total guests)
+  → (a ≡ total / guests + 1) ∨₁ (a ≡ total / guests)
+unfolding split
+shares_of_split total guests a m =
+  ∥∥₁_map (mem-append.0 m) (elim [
+      inl left ↦ inl (mem_replicate _ _ a left)
+    | inr right ↦ inr (mem_replicate _ _ a right) ])
+-- ANCHOR_END: members
+
+-- ANCHOR: theorem
+pub split_fair : (total guests : ℕ) → 0 < guests → Fair total guests (split total guests)
+split_fair total guests some = record {
+  count = split_length total guests some;
+  exact = split_sum total guests some;
+  close = λ a b a_in b_in.
+    grind (shares_of_split total guests a a_in, shares_of_split total guests b b_in);
+}
+-- ANCHOR_END: theorem
+
+-- ANCHOR: run
+three_ways : List ℕ
+unfolding split
+three_ways = split 1000 3
+-- ANCHOR_END: run

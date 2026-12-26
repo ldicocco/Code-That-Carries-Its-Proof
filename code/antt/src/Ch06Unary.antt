@@ -1,0 +1,33 @@
+-- Chapter 6: the same questions about the unary numbers.
+from std.List use List, [], append-nil, ◌++◌
+from std.Nat use ℕ, add_comm, suc, zero-add, ◌+◌
+from std.Path use refl, ◌≡◌
+
+-- ANCHOR: table
+five : 2 + 3 ≡ 5
+five = refl
+
+add_zero : (n : ℕ) → n + 0 ≡ n
+add_zero n = refl
+
+add_suc : (n m : ℕ) → n + suc m ≡ suc (n + m)
+add_suc n m = refl
+
+zero_add : (n : ℕ) → 0 + n ≡ n
+zero_add n = zero-add n
+
+swap : (n m : ℕ) → n + m ≡ m + n
+swap n m = add_comm n m
+
+nil_append : (xs : List ℕ) → [] ++ xs ≡ xs
+nil_append xs = refl
+
+append_nil : (xs : List ℕ) → xs ++ [] ≡ xs
+append_nil xs = append-nil xs
+
+eta : (f : ℕ → ℕ) → (λ x. f x) ≡ f
+eta f = refl
+
+pair_eta : (p : ℕ × ℕ) → (p.0, p.1) ≡ p
+pair_eta p = refl
+-- ANCHOR_END: table

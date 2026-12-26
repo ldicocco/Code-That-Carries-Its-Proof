@@ -1,0 +1,164 @@
+<!-- draft: rattle 3237c14 -->
+# Appendix A · Setting Up
+
+The book's code needs four toolchains: AnTT, Lean, Rust and Rattle. The first three run
+natively on almost any machine. Rattle is a compiler for x86-64 Linux that has to be built
+from source. This appendix gives you two Docker images, so that you can run everything on
+any computer that has Docker, including a Mac with Apple silicon.
+
+> [!NOTE]
+> **Draft.** The `workbench` image and the native build of AnTT on arm64 have been run. The
+> `rattle` image is being bootstrapped, and its section says what has been tried.
+
+## What you need for which chapter
+
+| You want to run | You need | Where it runs |
+|---|---|---|
+| Rust examples | Rust 1.100 | anywhere |
+| Lean files | Lean 4.34.1, no Mathlib | anywhere |
+| AnTT proofs | the `workbench` image, or AnTT built from source | natively on arm64 and x86-64 |
+| Rattle crates | the `rattle` image | x86-64 Linux; on Apple silicon under Rosetta |
+
+If you only want to read and to try the proofs, build `workbench` and skip the rest of
+this appendix. Chapters 1, 3 and 4, and the AnTT and Lean parts of all others, need nothing
+else.
+
+## The `workbench` image
+
+It contains AnTT and its libraries, Lean 4 and Rust. Everything in it is compiled for your
+processor. From the root of the repository:
+
+```sh
+docker build --target workbench -t rattle-book/workbench docker
+docker run --rm -it -v "$PWD:/book" -v rattle-book-antt-cache-native:/cache \
+    -e ANTT_CACHE_DIR=/cache rattle-book/workbench
+```
+
+The build compiles AnTT from source, because there are no binaries to download. On a
+14-core Apple M4 Pro that takes 12 minutes, most of it in one last step on a single thread,
+and AnTT's documentation asks for 9 GiB of memory. Give Docker's virtual machine at least
+12 GiB (Docker Desktop: Settings, Resources). The two volumes are the repository itself and
+a cache for checked proofs, without which AnTT checks its standard library again each time.
+
+Inside the container, try the book's proofs:
+
+```sh
+cd /book/code/antt && antt check src
+cd /book/code/lean && lake build
+```
+
+From outside, the harness runs all of it. It uses your own `antt`, `lake` and `cargo` if
+they are installed, and starts the image for AnTT if they are not:
+
+```sh
+python3 tools/run_examples.py --only ch03
+```
+
+### What arm64 means for the verdicts
+
+AnTT's authors vouch for its verdicts on x86-64 Linux builds only, and say that other
+builds "have had no more than trial runs". For learning, this hardly matters. For a verdict
+that you want to rely on, check the same files again with an x86-64 build. On a Mac you can
+do that in the same way, under emulation:
+
+```sh
+docker build --platform linux/amd64 --target workbench -t rattle-book/workbench:amd64 docker
+python3 tools/run_examples.py --kind antt antt-message --platform linux/amd64
+```
+
+Building that image compiles AnTT with an emulated compiler. Expect it to take several
+times as long as the native build.
+
+## The `rattle` image
+
+Rattle's source has no prebuilt compiler to go with it, and the compiler is written in
+Rattle. It is therefore built in stages, starting from AnTT, which can run programs as well
+as check proofs:
+
+| Stage | Built by | Result |
+|---|---|---|
+| 0 | Cargo | AnTT |
+| 1 | AnTT | a slow compiler without the prover |
+| 2 | stage 1 | the whole compiler |
+| 3 | stage 2 | a development build, fast enough to optimize the next |
+| 4 | stage 3 | an optimized build |
+| 5 | stage 4 | another one, which must equal stage 4 byte for byte |
+
+Rattle's own script does this in one go. Its authors give four to six hours on 12 cores
+with 32 GiB of memory. The book's `docker/bootstrap.sh` runs the same steps in a container,
+with three differences. It can be interrupted and continued, because the work lies in a
+Docker volume and each stage leaves a stamp. It keeps to a limit on memory and processors.
+On arm64, stage 1 uses a native AnTT, and the later stages, which are x86-64 programs, run
+under Rosetta:
+
+```sh
+MEMORY=24g docker/bootstrap.sh         # run the stages that are not done
+docker/bootstrap.sh status             # which ones are done, and how long they took
+```
+
+`MEMORY` must fit into Docker's virtual machine. With less than 32 GiB, fewer jobs run at
+once and it takes longer.
+
+> [!IMPORTANT]
+> On a Mac, switch on "Use Rosetta for x86_64/amd64 emulation on Apple Silicon" in Docker
+> Desktop's settings. Rattle's executables need the x86-64-v3 instructions (AVX2 among
+> them), which Docker's other emulator does not offer in every version. This command shows
+> what your setup has; look for "x86-64-v3 (supported, searched)":
+>
+> ```sh
+> docker run --rm --platform linux/amd64 debian:trixie-slim \
+>     /lib64/ld-linux-x86-64.so.2 --help
+> ```
+
+When the bootstrap has finished, the compiler is in `docker/dist/`, and the `rattle` image
+packs it with Bazel and with Rattle's libraries. Building your first crate in it also checks
+Rattle's own logic and standard library, once.
+
+## Without Docker
+
+- **Rust and Lean** install with `rustup` and `elan`, as in TPO, Appendix A. The files
+  `rust-toolchain.toml` and `lean-toolchain` choose the versions.
+- **AnTT** builds with Cargo on Linux and on macOS: `cargo build --release -p antt` in the
+  folder `antt` of Rattle's repository. Its authors call the macOS build untested, and it
+  has no cache there, so every check starts from nothing. The book's project files expect
+  the libraries under `/opt/antt`; make that a link to the folder `antt`.
+- **Rattle** needs x86-64 Linux with AVX2. Follow "Building from source" in `rattle/README.md`.
+
+## Forks and other builds
+
+Rattle's repository has had a single commit, on 17 December 2026, and its authors do not
+maintain it. Several forks do. Those that we found on 26 December 2026 include Open Rattle
+(`openrattleorg/rattle`), which describes itself as the most actively maintained one, and
+`xymoxy/rattle`, a port to Apple silicon with binaries to download, which says of itself
+that its ARM64 machine code "is tested, not proved". None of them is affiliated with
+Anthropic. The book uses the original at a fixed commit, so that what it says can be
+checked. If you use a fork, expect messages and library names to differ.
+
+A binary that somebody else built is a program that you run on trust. Prefer to build from
+source, or run it in a container that has no access to your files.
+
+## An editor
+
+There is a language server, `antt lsp`, and a TextMate grammar in Rattle's
+`antt/editors/`. There is no input method. In Visual Studio Code the Lean extension's
+abbreviations (`\to`, `\bn`, `\==`) can be enabled for further languages, and they cover
+nearly every symbol. Of AnTT's own symbols, these are the ones that you will miss:
+
+| Symbol | Code point | Used for |
+|---|---|---|
+| `◌` | U+25CC | argument places in operator names |
+| `∷` | U+2237 | list constructor |
+| `⦃ ⦄` | U+2983, U+2984 | instance arguments |
+| `𝓁` | U+1D4C1 | the level that Rattle's proofs pass along |
+| `ℓ` | U+2113 | the customary name of a level |
+| `𝕀` | U+1D540 | the interval |
+
+## When something fails
+
+- **`antt: ... needs the extension nat`**: the file is not below a project file that lists
+  `"native-extensions": ["nat"]`.
+- **A module is not part of a library**: `src/Lib.antt` has no `mod` line for it.
+- **The bootstrap stops with "Killed"**: a job ran out of memory. Raise `MEMORY`, or set
+  `JOBS=1`, and start it again. It continues with the stage that failed.
+- **`Illegal instruction`**: either the program panicked, since Rattle's panics end with that
+  signal, or the emulator lacks an instruction. The command in the box above tells which.

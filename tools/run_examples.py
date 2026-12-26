@@ -1,0 +1,373 @@
+#!/usr/bin/env python3
+"""Check every program and every proof of the book.
+
+Five kinds of artifacts, each with a directive on one of its first lines (`//` in Rust,
+`--` in AnTT):
+
+rust            code/rust/examples/chNN_*.rs
+                `harness: run [timeout=SECONDS] [args="..."]`. Its output is compared
+                with code/rust/output/NAME.txt.
+compile-fail    code/rust/compile_fail/chNN_*.rs
+                `harness: compile-fail E0382 [...]` or `harness: compile-fail "a text"`.
+                rustc must refuse it, with these codes or texts, and its diagnostics are
+                compared with NAME.stderr beside it.
+lean            code/lean/Book/**/*.lean, built with `lake build`. Any message is a
+                failure: outputs that the book shows stand in `#guard_msgs`.
+antt            code/antt/src/**/*.antt, checked with `antt check src`: no hole, no error.
+antt-message    code/antt/messages/src/chNN_*.antt, files whose messages the book shows.
+                `harness: refused KIND [KIND ...]`: AnTT must refuse the file with errors
+                of these kinds. `harness: goals`: the file has holes, and AnTT prints their
+                goals. `harness: nf NAME` and `harness: type NAME`: it prints a normal form
+                or a type. The output is compared with code/antt/messages/NAME.txt.
+
+The crates of code/rattle/ are the sixth kind. It comes with the `rattle` image, which waits
+for the bootstrap of the compiler (docker/README.md).
+
+A snapshot is written by `--bless`, never by hand. A run without --only also reports the
+snapshots that nothing produces any more.
+
+AnTT runs from the PATH, or from $ANTT_HOME's image: without an `antt` on the PATH, the
+harness starts the `workbench` image (docker/README.md) and runs it there. `--platform
+linux/amd64` does the same on x86-64, the only platform on which AnTT's authors vouch for
+its verdicts.
+
+Usage:
+    tools/run_examples.py                       # everything that this machine can run
+    tools/run_examples.py --only ch03           # one chapter (or appc, or a name's start)
+    tools/run_examples.py --kind antt lean      # some kinds
+    tools/run_examples.py --only ch03 --bless   # rewrite its snapshots
+"""
+
+from __future__ import annotations
+
+import argparse
+import difflib
+import functools
+import os
+import re
+import shlex
+import shutil
+import subprocess
+import sys
+import tempfile
+import time
+from collections.abc import Callable, Iterator
+from concurrent.futures import ThreadPoolExecutor
+from dataclasses import dataclass
+from pathlib import Path
+
+from book import ANTT, LEAN, RATTLE, ROOT, RUST
+
+OUTPUT = RUST / "output"
+COMPILE_FAIL = RUST / "compile_fail"
+MESSAGES = ANTT / "messages"
+KINDS = ["rust", "compile-fail", "lean", "antt", "antt-message"]
+
+DIRECTIVE_RE = re.compile(r"^\s*(?://|--|#)\s*harness:\s*(.+)$")
+LEAN_MESSAGE_RE = re.compile(r"^(warning|info|error): (.*\.lean:\d+:\d+: .*)$")
+
+
+@dataclass
+class Result:
+    kind: str
+    name: str
+    ok: bool
+    detail: str = ""
+    seconds: float = 0.0
+
+
+@dataclass
+class Directive:
+    mode: str
+    words: list[str]
+    options: dict[str, str]
+
+
+def directive(path: Path) -> Directive | None:
+    for line in path.read_text().splitlines()[:5]:
+        if m := DIRECTIVE_RE.match(line):
+            mode, *rest = shlex.split(m.group(1))
+            options = dict(word.split("=", 1) for word in rest if re.match(r"\w+=", word))
+            return Directive(mode, [w for w in rest if not re.match(r"\w+=", w)], options)
+    return None
+
+
+def selected(name: str, only: str | None) -> bool:
+    """`ch2` and `ch02` select chapter 2 and not chapter 20; anything else is a prefix."""
+    if not only:
+        return True
+    if m := re.fullmatch(r"ch(\d+)", only, re.I):
+        return name.lower().startswith(f"ch{int(m.group(1)):02d}")
+    return name.lower().startswith(only.lower())
+
+
+def compare(kind: str, name: str, snapshot: Path, text: str, bless: bool) -> Result:
+    """Compares an output with its snapshot, or writes the snapshot."""
+    if bless:
+        snapshot.parent.mkdir(parents=True, exist_ok=True)
+        changed = not snapshot.exists() or snapshot.read_text() != text
+        snapshot.write_text(text)
+        return Result(kind, name, True, "blessed" if changed else "")
+    if not snapshot.exists():
+        return Result(kind, name, False,
+                      f"no snapshot {snapshot.relative_to(ROOT)}: run with --bless\n{text}")
+    expected = snapshot.read_text()
+    if expected == text:
+        return Result(kind, name, True)
+    lines = difflib.unified_diff(expected.splitlines(), text.splitlines(),
+                                 "snapshot", "actual", lineterm="", n=2)
+    return Result(kind, name, False, "\n".join(list(lines)[:60]))
+
+
+# ------------------------------------------------------------------ Rust
+
+def cargo_env() -> dict[str, str]:
+    return {"CARGO_TERM_COLOR": "never", **os.environ}
+
+
+def run_rust(only: str | None, bless: bool) -> Iterator[Result]:
+    programs = {path.stem: directive(path) for path in sorted((RUST / "examples").glob("*.rs"))
+                if selected(path.stem, only)}
+    if not programs:
+        return
+    build = subprocess.run(["cargo", "build", "--quiet", "--examples"], cwd=RUST,
+                           capture_output=True, text=True, env=cargo_env())
+    if build.returncode or build.stderr.strip():
+        yield Result("rust", "cargo build --examples", False,
+                     f"errors or warnings:\n{build.stderr[-3000:]}")
+        return
+    target = Path(os.environ.get("CARGO_TARGET_DIR", RUST / "target"))
+    for name, d in programs.items():
+        if d is None or d.mode != "run":
+            yield Result("rust", name, False, "needs a `// harness: run` line")
+            continue
+        start = time.time()
+        try:
+            res = subprocess.run([target / "debug" / "examples" / name,
+                                  *shlex.split(d.options.get("args", ""))],
+                                 cwd=RUST, capture_output=True, text=True,
+                                 timeout=float(d.options.get("timeout", 60)))
+        except subprocess.TimeoutExpired:
+            yield Result("rust", name, False, "timed out")
+            continue
+        if res.returncode:
+            yield Result("rust", name, False, f"exit status {res.returncode}\n"
+                         f"{res.stdout[-1500:]}{res.stderr[-1500:]}")
+            continue
+        result = compare("rust", name, OUTPUT / f"{name}.txt", res.stdout, bless)
+        result.seconds = time.time() - start
+        yield result
+
+
+@functools.cache
+def std_source_paths() -> tuple[str, str]:
+    """Where the standard library's source is on this machine, and the path that rustc
+    prints when it is not installed."""
+    def rustc(*args: str) -> str:
+        return subprocess.run(["rustc", *args], cwd=RUST, capture_output=True, text=True,
+                              check=True).stdout
+    commit = re.search(r"^commit-hash: (\S+)$", rustc("-vV"), re.M)
+    source = Path(rustc("--print", "sysroot").strip()) / "lib/rustlib/src/rust"
+    return str(source), f"/rustc/{commit.group(1) if commit else '?'}"
+
+
+TRAILER_RE = re.compile(r"^(error: aborting due to .*|For more information about .*|"
+                        r"Some errors have detailed explanations.*)$")
+
+
+def run_compile_fail(only: str | None, bless: bool) -> Iterator[Result]:
+    for path in sorted(COMPILE_FAIL.glob("*.rs")):
+        if not selected(path.stem, only):
+            continue
+        d = directive(path)
+        if d is None or d.mode != "compile-fail" or not d.words:
+            yield Result("compile-fail", path.stem, False,
+                         "needs a `// harness: compile-fail CODE` line")
+            continue
+        with tempfile.TemporaryDirectory() as tmp:
+            res = subprocess.run(
+                ["rustc", "--edition", "2024", "--crate-type", "lib", "--emit=metadata",
+                 "--color", "never", "-A", "warnings", "--crate-name", path.stem,
+                 "-o", f"{tmp}/out.rmeta", str(path.relative_to(RUST))],
+                cwd=RUST, capture_output=True, text=True)
+        missing = [w for w in d.words
+                   if (f"error[{w}]" if re.fullmatch(r"E\d{4}", w) else w) not in res.stderr]
+        if res.returncode == 0 or missing:
+            yield Result("compile-fail", path.stem, False,
+                         f"expected {', '.join(d.words)}, got:\n{res.stderr[-2500:]}")
+            continue
+        local, portable = std_source_paths()
+        lines = [ln.rstrip() for ln in res.stderr.replace(local, portable).splitlines()
+                 if not TRAILER_RE.match(ln)]
+        yield compare("compile-fail", path.stem, path.with_suffix(".stderr"),
+                      "\n".join(lines).rstrip() + "\n", bless)
+
+
+# ------------------------------------------------------------------ Lean
+
+def run_lean(only: str | None, bless: bool) -> Iterator[Result]:
+    modules = [".".join(path.relative_to(LEAN).with_suffix("").parts)
+               for path in sorted((LEAN / "Book").rglob("*.lean"))]
+    modules = [m for m in modules if selected(m.split(".")[1], only and only.split("_")[0])]
+    if not modules:
+        return
+    if not shutil.which("lake"):
+        yield Result("lean", "lake build", False, "no `lake`: install elan, or use the image")
+        return
+    start = time.time()
+    res = subprocess.run(["lake", "build", *modules], cwd=LEAN, capture_output=True, text=True)
+    output = res.stdout + res.stderr
+    messages = [ln for ln in output.splitlines() if LEAN_MESSAGE_RE.match(ln.strip())]
+    ok = res.returncode == 0 and not messages
+    yield Result("lean", "lake build", ok, "" if ok else output[-4000:],
+                 time.time() - start)
+
+
+# ------------------------------------------------------------------ AnTT
+
+class Box:
+    """Runs commands in this repository, on this machine or in one container that lives as
+    long as the harness."""
+
+    def __init__(self, image: str | None, platform: str | None = None) -> None:
+        self.container = None
+        if image:
+            volume = f"rattle-book-antt-cache-{(platform or 'native').replace('/', '-')}"
+            options = ["--platform", platform] if platform else []
+            self.container = subprocess.run(
+                ["docker", "run", "--detach", "--rm", "--init", *options,
+                 "--volume", f"{ROOT}:/book", "--volume", f"{volume}:/cache",
+                 "--env", "ANTT_CACHE_DIR=/cache", image, "sleep", "infinity"],
+                capture_output=True, text=True, check=True).stdout.strip()
+
+    def run(self, folder: Path, *command: str) -> subprocess.CompletedProcess[str]:
+        if self.container:
+            where = Path("/book") / folder.relative_to(ROOT)
+            command = ("docker", "exec", "--workdir", str(where), self.container, *command)
+        return subprocess.run(command, cwd=folder, text=True, stdout=subprocess.PIPE,
+                              stderr=subprocess.STDOUT)
+
+    def close(self) -> None:
+        if self.container:
+            subprocess.run(["docker", "rm", "--force", self.container], capture_output=True)
+
+
+# What a clean check says of modules that have nothing to say.
+NOISE_RE = re.compile(r"admitted \(unchanged|, 0 rejected, 0 with holes")
+# Lines that count declarations or tell what came from the cache. They differ from run to
+# run, so no snapshot has them.
+COUNTS_RE = re.compile(r"^\S+\.antt: (\d+ declaration\(s\) admitted|note: this answer rests on)")
+
+
+def run_antt(box: Box, only: str | None, bless: bool) -> Iterator[Result]:
+    start = time.time()
+    res = box.run(ANTT, "antt", "check", "src")
+    output = "\n".join(ln for ln in res.stdout.splitlines() if not NOISE_RE.search(ln))
+    yield Result("antt", "antt check src", res.returncode == 0,
+                 "" if res.returncode == 0 else output[-6000:], time.time() - start)
+
+
+def message(box: Box, path: Path, bless: bool) -> Result:
+    kind, name, project = "antt-message", path.stem, MESSAGES
+    file = str(path.relative_to(project))
+    match directive(path):
+        case Directive("refused", kinds) if kinds:
+            res = box.run(project, "antt", "check", file)
+            missing = [k for k in kinds if f"{k}: " not in res.stdout and k not in res.stdout]
+            if res.returncode != 1 or missing:
+                return Result(kind, name, False, f"expected a refusal with {', '.join(kinds)}, "
+                              f"got exit status {res.returncode}:\n{res.stdout[-3000:]}")
+        case Directive("goals"):
+            res = box.run(project, "antt", "check", "--allow-holes", file)
+            if res.returncode != 0:
+                return Result(kind, name, False, res.stdout[-3000:])
+        case Directive("nf" | "type" as command, [definition]):
+            res = box.run(project, "antt", command, file, definition)
+            if res.returncode != 0:
+                return Result(kind, name, False, res.stdout[-3000:])
+        case _:
+            return Result(kind, name, False, "needs a `-- harness: refused KIND`, `goals`, "
+                          "`nf NAME` or `type NAME` line")
+    lines = [ln.removeprefix("src/") for ln in res.stdout.splitlines() if not COUNTS_RE.match(ln)]
+    return compare(kind, name, MESSAGES / f"{name}.txt", "\n".join(lines).rstrip() + "\n", bless)
+
+
+def run_antt_messages(box: Box, only: str | None, bless: bool) -> Iterator[Result]:
+    paths = [p for p in sorted((MESSAGES / "src").glob("*.antt"))
+             if p.stem != "Lib" and selected(p.stem, only)]
+    listed = set(re.findall(r"^mod (\w+)$", (MESSAGES / "src/Lib.antt").read_text(), re.M))
+    for path in paths:
+        if path.stem not in listed:
+            yield Result("antt-message", path.stem, False, "src/Lib.antt has no `mod` line for it")
+    with ThreadPoolExecutor(8) as pool:
+        yield from pool.map(lambda p: message(box, p, bless), paths)
+
+
+# ------------------------------------------------------------------ snapshots without a source
+
+def orphans() -> Iterator[Result]:
+    for folder, suffix, sources, source_suffix in [
+        (OUTPUT, ".txt", RUST / "examples", ".rs"),
+        (COMPILE_FAIL, ".stderr", COMPILE_FAIL, ".rs"),
+        (MESSAGES, ".txt", MESSAGES / "src", ".antt"),
+    ]:
+        for snapshot in sorted(folder.glob(f"*{suffix}")):
+            if not (sources / f"{snapshot.stem}{source_suffix}").exists():
+                yield Result("snapshot", snapshot.name, False, "nothing produces it: delete it")
+
+
+def report(result: Result) -> Result:
+    status = "ok  " if result.ok else "FAIL"
+    note = f" ({result.detail})" if result.ok and result.detail else ""
+    print(f"{status} {result.kind:<13} {result.name:<34} {result.seconds:5.1f}s{note}", flush=True)
+    if not result.ok and result.detail:
+        print("     " + result.detail.replace("\n", "\n     "), flush=True)
+    return result
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__,
+                                     formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--only", help="a chapter (ch03), an appendix (appc) or a name's start")
+    parser.add_argument("--kind", nargs="+", choices=KINDS, default=KINDS)
+    parser.add_argument("--bless", action="store_true", help="rewrite the snapshots")
+    parser.add_argument("--platform", help="run AnTT in the image of this platform")
+    args = parser.parse_args()
+
+    runs: list[Callable[[], Iterator[Result]]] = []
+    if "rust" in args.kind:
+        runs.append(lambda: run_rust(args.only, args.bless))
+    if "compile-fail" in args.kind:
+        runs.append(lambda: run_compile_fail(args.only, args.bless))
+    if "lean" in args.kind:
+        runs.append(lambda: run_lean(args.only, args.bless))
+
+    box = None
+    if {"antt", "antt-message"} & set(args.kind):
+        local = shutil.which("antt") and not args.platform
+        image = "rattle-book/workbench" + (f":{args.platform.split('/')[-1]}" if args.platform else "")
+        box = Box(None if local else image, args.platform)
+        if "antt" in args.kind:
+            runs.append(lambda: run_antt(box, args.only, args.bless))
+        if "antt-message" in args.kind:
+            runs.append(lambda: run_antt_messages(box, args.only, args.bless))
+    if not args.only:
+        runs.append(orphans)
+
+    try:
+        with ThreadPoolExecutor(len(runs) or 1) as pool:
+            batches = pool.map(lambda run: [report(result) for result in run()], runs)
+            results = [result for batch in batches for result in batch]
+    finally:
+        if box:
+            box.close()
+
+    if not results:
+        print(f"nothing matches --only {args.only}")
+    failed = sum(not result.ok for result in results)
+    print(f"\n{len(results) - failed} passed, {failed} failed")
+    return 1 if failed or not results else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

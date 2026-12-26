@@ -1,0 +1,13 @@
+-- harness: goals
+-- The lemma of this chapter with two holes.
+from Prim.Native.Nat use ℕ, ◌+◌
+from book.Ch04 use sum
+from std.List use List, [], ◌++◌, ◌∷◌
+from std.Path use ◌≡◌
+
+-- ANCHOR: code
+sum_append : (xs ys : List ℕ) → sum (xs ++ ys) ≡ sum xs + sum ys
+unfolding sum
+sum_append [] ys = ?empty
+sum_append (x ∷ xs) ys = ?more
+-- ANCHOR_END: code

@@ -1,0 +1,22 @@
+digraph G {
+  graph [bgcolor="white", fontname="Helvetica", fontsize=11, pad=0.2, nodesep=0.45, ranksep=0.55, rankdir=LR];
+  node  [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11,
+         color="#475569", fillcolor="#f1f5f9", penwidth=1.2, margin="0.14,0.08"];
+  edge  [color="#475569", fontname="Helvetica", fontsize=10, arrowsize=0.7];
+  person    [label="a person"];
+  statement [label="statement", fillcolor="#dbeafe", color="#1d4ed8"];
+  producer  [label="producer\n(not trusted)", fillcolor="#fee2e2", color="#b91c1c", style="rounded,filled,dashed"];
+  code      [label="code", fillcolor="#ffedd5", color="#c2410c"];
+  proof     [label="proof", fillcolor="#ffedd5", color="#c2410c"];
+  checker   [label="proof checker\n(small, trusted)", fillcolor="#dcfce7", color="#15803d"];
+  run       [label="run it"];
+  person -> statement [label="reads, owns"];
+  statement -> producer;
+  producer -> code;
+  producer -> proof;
+  statement -> checker;
+  code -> checker;
+  proof -> checker;
+  checker -> run [label="accepted"];
+  checker -> producer [label="refused, with a reason", style=dashed, constraint=false];
+}

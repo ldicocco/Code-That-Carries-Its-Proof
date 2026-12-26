@@ -1,0 +1,80 @@
+-- Chapter 6: equality and computation, with native numbers.
+from Prim.Native.Nat use ℕ, ◌*◌, ◌+◌, ◌/◌, ◌<◌, ◌≤◌
+from book.Ch04 use sum, sum_append
+from book.Ch05 use Shares
+from std.List use List, [], map, ◌++◌, ◌∷◌
+from std.Path use ap, fun_ext, refl, subst, ◌≡◌
+
+-- ANCHOR: transport
+move : {A : Type 0} (P : A → Type 0) {a b : A} → a ≡ b → P a → P b
+move P same h = subst P same h
+
+reorder : (food drinks : ℕ) → Shares (food + drinks) → Shares (drinks + food)
+reorder food drinks shares = subst (λ total. Shares total) omega shares
+-- ANCHOR_END: transport
+
+-- ANCHOR: leibniz
+leibniz : {A : Type 0} {a b : A} → ((P : A → Type 0) → P a → P b) → a ≡ b
+leibniz {a = a} alike = alike (λ x. a ≡ x) refl
+-- ANCHOR_END: leibniz
+
+-- ANCHOR: paths
+stand_still : {A : Type 0} (a : A) → a ≡ a
+stand_still a = λ i. a
+
+along : {A B : Type 0} (f : A → B) {a b : A} → a ≡ b → f a ≡ f b
+along f p = λ i. f (p i)
+
+agree : {A B : Type 0} {f g : A → B} → ((x : A) → f x ≡ g x) → f ≡ g
+agree h = λ i x. h x i
+-- ANCHOR_END: paths
+
+-- ANCHOR: doubles
+abbrev double : ℕ → ℕ
+double n = n + n
+
+abbrev twice : ℕ → ℕ
+twice n = 2 * n
+
+one_function : double ≡ twice
+one_function = fun_ext λ n. omega
+
+one_list : (xs : List ℕ) → map double xs ≡ map twice xs
+one_list xs = ap (λ f. map f xs) one_function
+-- ANCHOR_END: doubles
+
+-- ANCHOR: tip
+with_tip : ℕ → ℕ
+with_tip cents = cents + cents / 10
+
+le_with_tip : (cents : ℕ) → cents ≤ with_tip cents
+unfolding with_tip
+le_with_tip cents = omega
+
+still_some : (bill : ℕ) → 0 < bill → 0 < with_tip bill
+still_some bill some = omega (le_with_tip bill)
+-- ANCHOR_END: tip
+
+-- ANCHOR: tally
+unfoldable pub tally : ℕ → List ℕ → ℕ
+tally so_far [] = so_far
+tally so_far (x ∷ rest) = tally (so_far + x) rest
+
+tally_sum : (so_far : ℕ) (xs : List ℕ) → tally so_far xs ≡ so_far + sum xs
+unfolding tally sum
+tally_sum so_far [] = omega
+tally_sum so_far (x ∷ rest) = omega (tally_sum (so_far + x) rest)
+-- ANCHOR_END: tally
+
+-- ANCHOR: facts
+sum_first : (x : ℕ) (xs : List ℕ) → sum (x ∷ xs) ≡ x + sum xs
+unfolding sum
+sum_first x xs = refl
+
+tally_first : (x : ℕ) (xs : List ℕ) → tally 0 (x ∷ xs) ≡ x + tally 0 xs
+tally_first x xs = omega (tally_sum 0 (x ∷ xs), tally_sum 0 xs, sum_first x xs)
+
+tally_append : (xs ys : List ℕ) → tally 0 (xs ++ ys) ≡ tally 0 xs + tally 0 ys
+tally_append xs ys =
+  omega (tally_sum 0 (xs ++ ys), tally_sum 0 xs, tally_sum 0 ys, sum_append xs ys)
+-- ANCHOR_END: facts

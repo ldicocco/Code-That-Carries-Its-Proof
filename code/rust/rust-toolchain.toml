@@ -1,0 +1,8 @@
+# The book shows real compiler diagnostics, so the exact compiler is pinned.
+# rustup installs it automatically the first time you run cargo here.
+# rust-src is the standard library's source, which rust-analyzer needs; clippy is
+# the linter that CI runs.
+# 1.100 is also the minimum version (`rust-version` in Cargo.toml).
+[toolchain]
+channel = "1.100.1"
+components = ["rustfmt", "clippy", "rust-src"]

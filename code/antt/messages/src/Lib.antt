@@ -1,0 +1,16 @@
+-- One module for each file whose messages the book shows. Some are refused on purpose.
+mod ch03_a_from_or
+mod ch03_a_from_itself
+mod ch03_never_ends
+mod ch03_which_of_mere_or
+mod ch04_goals
+mod ch04_spaces
+mod ch04_shut
+mod ch04_zero_add
+mod ch04_tactic
+mod ch16_three_ways
+mod ch16_naive
+mod ch05_swap
+mod ch06_unary
+mod ch06_open
+mod ch06_native

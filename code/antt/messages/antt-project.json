@@ -1,0 +1,5 @@
+{
+  "name": "messages",
+  "mounts": {"book": "..", "std": "/opt/antt/lib", "native": "/opt/antt/lib/native"},
+  "native-extensions": ["nat"]
+}

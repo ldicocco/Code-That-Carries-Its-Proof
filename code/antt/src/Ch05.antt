@@ -1,0 +1,82 @@
+-- Chapter 5: types that mention values.
+from Prim.Native.Nat use ℕ, zero, suc, ◌+◌, ◌<◌, ◌≤◌
+from book.Ch04 use sum
+from book.Ch16 use Fair, split, split_fair
+from native.List use length, length-append
+from std.List use List, Mem, [], ◌++◌, ◌∷◌
+from std.Path use ◌∙◌, ◌≡◌
+
+-- ANCHOR: families
+abbrev pub Shares : ℕ → Type 0
+Shares total = (shares : List ℕ) × (sum shares ≡ total)
+
+abbrev Below : ℕ → Type 0
+Below n = (i : ℕ) × (i < n)
+-- ANCHOR_END: families
+
+-- ANCHOR: at
+at : {A : Type 0} → (xs : List A) → Below (length xs) → A
+at [] (i, h) = absurd (omega h)
+at (x ∷ xs) (zero, h) = x
+at (x ∷ xs) (suc i, h) = at xs (i, omega h)
+-- ANCHOR_END: at
+
+-- ANCHOR: riddle
+abbrev Riddle : Type 0
+Riddle = (xs : List ℕ) → 0 < length xs
+  → (m : ℕ) × Mem m xs × ((x : ℕ) → Mem x xs → x ≤ m)
+-- ANCHOR_END: riddle
+
+-- ANCHOR: beside
+swap_length : {A : Type 0} → (front back : List A)
+  → length (back ++ front) ≡ length (front ++ back)
+swap_length front back = omega (length-append)
+-- ANCHOR_END: beside
+
+-- ANCHOR: certified
+fair_split : (total guests : ℕ) → 0 < guests → (shares : List ℕ) × Fair total guests shares
+fair_split total guests some = (split total guests, split_fair total guests some)
+-- ANCHOR_END: certified
+
+-- ANCHOR: meets
+-- the programs that take an `x` with `Pre x` to a `y` with `Post x y`
+abbrev pub Meets : (A B : Type 0) → (A → Type 0) → (A → B → Type 0) → Type 0
+Meets A B Pre Post = (x : A) → Pre x → (y : B) × Post x y
+
+fair_split' : Meets (ℕ × ℕ) (List ℕ) (λ bill. 0 < bill.1) (λ bill. Fair bill.0 bill.1)
+fair_split' (total, guests) some = fair_split total guests some
+-- ANCHOR_END: meets
+
+-- ANCHOR: weaken
+weaken : {A B : Type 0} {Pre Pre' : A → Type 0} {Post Post' : A → B → Type 0}
+  → ((x : A) → Pre' x → Pre x)
+  → ((x : A) (y : B) → Post x y → Post' x y)
+  → Meets A B Pre Post → Meets A B Pre' Post'
+weaken enough implies f x ready =
+  let (y, done) = f x (enough x ready) in (y, implies x y done)
+-- ANCHOR_END: weaken
+
+-- ANCHOR: bill
+-- one line for each guest, as long as there are shares
+unfoldable deal : {Name : Type 0} → List Name → List ℕ → List (Name × ℕ)
+deal (name ∷ names) (share ∷ shares) = (name, share) ∷ deal names shares
+deal _ _ = []
+
+unfoldable pub owed : {Name : Type 0} → List (Name × ℕ) → ℕ
+owed [] = 0
+owed (line ∷ lines) = line.1 + owed lines
+
+owed_deal : {Name : Type 0} → (names : List Name) (shares : List ℕ)
+  → length shares ≡ length names → owed (deal names shares) ≡ sum shares
+unfolding deal owed sum
+owed_deal [] [] same = omega
+owed_deal [] (share ∷ shares) same = absurd (omega same)
+owed_deal (name ∷ names) [] same = absurd (omega same)
+owed_deal (name ∷ names) (share ∷ shares) same = omega (owed_deal names shares (omega same))
+
+pub bill : {Name : Type 0} → (total : ℕ) (names : List Name) → 0 < length names
+  → (lines : List (Name × ℕ)) × (owed lines ≡ total)
+bill total names some =
+  let (shares, fair) = fair_split total (length names) some in
+  (deal names shares, owed_deal names shares fair.count ∙ fair.exact)
+-- ANCHOR_END: bill

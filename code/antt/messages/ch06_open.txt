@@ -1,0 +1,12 @@
+ch06_open.antt:10:28: goal ? in `closed`
+    total : ℕ
+    guests : ℕ
+    some : 0 < guests
+  ⊢ length (split total guests) ≡ guests  (`length (split total guests)` computes no further: `length` matches on `split total guests`)
+ch06_open.antt:14:28: goal ? in `opened`
+    total : ℕ
+    guests : ℕ
+    some : 0 < guests
+    unfolding split
+  ⊢ length (split total guests) ≡ guests  (unfolded: length (replicate (total % guests) (total / guests + 1) ++ replicate (guests - total % guests) (total / guests)) ≡ guests)  (`replicate (total % guests) (total / guests + 1) ++ replicate (guests - total % guests) (total / guests)` computes no further: `◌++◌` matches on `replicate (total % guests) (total / guests + 1)`)
+    (to paste this, add: from Prim.Native.Nat use ◌%◌, ◌+◌, ◌-◌, ◌/◌; from native.List use replicate; from std.List use ◌++◌)

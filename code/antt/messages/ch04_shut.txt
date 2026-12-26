@@ -1,0 +1,11 @@
+ch04_shut.antt:11:14: TypeMismatch: in `twice_is`: write the line `unfolding twice` under the signature, as its one such line: a trial run with it got past this refusal
+  `omega` may prove what is wanted; `omega h` also reads a term `h`
+  `twice` does not unfold here: if the body needs it, name it on an `unfolding` line under this declaration's signature (in a `mutual` block: first inside the block; a definition unfolds by itself only if it is marked `abbrev` and unfolds nothing itself; a line can name it in its own module and those below it, and everywhere if it is marked `unfoldable`)
+  expected type `twice n ≡ n + n`, but this has type `twice n ≡ twice n`
+ch04_shut.antt:10:1: note: a trial run of this declaration was admitted by the kernel. (in `twice_is`)
+  That run had the line `unfolding twice` under its signature.
+  antt tried what this refusal may wait on.
+  Nothing of the trial is kept: the declaration stays refused until the line is written.
+  Added: `twice` (`messages.ch04_shut.twice`).
+  These suffice; fewer may do.
+  Each added name stands on that line as this file can write it there.

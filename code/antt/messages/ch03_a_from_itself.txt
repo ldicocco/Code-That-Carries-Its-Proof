@@ -1,0 +1,2 @@
+ch03_a_from_itself.antt:5:14: Unsupported: in `everything`: `everything` refers to a member of its own declaration group here; the sort being declared may occur only as the target of a constructor field, and a function refers to itself only by a structural call
+  an application, inside a clause that has split some argument by a constructor pattern, to that constructor's field (its name alone is read as a call only where it is no member of a `mutual` block, begins with implicit arguments, and the clause decides them)

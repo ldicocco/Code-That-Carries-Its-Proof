@@ -1,0 +1,12 @@
+-- harness: refused TypeMismatch
+-- The native `+` computes on numerals. On a variable it stays as it is, on either side.
+from Prim.Native.Nat use ℕ, ◌+◌
+from std.Path use refl, ◌≡◌
+
+-- ANCHOR: code
+add_zero : (n : ℕ) → n + 0 ≡ n
+add_zero n = refl
+
+zero_add : (n : ℕ) → 0 + n ≡ n
+zero_add n = refl
+-- ANCHOR_END: code

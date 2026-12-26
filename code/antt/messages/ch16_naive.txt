@@ -1,0 +1,9 @@
+ch16_naive.antt:18:3: NoProofFound: in `naive_sum`: list a lemma about the terms that it did not look into — `grind` found no proof.
+  It did not look into `sum`, `replicate {0}`, so these may not break the goal: the goal fails, where it asks for `sum (naive total guests) ≡ total`, at `sum (replicate guests (total / guests))` = `0`, `total` = `1`, `guests` = `2`, `total % guests` = `1`, `guests * (total / guests)` = `0`
+  (to paste this, add: from Prim.Native.Nat use ◌%◌, ◌*◌)
+ch16_naive.antt:15:1: note: a trial run of this declaration was refused too. (in `naive_sum`)
+  That run had the line `unfolding naive sum replicate` under its signature.
+  antt tried what this refusal may wait on.
+  That run's refusal: `grind`: the goal does not follow.
+  The hypotheses hold, and the goal fails, where it asks for `sum (naive total guests) ≡ total`, at `sum (naive total guests)` = `0`, `total` = `1`, `guests` = `2`, `total % guests` = `1`, `guests * (total / guests)` = `0`
+  …[+143 bytes].

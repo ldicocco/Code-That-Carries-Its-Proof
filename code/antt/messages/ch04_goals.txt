@@ -1,0 +1,10 @@
+ch04_goals.antt:11:20: goal ?empty in `sum_append`
+    ys : List ℕ
+    unfolding sum
+  ⊢ sum ([] ++ ys) ≡ sum [] + sum ys  (computed: sum ys ≡ 0 + sum ys)  (`sum ys` computes no further: `sum` matches on `ys`)
+ch04_goals.antt:12:26: goal ?more in `sum_append`
+    x : ℕ
+    xs : List ℕ
+    ys : List ℕ
+    unfolding sum
+  ⊢ sum (x ∷ xs ++ ys) ≡ sum (x ∷ xs) + sum ys  (computed: x + sum (xs ++ ys) ≡ x + sum xs + sum ys)  (`xs ++ ys` computes no further: `◌++◌` matches on `xs`; `sum ys` computes no further: `sum` matches on `ys`)

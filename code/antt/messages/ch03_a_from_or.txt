@@ -1,0 +1,2 @@
+ch03_a_from_or.antt:7:10: MissingCases: in `left_of`: write the clause `left_of {A = A} {B = B} (std.Logic.inr _) = …`
+  no clause covers the case `left_of {A = A} {B = B} (std.Logic.inr _)`, and its index equations do not rule it out

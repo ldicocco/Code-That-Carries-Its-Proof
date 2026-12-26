@@ -1,0 +1,6 @@
+ch06_unary.antt:9:14: TypeMismatch: in `zero_add`: expected type `0 + n ≡ n`, but this has type `0 + n ≡ 0 + n`
+  computed as far as they go, the two types are `Path ℕ (0 + n) n` (expected) and `Path ℕ (0 + n) (0 + n)` (found)
+  `0 + n` computes no further: `◌+◌` matches on `n`
+ch06_unary.antt:12:17: TypeMismatch: in `append_nil`: expected type `xs ++ [] ≡ xs`, but this has type `xs ++ [] ≡ xs ++ []`
+  computed as far as they go, the two types are `Path (List ℕ) (xs ++ []) xs` (expected) and `Path (List ℕ) (xs ++ []) (xs ++ [])` (found)
+  `xs ++ []` computes no further: `◌++◌` matches on `xs`

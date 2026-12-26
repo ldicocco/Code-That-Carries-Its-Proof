@@ -1,0 +1,9 @@
+-- harness: refused TacticRefused
+-- `omega` says why it fails.
+from Prim.Native.Nat use ℕ, ◌+◌, ◌-◌
+from std.Path use ◌≡◌
+
+-- ANCHOR: code
+back : (r g : ℕ) → r + (g - r) ≡ g
+back r g = omega
+-- ANCHOR_END: code

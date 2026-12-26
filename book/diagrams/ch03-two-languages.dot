@@ -1,0 +1,13 @@
+digraph G {
+  graph [bgcolor="white", fontname="Helvetica", fontsize=11, pad=0.2, nodesep=0.5, ranksep=0.5, rankdir=LR];
+  node  [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11,
+         color="#475569", fillcolor="#f1f5f9", penwidth=1.2, margin="0.14,0.08"];
+  edge  [color="#475569", fontname="Helvetica", fontsize=10, arrowsize=0.7];
+  program  [label="program\nmay loop, may panic", fillcolor="#fee2e2", color="#b91c1c"];
+  rtype    [label="Rust's type:\n\"if it returns, a u32\"", fillcolor="#fee2e2", color="#b91c1c"];
+  contract [label="contract: a type\nover its values", fillcolor="#dbeafe", color="#1d4ed8"];
+  proof    [label="proof: a term\nthat always ends", fillcolor="#ffedd5", color="#c2410c"];
+  program -> rtype [label="has"];
+  program -> contract [label="is described by"];
+  proof -> contract [label="has type"];
+}

@@ -1,0 +1,32 @@
+-- Chapter 5: vectors that know their length, with the unary numbers of the textbook.
+from std.Nat use ℕ, zero, suc, ◌+◌, add_comm
+from std.Path use subst
+
+-- ANCHOR: vect
+pub data Vect (A : Type 0) : ℕ → Type 0 where
+  nil : Vect A zero
+  cons : {n : ℕ} → A → Vect A n → Vect A (suc n)
+-- ANCHOR_END: vect
+
+-- ANCHOR: head
+head : {A : Type 0} {n : ℕ} → Vect A (suc n) → A
+head (cons first rest) = first
+-- ANCHOR_END: head
+
+-- ANCHOR: append
+unfoldable pub append : {A : Type 0} {m n : ℕ} → Vect A n → Vect A m → Vect A (m + n)
+append nil ys = ys
+append (cons x xs) ys = cons x (append xs ys)
+-- ANCHOR_END: append
+
+-- ANCHOR: swap
+-- the first `n` guests go to the end of the table
+swap : {A : Type 0} {m n : ℕ} → Vect A n → Vect A m → Vect A (m + n)
+swap {A} {m} {n} front back = subst (Vect A) (add_comm n m) (append back front)
+-- ANCHOR_END: swap
+
+-- ANCHOR: lazy
+-- has the type of `swap`, and leaves everybody where they are
+stay : {A : Type 0} {m n : ℕ} → Vect A n → Vect A m → Vect A (m + n)
+stay front back = append front back
+-- ANCHOR_END: lazy

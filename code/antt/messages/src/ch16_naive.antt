@@ -1,0 +1,19 @@
+-- harness: refused NoProofFound
+-- The function that loses cents has no such proof.
+from Prim.Native.Nat use ℕ, ◌/◌, ◌<◌
+from book.Ch04 use sum
+from book.Ch16 use sum_replicate
+from native.List use replicate
+from native.Nat use div-add-mod, mod-lt
+from std.List use List
+from std.Path use ◌≡◌
+
+-- ANCHOR: code
+unfoldable naive : ℕ → ℕ → List ℕ
+naive total guests = replicate guests (total / guests)
+
+naive_sum : (total guests : ℕ) → 0 < guests → sum (naive total guests) ≡ total
+unfolding naive
+naive_sum total guests some =
+  grind (sum_replicate, mod-lt total some, div-add-mod total guests)
+-- ANCHOR_END: code

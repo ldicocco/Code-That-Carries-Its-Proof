@@ -1,0 +1,8 @@
+-- harness: refused Scope
+-- Without spaces, an operator is part of a name.
+from Prim.Native.Nat use ℕ, ◌+◌
+
+-- ANCHOR: code
+twice : ℕ → ℕ
+twice n = n+n
+-- ANCHOR_END: code

@@ -1,0 +1,4 @@
+ch06_native.antt:10:14: TypeMismatch: expected type `n + 0 ≡ n`, but this has type `n + 0 ≡ n + 0` — `omega` may prove what is wanted; `omega h` also reads a term `h` (in `add_zero`)
+ch06_native.antt:13:15: TypeMismatch: in `add_suc`: expected type `n + suc m ≡ suc (n + m)`, but this has type `n + suc m ≡ n + suc m`
+  `omega` may prove what is wanted; `omega h` also reads a term `h`
+ch06_native.antt:16:14: TypeMismatch: expected type `0 + n ≡ n`, but this has type `0 + n ≡ 0 + n` — `omega` may prove what is wanted; `omega h` also reads a term `h` (in `zero_add`)

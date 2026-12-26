@@ -1,0 +1,79 @@
+-- Chapter 4: AnTT for Lean readers.
+from Prim.Native.Nat use ℕ, ◌*◌, ◌+◌
+from std.List use List, [], ◌++◌, ◌∷◌
+from std.Path use ap, sym, ◌∎, ◌≡⟨◌⟩◌, ◌≡◌
+
+-- ANCHOR: sum
+unfoldable pub sum : List ℕ → ℕ
+sum [] = 0
+sum (x ∷ rest) = x + sum rest
+-- ANCHOR_END: sum
+
+-- ANCHOR: sum_append
+pub sum_append : (xs ys : List ℕ) → sum (xs ++ ys) ≡ sum xs + sum ys
+unfolding sum
+sum_append [] ys = omega
+sum_append (x ∷ xs) ys = omega (sum_append xs ys)
+-- ANCHOR_END: sum_append
+
+-- ANCHOR: map
+map {ℓ κ} : {A : Type ℓ} {B : Type κ} → (A → B) → List A → List B
+map f [] = []
+map f (x ∷ rest) = f x ∷ map f rest
+-- ANCHOR_END: map
+
+-- ANCHOR: record
+pub record Line : Type 0 where
+  pub price : ℕ
+  pub quantity : ℕ
+
+amount : Line → ℕ
+amount line = line.price * line.quantity
+
+coffees : Line
+coffees = record { price = 250; quantity = 2 }
+-- ANCHOR_END: record
+
+-- ANCHOR: data
+data Payment : Type 0 where
+  cash : (given : ℕ) → Payment
+  card : Payment
+
+given_or : Payment → ℕ → ℕ
+given_or (cash given) _ = given
+given_or card due = due
+-- ANCHOR_END: data
+
+-- ANCHOR: elim
+given_or' : Payment → ℕ → ℕ
+given_or' payment due = elim payment [ cash given ↦ given | card ↦ due ]
+-- ANCHOR_END: elim
+
+-- ANCHOR: chain
+swap_ends : (a b c : ℕ) → a + b ≡ c → c + b ≡ a + (b + b)
+swap_ends a b c h =
+  c + b
+  ≡⟨ ap (λ t. t + b) (sym h) ⟩ a + b + b
+  ≡⟨ omega ⟩ a + (b + b) ∎
+-- ANCHOR_END: chain
+
+-- ANCHOR: instance
+record Priced (A : Type 0) : Type 0 where
+  cents : A → ℕ
+
+instance line_priced : Priced Line
+line_priced = record { cents = amount }
+
+cost : {A : Type 0} ⦃p : Priced A⦄ → List A → ℕ
+cost ⦃p⦄ [] = 0
+cost ⦃p⦄ (x ∷ rest) = p.cents x + cost rest
+-- ANCHOR_END: instance
+
+-- ANCHOR: shut
+twice : ℕ → ℕ
+twice n = n + n
+
+twice_even : (n : ℕ) → twice n ≡ 2 * n
+unfolding twice
+twice_even n = omega
+-- ANCHOR_END: shut

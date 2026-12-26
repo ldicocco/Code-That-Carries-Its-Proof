@@ -1,0 +1,15 @@
+error: generic parameters may not be used in const operations
+ --> compile_fail/ch05_concat.rs:4:73
+  |
+4 | fn join<T, const N: usize, const M: usize>(a: [T; N], b: [T; M]) -> [T; N + M] {
+  |                                                                         ^ cannot perform const operation using `N`
+  |
+  = help: const parameters may only be used as standalone arguments here, i.e. `N`
+
+error: generic parameters may not be used in const operations
+ --> compile_fail/ch05_concat.rs:4:77
+  |
+4 | fn join<T, const N: usize, const M: usize>(a: [T; N], b: [T; M]) -> [T; N + M] {
+  |                                                                             ^ cannot perform const operation using `M`
+  |
+  = help: const parameters may only be used as standalone arguments here, i.e. `M`

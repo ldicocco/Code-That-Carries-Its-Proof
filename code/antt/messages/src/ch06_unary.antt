@@ -1,0 +1,13 @@
+-- harness: refused TypeMismatch
+-- Two equations that are true, and that computing does not show.
+from std.List use List, [], ◌++◌
+from std.Nat use ℕ, ◌+◌
+from std.Path use refl, ◌≡◌
+
+-- ANCHOR: code
+zero_add : (n : ℕ) → 0 + n ≡ n
+zero_add n = refl
+
+append_nil : (xs : List ℕ) → xs ++ [] ≡ xs
+append_nil xs = refl
+-- ANCHOR_END: code

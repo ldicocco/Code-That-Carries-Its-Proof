@@ -1,0 +1,104 @@
+<!-- draft: rattle 3237c14 -->
+# Appendix C · An AnTT, Lean and Rust Dictionary
+
+Read a row from the column that you know. An empty cell means that there is nothing
+corresponding, which is information too. The AnTT forms are those of the book's checked
+files and of AnTT's primer at the pin.
+
+> [!NOTE]
+> **Draft.** The tables will grow with the chapters.
+
+## Files and names
+
+| | AnTT | Lean 4 | Rust |
+|---|---|---|---|
+| project file | `antt-project.json` | `lakefile.toml` | `Cargo.toml` |
+| root module | `src/Lib.antt` | `Book.lean` | `src/lib.rs` |
+| child module | `pub mod Ch03` | `import Book.Ch03` | `pub mod ch03;` |
+| bring names in | `from M use a, b` | `open M (a b)` | `use m::{a, b};` |
+| rename | `use M as N` | | `use m as n;` |
+| visible outside | `pub` | default, `private` hides | `pub` |
+| comment | `-- …`, `{- … -}` | `-- …`, `/- … -/` | `// …`, `/* … */` |
+| check it | `antt check src` | `lake build` | `cargo check` |
+| compute a term | `antt nf FILE NAME` | `#reduce`, `#eval` | |
+
+## Definitions
+
+| | AnTT | Lean 4 | Rust |
+|---|---|---|---|
+| definition | `f : A → B` then `f x = e` | `def f (x : A) : B := e` | `fn f(x: A) -> B { e }` |
+| theorem | the same | `theorem f … : P := …` | |
+| always unfolded | `abbrev` | `abbrev` | |
+| opened on request | `unfolding f` | `unfold f` | |
+| function value | `λ x. e` | `fun x => e` | `\|x\| e` |
+| implicit argument | `{x : A}` | `{x : A}` | inferred type parameter |
+| giving it | `f {x = e}` | `f (x := e)` | `f::<T>` |
+| instance argument | `⦃p : C A⦄` | `[C A]` | `A: C` |
+| an instance | `instance i : C ℕ` | `instance : C Nat` | `impl C for u64` |
+| local name | `let x = e in b` | `let x := e; b` | `let x = e; b` |
+| a gap | `?`, `?name` | `sorry`, `?_` | `todo!()` |
+| let the checker find it | `_` | `_` | `_` |
+| an assumption without proof | `axiom f : A` | `axiom f : A` | |
+
+## Data
+
+| | AnTT | Lean 4 | Rust |
+|---|---|---|---|
+| sum type | `data T : Type 0 where` | `inductive T where` | `enum T` |
+| product type | `record P : Type 0 where` | `structure P where` | `struct P` |
+| a value of it | `record { a = 1; b = 2 }` | `{ a := 1, b := 2 }` | `P { a: 1, b: 2 }` |
+| changed copy | `record p { a = 3 }` | `{ p with a := 3 }` | `P { a: 3, ..p }` |
+| match | clauses, or `elim e [ p ↦ a \| q ↦ b ]` | `match e with \| p => a` | `match e { p => a }` |
+| pair | `(a, b)`, `.0`, `.1` | `(a, b)`, `.1`, `.2` | `(a, b)`, `.0`, `.1` |
+| choice | `A ⊎ B`: `inl`, `inr` | `A ⊕ B`: `.inl`, `.inr` | `Result<A, B>` |
+| indexed data type | `data V (A : Type 0) : ℕ → Type 0 where` | `inductive V (α : Type) : Nat → Type where` | const generics, in part |
+| index below `n` | `(i : ℕ) × (i < n)` | `Fin n` | |
+| option | `some x`, `none` | `some x`, `none` | `Some(x)`, `None` |
+| list | `x ∷ xs`, `[]`, `[ a, b ]` | `x :: xs`, `[]`, `[a, b]` | `vec![a, b]` |
+
+## Logic
+
+| | AnTT | Lean 4 |
+|---|---|---|
+| implication, for all | `A → B`, `(x : A) → P x` | `A → B`, `∀ x, P x` |
+| and | `A × B`, flat | `A ∧ B` |
+| or, with the side | `A ⊎ B` | `A ⊕ B` |
+| or, without it | `A ∨₁ B` | `A ∨ B` |
+| there is, with the witness | `(x : A) × P x` | `{ x // P x }` |
+| there is, without it | `∥ ((x : A) × P x) ∥₁` | `∃ x, P x` |
+| if and only if | `A ↔ B`: `.0`, `.1` | `A ↔ B`: `.mp`, `.mpr` |
+| falsity, negation | `⊥`, `¬ A` | `False`, `¬A` |
+| truth | `Unit`, `tt` | `True`, `trivial` |
+| from falsity, anything | `absurd h` | `h.elim`, `absurd` |
+| decided | `Dec A`: `yes`, `no` | `Decidable A`: `isTrue`, `isFalse` |
+| a type of statements | `IsProp A` | `Prop` |
+| excluded middle | `Prim.Axiom.lem`, opt-in | `Classical.em` |
+
+## Equality
+
+| | AnTT | Lean 4 |
+|---|---|---|
+| the statement | `a ≡ b` | `a = b` |
+| the two are the same | `refl` | `rfl` |
+| backwards | `sym p` | `p.symm` |
+| one after the other | `p ∙ q` | `p.trans q` |
+| apply a function | `ap f p` | `congrArg f p` |
+| carry along an equation | `subst P p x` | `p ▸ x` |
+| functions that agree | `fun_ext h` | `funext h` |
+| a chain | `a ≡⟨ p ⟩ b ≡⟨ q ⟩ c ∎` | `calc a = b := p; _ = c := q` |
+| different | `a ≢ b` | `a ≠ b` |
+
+## Numbers
+
+| | AnTT, native | AnTT, unary | Lean 4 |
+|---|---|---|---|
+| module | `Prim.Native.Nat` | `std.Nat` | core |
+| type | `ℕ` | `ℕ` | `Nat` |
+| constructors | `zero`, `suc n` | `zero`, `suc n` | `0`, `n + 1` |
+| a numeral in a pattern | no: write `zero` | no | yes |
+| `n + 0` and `n` | equal by `omega` | the same by `refl` | the same by `rfl` |
+| `0 + n` and `n` | equal by `omega` | equal by a lemma | equal by a lemma |
+| `a - b` for `a < b` | 0 | 0 | 0 |
+| laws | `native.Nat` | `std.Nat` | `Nat` |
+
+The last row but one deserves a second look whenever you read a contract.

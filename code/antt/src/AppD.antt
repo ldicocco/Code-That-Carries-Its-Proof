@@ -1,0 +1,67 @@
+-- Appendix D: one small example for each tactic.
+from Prim.Native.Nat use ℕ, ◌*◌, ◌+◌, ◌-◌, ◌<◌, ◌≤◌
+from native.List use length, length-append
+from native.Nat use zero-add
+from std.Bool use Bool, cond
+from std.List use List, ◌++◌
+from std.Path use refl, ◌≡◌
+
+-- ANCHOR: refl
+closed_numbers : 2 + 3 ≡ 5
+closed_numbers = refl
+-- ANCHOR_END: refl
+
+-- ANCHOR: assumption
+have_it : {A B : Type 0} → A × B → B
+have_it h = assumption
+-- ANCHOR_END: assumption
+
+-- ANCHOR: rw
+rewrite_goal : (P : ℕ → Type 0) (a b : ℕ) → a ≡ b → P b → P a
+rewrite_goal P a b e h = rw e h
+
+rewrite_fact : (P : ℕ → Type 0) (a b : ℕ) → a ≡ b → P a → P b
+rewrite_fact P a b e h = rw e at h
+-- ANCHOR_END: rw
+
+-- ANCHOR: simp
+rewrite_all : (f : ℕ → ℕ) (n : ℕ) → f (0 + (0 + n)) ≡ f n
+rewrite_all f n = simp zero-add
+-- ANCHOR_END: simp
+
+-- ANCHOR: omega
+linear : (a b c : ℕ) → a ≤ b → b < c → c - a + a ≡ c
+linear a b c h k = omega
+-- ANCHOR_END: omega
+
+-- ANCHOR: cc
+congruence : (f : ℕ → ℕ → ℕ) (a b c d : ℕ) → a ≡ b → c ≡ d → f a d ≡ f b c
+congruence f a b c d p q = cc
+-- ANCHOR_END: cc
+
+-- ANCHOR: grind
+together : (xs ys : List ℕ) (n : ℕ) → length xs ≡ n → length ys < n
+    → length (xs ++ ys) < 2 * n
+together xs ys n h k = grind length-append
+-- ANCHOR_END: grind
+
+-- ANCHOR: search
+by_lemma : (P Q R : ℕ → Type 0) → ((n : ℕ) → P n → Q n) → ((n : ℕ) → Q n → R n)
+    → P 7 → R 7
+by_lemma P Q R f g h = search
+-- ANCHOR_END: search
+
+-- ANCHOR: cases
+unfoldable at_most : Bool → ℕ → ℕ → ℕ
+at_most member price limit = cond member limit price
+
+cases : (member : Bool) (price limit : ℕ) → limit ≤ price
+    → at_most member price limit ≤ price
+unfolding at_most
+cases member price limit h = grind_qf
+-- ANCHOR_END: cases
+
+-- ANCHOR: first_of
+either_way : (a b : ℕ) → a ≡ b → b ≤ a
+either_way a b h = first_of (assumption, omega)
+-- ANCHOR_END: first_of

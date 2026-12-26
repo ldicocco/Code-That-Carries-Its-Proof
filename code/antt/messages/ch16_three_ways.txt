@@ -1,0 +1,1 @@
+std.List.◌∷◌ 334 (std.List.◌∷◌ 333 (std.List.◌∷◌ 333 std.List.[]))

@@ -1,0 +1,10 @@
+-- harness: refused ConstructorOfWrongType
+-- The truncated "or" does not say which side holds.
+from Prim.Native.Nat use ℕ
+from std.Logic use inl, inr, ◌∨₁◌
+
+-- ANCHOR: code
+which : {A B : Type 0} → A ∨₁ B → ℕ
+which (inl a) = 0
+which (inr b) = 1
+-- ANCHOR_END: code

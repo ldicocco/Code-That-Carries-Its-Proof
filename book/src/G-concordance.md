@@ -1,0 +1,55 @@
+<!-- draft: rattle 3237c14 -->
+# Concordance with Types, Proofs and Ownership
+
+*Types, Proofs and Ownership* (TPO) develops the theory that this book uses. You do not have
+to have read it: what we need is explained again here, more briefly. This appendix tells you
+where the long version is.
+
+## By chapter of this book
+
+| Here | In TPO | What TPO adds |
+|---|---|---|
+| 1 The Checker Problem | 31 Proving Programs Correct | a sorting function and a binary search, specified and proved in Lean |
+| 2 Rattle in One Sitting | 1 Two Languages, One Idea | the first steps with Lean |
+| 3 Propositions as Types, Again | 4, 5, 10 | natural deduction, intuitionism, and the correspondence in full |
+| 4 AnTT for Lean Readers | 2 Lean 4 for Rust Programmers | the language that this chapter compares with |
+| 5 Types That Mention Values | 30 Dependent Types | Π and Σ, `Vect`, `Fin`, universes, const generics |
+| 6 Equality and Computation | 30; 7 for reduction | β-reduction, confluence |
+| 7 Values and Their Models | 31; 26 for references | functional models of mutation |
+| 8 Contracts and Operators | 31 | `requires` and `ensures` as hypotheses and conclusions |
+| 9 Invariants, Ghosts and Laws | 14, 25, 30 | dictionaries, typestate, refinement types |
+| 10 Linear by Default | 6, 21 to 25 | structural rules, linear logic, the affine calculus and its safety proof |
+| 11 Loops and Termination | 31 | well-founded recursion |
+| 12 Unsafe Code and Separation Logic | 26 to 29, 32 | a calculus of borrows, NLL and Polonius, RustBelt |
+| 13 Concurrency, Effects and IO | 20 Monads and Effects | effects as types |
+| 14 Two Kernels, Two Theories | 5, 10, 30 | classical axioms, proof irrelevance, universes |
+| 15 Automation | Appendix D | the tactics of Mathlib |
+| 16 One Theorem, Three Ways | 31 | |
+| 17 Verifying Rust in Place | 31, "The landscape" | an overview of the tools |
+| 18 From MIR to Bytes | 9 Type Safety, Proved | what a proof about a language looks like |
+| 19 What the Proof Does Not Say | 31, "What a proof gives you" | |
+| 20 to 22 | 33 The Verdict | |
+
+## By idea
+
+| Idea | TPO | Here |
+|---|---|---|
+| the structural rules: use twice, throw away | 6 | 10 |
+| `Copy` and the exponential `!` | 23 | 10 |
+| `Drop` as weakening with an effect | 24 | 10 |
+| typestate | 25 | 10, 21 |
+| a borrow as a capability with a region | 26 | 12 |
+| `&mut` as a pair of old and new value | 31 | 7 |
+| a trait as a dictionary | 14 | 4, 9 |
+| induction as recursion | 10 | 3 |
+| proof irrelevance | 10 | 14 |
+| semantic types and `unsafe` | 32 | 12 |
+
+## Terms that differ
+
+| TPO says | This book says | Why |
+|---|---|---|
+| specification | contract, or statement | a contract is attached to a function |
+| affine | affine, and linear | Rattle has both, and the difference matters |
+| proposition (`Prop`) | proposition, mere proposition | AnTT has no `Prop` |
+| ghost code | ghost field, ghost member | Rattle's terms |

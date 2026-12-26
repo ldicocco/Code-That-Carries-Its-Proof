@@ -1,0 +1,15 @@
+# Build output
+target/
+.lake/
+# The book build: intermediate files and chapter previews
+/book/.build/
+# The compiler that docker/bootstrap.sh packs for the `rattle` image
+/docker/dist/
+# Python
+__pycache__/
+*.py[cod]
+# OS
+.DS_Store
+# The author's plan and reading, kept outside the repository
+/planning/
+/.references/

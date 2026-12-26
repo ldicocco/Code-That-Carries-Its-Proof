@@ -1,0 +1,2 @@
+ch04_zero_add.antt:8:14: TypeMismatch: expected type `n + 0 ≡ n`, but this has type `n + 0 ≡ n + 0` — `omega` may prove what is wanted; `omega h` also reads a term `h` (in `add_zero`)
+ch04_zero_add.antt:11:14: TypeMismatch: expected type `0 + n ≡ n`, but this has type `0 + n ≡ 0 + n` — `omega` may prove what is wanted; `omega h` also reads a term `h` (in `zero_add`)

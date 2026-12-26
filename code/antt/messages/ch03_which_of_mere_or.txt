@@ -1,0 +1,3 @@
+ch03_which_of_mere_or.antt:8:8: ConstructorOfWrongType: in `which`: write one of its constructors (`∣◌∣₁`, `Prim.squash₁`), a variable or `_`
+  this pattern's constructor `inl` is no constructor of `∥◌∥₁`, the type that is matched on here (`◌∨₁◌ {0, 0} A B`): it belongs to `std.Logic.◌⊎◌`
+  `A`, `B` are not in scope here, so what is shown does not paste back as it stands; those that their clause passes over on the left, as `_` or implicit arguments, name there first: `{name = …}`

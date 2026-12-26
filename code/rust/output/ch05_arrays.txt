@@ -1,0 +1,4 @@
+[("Ada", 334), ("Kurt", 333), ("Per", 333)]
+Some(["Ada", "Kurt", "Per"])
+None
+&[u32; 3] takes 8 bytes, &[u32] takes 16
