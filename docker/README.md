@@ -5,9 +5,8 @@
 | `rattle-book/workbench` | `docker build --target workbench -t rattle-book/workbench docker` | AnTT and its libraries, Lean 4, Rust | native (arm64 and x86-64) |
 | `rattle-book/verifiers` | `docker build --target verifiers -t rattle-book/verifiers docker` | Kani, Verus, Creusot, Aeneas; only for Chapter 17 | native (arm64 and x86-64) |
 | `rattle-book/bootstrap` | `docker/bootstrap.sh` | what builds the Rattle compiler from source | native, with x86-64 programs from stage 2 on |
-| `rattle-book/rattle` | not written yet | the Rattle compiler, Bazel, Rattle's libraries | `linux/amd64` |
 
-There are no prebuilt images and none are published. The images for Rattle are built from the
+There are no prebuilt images and none are published. The Rattle compiler is built from the
 sources of the pinned commit (`RATTLE_REV` in the [`Dockerfile`](Dockerfile)). Appendix A of the
 book explains the setup step by step; this page is for whoever maintains the images.
 
@@ -40,7 +39,24 @@ docker/bootstrap.sh shell                 # look around in the build volume
 
 The work is in the volume `rattle-book-bootstrap`. To continue after an interruption, start
 the script again. To begin anew, remove the volume. Rattle's authors give four to six hours
-on 12 cores with 32 GiB. The result goes to `docker/dist/`, which git ignores.
+on 12 cores with 32 GiB. On an M4 Pro with 12 GiB and ten processors it took 3 hours and 46
+minutes. The result goes to `docker/dist/`, which git ignores.
+
+## Using the compiler
+
+```sh
+docker/rattle.sh          # start the container `rattle-book-rattle`
+docker/rattle.sh stop     # remove it
+```
+
+The container uses the image and the volume of the bootstrap, and the newest compiler that has been
+finished there, from stage 2 on. It never writes to that volume. On the first start it checks
+Rattle's logic and the contracts of the crate `core`, about a minute, and keeps them in the volume
+`rattle-book-rattle`. When the book's AnTT library changes, the logic step is repeated once.
+
+[`code/rattle/check.sh`](../code/rattle/check.sh) runs the compiler's steps on one crate. The
+harness calls it (`tools/run_examples.py --kind rattle`), and skips these cases if the container
+does not run. Still to do: the library's own theorems and a verdict for a whole program.
 
 ## Facts to remember
 
@@ -52,4 +68,4 @@ on 12 cores with 32 GiB. The result goes to `docker/dist/`, which git ignores.
   the book.
 - Rattle's executables need x86-64-v3. On Apple silicon that means Rosetta, and not QEMU.
 - The build context has nothing in it (`.dockerignore`), so that no local file can get into
-  an image. The `rattle` stage will need an exception for `dist/`.
+  an image.

@@ -277,10 +277,11 @@ arguments. You could write this down in Rust's syntax, with `requires` for `Pre`
 ```rattle
 fn split_into(total: u32, shares: &mut [u32])
     requires { 0 < length shares.old }
-    ensures { specs.Fair total (length shares.old) shares.new }
+    ensures { Fair total (length shares.old) shares.new }
 ```
 
-(This is a fragment. Chapter 16 writes and proves the whole function.) Nothing here is new
+(This is a fragment. Chapter 16 writes and proves the whole function, and finds that a second
+`requires` is needed.) Nothing here is new
 except the notation. The clause after `requires` is the type of an argument that the caller
 has to supply. The clause after `ensures` is the type of a second result, which the caller
 receives. Neither exists at run time.

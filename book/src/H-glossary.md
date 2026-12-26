@@ -39,6 +39,9 @@ independent program can check. (Chapter 14)
 **Decision procedure.** A program that answers every question of a certain form, with a proof or
 a counterexample. (Chapter 15)
 
+**Default tactic.** The tactic that Rattle tries on every goal for which a crate has no proof. A crate
+names it in `proofs/Lib.antt`. (Chapter 16)
+
 **Definitional equality.** Two terms are definitionally equal if the checker sees that they
 compute to the same thing. No proof is needed. Compare *propositional equality*. (Chapter 6)
 

@@ -112,11 +112,14 @@ Chapter 12 explains the logic and reads one of these proofs.
 |---|---|
 | `returns` | the `ensures` at the function's end |
 | `f-requires` | the `requires` of a call to `f` |
-| `overflow…` | an arithmetic result fits |
+| `overflow…`, `cast-x` | an arithmetic result, or a number after `as`, fits |
+| `nonzero_div…`, `nonzero_rem…` | the divisor is not zero |
+| `in_bounds…` | an index is inside the slice |
 | `loop-i-init`, `loop-i-preserved` | the invariant of the loop over `i` holds at first, and after each round |
+| `loop-i-smaller` | the loop's measure gets smaller, so the loop ends |
 | `prove` | the fact in a `prove!` |
 
-Appendix E shows how to read them.
+Appendix E shows how to read them, and Chapter 16 has all goals of one small function.
 
 ## Not in Rattle
 

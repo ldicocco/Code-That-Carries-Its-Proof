@@ -27,7 +27,8 @@ find a fault in the function, and it is not the function that was meant to be wr
 ## One function, three questions
 
 Chapter 1 split a bill in Lean, with a function that returns a list. In a till you would write it
-differently. The places at the table exist already, and the function fills them in:
+differently. The places at the table exist already, and the function fills them in. Chapter 16 proved
+such a function in Rattle, and here it is in Rust:
 
 ```rust
 /// Splits a bill, one share for each place. The first places pay one cent more.
@@ -59,8 +60,9 @@ The statement is the one from Chapter 1, too. No cent is lost, and no two shares
 than one cent. The third part of `Fair` said that there is one share for each guest. Here the type
 says it: a `&mut [u32]` lets you change what is in the slice, and not how long it is.
 
-Before you read on, look at `split_into` once more. Is there an input for which it does something
-wrong?
+If you come from Chapter 16, you miss something: the limit on the number of places. We had
+forgotten it when we wrote this version, and the comment does not mention it either. Watch which of
+the four tools notices.
 
 For every tool we ask the same three questions.
 
@@ -281,8 +283,8 @@ what they get.
 
 ### The fault in the right version
 
-Why does it say `<= u32::MAX`? A slice is as long as a `usize` allows, and nobody has a table of
-four billion. We had written `0 < len` and nothing else. This is what Verus said to that:
+Why does it say `<= u32::MAX`? Chapter 16 met the same question. A slice is as long as a `usize`
+allows, and nobody has a table of four billion. We had written `0 < len` and nothing else. This is what Verus said to that:
 
 ```text
 note: recommendation not met: value may be out of range of the target type (use `#[verifier::truncate]` on the cast to silence this warning)
@@ -802,7 +804,7 @@ And the same function, in numbers:
 > [!NOTE]
 > Measured on 26 December 2026 in a Linux container with three processors on an Apple M4 Pro. The
 > times are for the whole command, once its files are in memory. The first run takes some seconds
-> more. Rattle has no line here, as Chapter 2 measures it.
+> more. Chapter 16 has the numbers for Rattle, measured under Rosetta and thus not comparable.
 
 Do not read the second table as a race. The numbers belong to one small function, written by
 people who had seen it before. What it shows is a pattern. The more a tool does alone, the less it

@@ -180,6 +180,8 @@ in `proofs/Lib.antt`:
 pub from Rattle.core.specs.Lemmas.Auto use auto as default_tactic
 ```
 
+It is tried on every goal that has no proof of its own. In Chapter 16 it closes nine goals of eleven.
+
 `auto` knows about lengths, integers and bounds. For lists, indices and powers there are
 larger sets in the same module, `with_lists`, `with_elements` and `with_powers`, and you can
 name a `ruleset` of your own that adds the lemmas of your crate.

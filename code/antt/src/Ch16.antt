@@ -3,7 +3,9 @@ from Prim.Native.Nat use ℕ, zero, suc, ◌%◌, ◌*◌, ◌+◌, ◌-◌, ◌
 from book.Ch04 use sum, sum_append
 from native.List use length, length-append, length-replicate, replicate
 from native.Nat use div-add-mod, mod-lt
-from std.List use List, Mem, eq-or-mem_of_mem-cons, mem-append, not-mem-nil, ◌++◌
+from std.List use
+    List, Mem, [], eq-or-mem_of_mem-cons, mem-append, mem-append_right, mem-cons_self,
+    not-mem-nil, ◌++◌, ◌∷◌
 from std.Logic use inl, inr, ∥∥₁_map, ◌∨₁◌
 from std.Path use ap, ap₂, ◌∙◌, ◌≡◌
 
@@ -91,3 +93,20 @@ three_ways : List ℕ
 unfolding split
 three_ways = split 1000 3
 -- ANCHOR_END: run
+
+-- ANCHOR: last_pays
+-- the last guest also pays what is left over
+last_pays : ℕ → ℕ → List ℕ
+last_pays total guests =
+    replicate (guests - 1) (total / guests) ++ [ total / guests + total % guests ]
+
+last_pays_exact : (total guests : ℕ) → 0 < guests → sum (last_pays total guests) ≡ total
+unfolding last_pays sum
+last_pays_exact total guests some =
+  grind (sum_append, sum_replicate, div-add-mod total guests)
+
+last_pays_unfair : Fair 11 3 (last_pays 11 3) → ⊥
+unfolding last_pays replicate
+last_pays_unfair fair =
+  omega (fair.close 5 3 (mem-append_right [ 3, 3 ] mem-cons_self) mem-cons_self)
+-- ANCHOR_END: last_pays

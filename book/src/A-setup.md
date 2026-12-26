@@ -7,8 +7,9 @@ from source. This appendix gives you Docker images, so that you can run everythi
 any computer that has Docker, including a Mac with Apple silicon.
 
 > [!NOTE]
-> **Draft.** The `workbench` image and the native build of AnTT on arm64 have been run. The
-> `rattle` image is being bootstrapped, and its section says what has been tried.
+> **Draft.** Everything here has been run on a Mac with an Apple M4 Pro. What is missing is the last
+> step of Rattle's own build, which proves its library as well and links a verdict. Chapter 2 will
+> add it.
 
 ## What you need for which chapter
 
@@ -18,7 +19,7 @@ any computer that has Docker, including a Mac with Apple silicon.
 | Lean files | Lean 4.34.1, no Mathlib | anywhere |
 | AnTT proofs | the `workbench` image, or AnTT built from source | natively on arm64 and x86-64 |
 | Kani, Verus, Creusot and Aeneas | the `verifiers` image, for Chapter 17 only | natively on arm64 and x86-64 |
-| Rattle crates | the `rattle` image | x86-64 Linux; on Apple silicon under Rosetta |
+| Rattle crates | the compiler, bootstrapped once with `docker/bootstrap.sh` | x86-64 Linux; on Apple silicon under Rosetta |
 
 If you only want to read and to try the proofs, build `workbench` and skip the rest of
 this appendix. Chapters 1, 3 and 4, and the AnTT and Lean parts of all others, need nothing
@@ -111,7 +112,7 @@ If you want only one of the tools on your own machine, take Kani or Verus. `carg
 kani-verifier` and `cargo kani setup` are all that Kani needs, on Linux and on a Mac. Verus is a
 folder to unpack. Aeneas publishes binaries as well, and Creusot has to be compiled.
 
-## The `rattle` image
+## The Rattle compiler
 
 Rattle's source has no prebuilt compiler to go with it, and the compiler is written in
 Rattle. It is therefore built in stages, starting from AnTT, which can run programs as well
@@ -139,7 +140,9 @@ docker/bootstrap.sh status             # which ones are done, and how long they 
 ```
 
 `MEMORY` must fit into Docker's virtual machine. With less than 32 GiB, fewer jobs run at
-once and it takes longer.
+once and it takes longer. On the M4 Pro, 12 GiB and ten processors were enough. It took 3 hours and
+46 minutes, of which stage 1 alone took 174 minutes and stage 2 another 38. The last three stages are
+compiled by Rattle itself and took 14 minutes together, and stages 4 and 5 were equal.
 
 > [!IMPORTANT]
 > On a Mac, switch on "Use Rosetta for x86_64/amd64 emulation on Apple Silicon" in Docker
@@ -152,9 +155,28 @@ once and it takes longer.
 >     /lib64/ld-linux-x86-64.so.2 --help
 > ```
 
-When the bootstrap has finished, the compiler is in `docker/dist/`, and the `rattle` image
-packs it with Bazel and with Rattle's libraries. Building your first crate in it also checks
-Rattle's own logic and standard library, once.
+When the bootstrap has finished, start a container that uses its result:
+
+```sh
+docker/rattle.sh                                   # about a minute the first time
+python3 tools/run_examples.py --kind rattle        # all of the book's crates
+```
+
+The first start checks Rattle's logic and the contracts of its crate `core`, and keeps the result in
+a volume. By hand you use the script that the harness uses:
+
+```sh
+docker exec -it rattle-book-rattle bash
+cd /book/code/rattle
+./check.sh prove ch16_split              # the crate's theorem, and the types of its code
+./check.sh goals ch16_split              # every goal, before any proof
+./check.sh left ch16_split               # what the default tactic leaves, with what is known
+./check.sh run ch16_bill ch16_split      # compile without proofs, and run
+```
+
+This is less than Rattle's own build does. That one uses Bazel, proves the library too, and links a
+verdict for the whole program. `check.sh` proves one crate and takes the contracts of the library for
+granted.
 
 ## Without Docker
 

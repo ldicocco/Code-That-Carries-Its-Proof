@@ -1,0 +1,3 @@
+note: this build checks no proof, so no theorem covers it
+[334, 333, 333]
+[4, 4, 3, 3, 3, 3]

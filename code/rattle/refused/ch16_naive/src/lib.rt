@@ -1,0 +1,18 @@
+//! Chapter 16: the splitter that forgets the remainder. The goal `fair` stays open.
+ghost { from book.Ch16 use Fair };
+
+// ANCHOR: naive
+#[total]
+pub fn naive_into(total: u32, shares: &mut [u32])
+    requires some { 0 < length shares.old }
+    requires few { length shares.old < 2 ^ 32 }
+    ensures fair { Fair total (length shares.old) shares.new }
+{
+    let share = total / shares.len() as u32;
+    let mut i = 0;
+    while i < shares.len() {
+        shares[i] = share;
+        i += 1;
+    }
+}
+// ANCHOR_END: naive

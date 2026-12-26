@@ -6,8 +6,8 @@ context. This appendix shows how they are built, so that you find the one line t
 matters. All AnTT messages here are captured from the files in `code/antt/messages`.
 
 > [!NOTE]
-> **Draft.** The section on Rattle describes the goals in words, after Rattle's own list of
-> messages. Captured ones will follow with Chapter 2.
+> **Draft.** The section on Rattle has captured goals from one function. Those about borrows, unsafe
+> code and calls that may panic will follow with Chapters 2 and 7 to 13.
 
 ## The parts of a goal
 
@@ -110,12 +110,30 @@ known at that place in the program. The names are made from the code:
 | Name | What has to be proved |
 |---|---|
 | `returns` | the `ensures`, at the end of the function |
+| `returns-clause-fair` | only the `ensures` that is named `fair` |
 | `g-requires` | what `g` requires, at the call |
-| `overflow…` | that an operation's result fits |
+| `overflow_add-x`, … | that an operation's result fits; `x` is what gets the result |
+| `cast-x` | that a number fits the type after `as` |
+| `nonzero_div-x`, `nonzero_rem-x` | that the divisor is not zero |
+| `in_bounds-xs` | that an index into `xs` is within bounds |
 | `loop-i-init` | that the invariant holds before the loop over `i` |
 | `loop-i-preserved` | that one round preserves it |
+| `loop-i-smaller` | that one round makes the measure smaller |
 | `prove` | the fact in a `prove!` |
 | `…-allowed` | that a call that may panic or not end is allowed here |
+
+An open goal comes with everything that is known there, one named entry on a line. The goal itself is
+the last line that counts. This is what the compiler prints about Chapter 16's function when the limit
+on its slice is missing, from the function's name to the goal:
+
+```text
+{{#include ../../code/rattle/output/ch16_no_limit.txt:1:17}}
+```
+
+Read it from the bottom. The goal asks whether the length fits into 32 bits. Then look for `len` above
+it. Its `range` says only that it is below the size of the address space, which is not enough. So
+either the contract has to say more, or the code has to test the length. A proof refers to these
+entries by their names, as in `known.len.range`.
 
 Three causes account for most of the goals that stay open:
 

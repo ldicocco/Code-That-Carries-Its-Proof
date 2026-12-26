@@ -1,0 +1,12 @@
+//! Chapter 16: runs the splitter of `ch16_split`.
+use ch16_split::split_into;
+
+fn main() {
+    let mut three = [0; 3];
+    split_into(1000, &mut three);
+    println!("{three:?}");
+
+    let mut six = [0; 6];
+    split_into(20, &mut six);
+    println!("{six:?}");
+}

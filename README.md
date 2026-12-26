@@ -65,7 +65,7 @@ explains again what matters here.
 |---|---|---|
 | 14 | [Two Kernels, Two Theories](book/chapters/14-two-kernels.md) | verified |
 | 15 | [Automation](book/chapters/15-automation.md) | verified |
-| 16 | [One Theorem, Three Ways](sketches/src/16-one-theorem-three-ways.md) | sketch |
+| 16 | [One Theorem, Three Ways](book/chapters/16-one-theorem-three-ways.md) | verified |
 | 17 | [Verifying Rust in Place](book/chapters/17-verifying-rust-in-place.md) | verified |
 | 18 | [From MIR to Bytes](book/chapters/18-from-mir-to-bytes.md) | verified |
 
@@ -104,7 +104,7 @@ Mathlib, and Rust 1.100.1.
 | [`code/rust/`](code/rust/) | Rust examples, standard library only | [rustup](https://rustup.rs) |
 | [`code/antt/`](code/antt/) | AnTT proofs, and files that AnTT must refuse | the `workbench` image |
 | [`code/verifiers/`](code/verifiers/) | one function for Kani, Verus, Creusot and Aeneas | the `verifiers` image |
-| [`code/rattle/`](code/rattle/) | Rattle crates (none yet) | the `rattle` image (in preparation) |
+| [`code/rattle/`](code/rattle/) | Rattle crates, and crates that must be refused | the compiler, built once from source in about four hours |
 
 Lean, Rust and AnTT run natively on x86-64 and arm64, Macs with Apple silicon included.
 AnTT has no binary releases, so its image is compiled from source once, in about 12 minutes on
@@ -118,7 +118,7 @@ python3 tools/run_examples.py --only ch03     # one chapter
 
 The harness runs every program and every proof, and compares outputs and error messages with
 the ones printed in the book. Appendix A of the book and [`docker/README.md`](docker/README.md)
-have the details, including the state of the Rattle compiler's bootstrap.
+have the details, including the bootstrap of the Rattle compiler.
 
 ## Building the book
 

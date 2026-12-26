@@ -1,0 +1,10 @@
+from RattleGenerated.Prelude use ThisTarget
+mod proofs ⦃this_target : ThisTarget⦄ where
+
+from Rattle.ch16_naive.crate.needs use naive_into-loop-i-preserved-goal
+from native.List use elements, ext_get_or, lengths
+pub from Rattle.core.specs.Lemmas.Auto use auto as default_tactic
+
+pub naive_into-loop-i-preserved {𝓁} : naive_into-loop-i-preserved-goal {𝓁}
+naive_into-loop-i-preserved known =
+  ext_get_or 0 _ _ (omega (known, lengths)) (λ place. grind (known, elements, lengths))

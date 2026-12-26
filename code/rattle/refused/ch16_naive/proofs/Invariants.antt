@@ -1,0 +1,17 @@
+from RattleGenerated.Prelude use ThisTarget
+mod invariants ⦃this_target : ThisTarget⦄ where
+
+from Rattle.ch16_naive.crate.given use naive_into-given
+from native.List use drop, length, replicate
+from Prim.Native.Nat use ◌-◌
+from std.List use ◌++◌
+from std.Path use ◌≡◌
+
+-- ANCHOR: invariant
+abbrev pub naive_into {𝓁} : naive_into-given {𝓁, _}
+naive_into = record {
+  loop-i = λ now.
+      now.shares.old ≡ replicate now.i now.share ++ drop now.i now.args.shares.old;
+  loop-i-measure = λ now. length now.shares - now.i;
+}
+-- ANCHOR_END: invariant

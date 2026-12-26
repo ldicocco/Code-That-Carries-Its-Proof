@@ -1,0 +1,11 @@
+goal cast-guests, line 12 : len.result < (2 ^ 32)
+goal nonzero_div-share, line 13 : 0 < guests.result
+goal nonzero_rem-extra, line 14 : 0 < guests.result
+goal loop-i-init, line 16 : split_into.loop-i { … }
+goal cast-i, line 17 : loop-i.i < (2 ^ 32)
+goal overflow_add-shares, line 17 : (share.result + 1) < (2 ^ 32)
+goal in_bounds-shares, line 17 : loop-i.i < (length loop-i.shares)
+goal overflow_add-i, line 18 : (loop-i.i + 1) < (address_space target)
+goal loop-i-preserved, line 16 : split_into.loop-i { … }
+goal loop-i-smaller, line 16 : (split_into.loop-i-measure { … }) < (split_into.loop-i-measure { … })
+goal returns-clause-fair, line 19 : ⟦Fair total (length shares.old) shares.new⟧ where total = args.total, shares = args.shares

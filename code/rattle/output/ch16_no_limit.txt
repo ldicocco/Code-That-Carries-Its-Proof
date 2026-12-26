@@ -1,0 +1,27 @@
+error: `split_into` has goals that its tactic doesn't prove
+ --> refused/ch16_no_limit/src/lib.rt:7:1
+  |
+7 | pub fn split_into(total: u32, shares: &mut [u32])
+  | ^
+    given loop-i : split_into-loop-i → Type κ
+    given loop-i-measure : split_into-loop-i-measure → ℕ
+      -- split_into-loop-i is { this-call : ThisCall; args : { total : ℕ; shares : slice-MutSlice-Value ℕ; }; total : ℕ; shares : slice-MutSlice-Value ℕ; shares-initial : slice-MutSlice-Value ℕ; guests : ℕ; share : ℕ; extra : ℕ; i : ℕ; i-initial : ℕ; target : Target; }
+      -- split_into-loop-i-measure is { args : { total : ℕ; shares : List ℕ; }; shares : List ℕ; share : ℕ; extra : ℕ; i : ℕ; }
+      this-call : ThisCall
+      args : { total : ℕ; shares : slice-MutSlice-Value ℕ; }
+      requires : ⟦some : 0 < length shares.old⟧ where shares = args.shares
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      ranges : { total : args.total < (2 ^ 32); shares-last_length : length args.shares.new ≡ length args.shares.old; shares-length : (2 * (length args.shares.old)) < (address_space target); shares-items : EachItem ℕ (λ item. item < (2 ^ 32)) args.shares.old; }
+      len : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = { now = args.shares.old; }, result = len.result; }; range : len.result < (address_space target); }
+    goal cast-guests, line 11 : len.result < (2 ^ 32)
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.ch16_no_limit.crate.needs use split_into-cast-guests-goal
+      pub split_into-cast-guests {𝓁} : split_into-cast-guests-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      split_into-cast-guests known = grind_qf
+
+found 1 error

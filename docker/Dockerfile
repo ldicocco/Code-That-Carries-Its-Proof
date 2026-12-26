@@ -4,8 +4,8 @@
 #
 #   workbench   AnTT, Lean 4 and Rust. Builds natively on arm64 and on amd64.
 #   verifiers   Kani, Verus, Creusot and Aeneas, for Chapter 17. Both platforms, too.
-#   rattle      The workbench's AnTT plus the Rattle compiler and Bazel. amd64 only:
-#               on Apple silicon it runs under Rosetta.
+#   bootstrap   What builds the Rattle compiler from source, and then runs it. Rattle's
+#               programs are x86-64; on Apple silicon they run under Rosetta.
 #
 # Everything is pinned. RATTLE_REV is the only release that Rattle has.
 

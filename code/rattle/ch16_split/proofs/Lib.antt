@@ -1,0 +1,31 @@
+from RattleGenerated.Prelude use ThisTarget
+mod proofs ⦃this_target : ThisTarget⦄ where
+
+from Rattle.ch16_split.crate.needs use
+    split_into-loop-i-preserved-goal, split_into-returns-clause-fair-goal
+from book.Ch16 use split, split_fair, split_length
+from native.List use drop_of_length-le, elements, ext_get_or, length, lengths, take_of_length-le
+from std.List use append-nil
+pub from Rattle.core.specs.Lemmas.Auto use auto as default_tactic
+
+-- ANCHOR: preserved
+-- The same length, and the same share at every place.
+pub split_into-loop-i-preserved {𝓁} : split_into-loop-i-preserved-goal {𝓁}
+unfolding split
+split_into-loop-i-preserved known =
+  let guests = length known.args.shares.old in
+  let count = split_length known.args.total guests known.requires.some in
+  ext_get_or 0 _ _ (omega (known, lengths, count))
+    (λ place. grind (known, elements, lengths))
+-- ANCHOR_END: preserved
+
+-- ANCHOR: returns
+-- At the end nothing of the old list is left, and `split_fair` says the rest.
+pub split_into-returns-clause-fair {𝓁} : split_into-returns-clause-fair-goal {𝓁}
+split_into-returns-clause-fair known =
+  let total = known.args.total in
+  let guests = length known.args.shares.old in
+  let some = known.requires.some in
+  grind (known, split_fair total guests some, split_length total guests some,
+    take_of_length-le, drop_of_length-le, append-nil)
+-- ANCHOR_END: returns

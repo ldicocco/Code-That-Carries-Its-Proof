@@ -1,0 +1,2 @@
+The theorem of ch16_split is checked.
+The types of its code are checked.

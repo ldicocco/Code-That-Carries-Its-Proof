@@ -1,0 +1,51 @@
+error: `split_into` has goals that its tactic doesn't prove
+ --> ch16_split/src/lib.rt:7:1
+  |
+7 | pub fn split_into(total: u32, shares: &mut [u32])
+  | ^
+    given loop-i : split_into-loop-i → Type κ
+    given loop-i-measure : split_into-loop-i-measure → ℕ
+      -- split_into-loop-i is { this-call : ThisCall; args : { total : ℕ; shares : slice-MutSlice-Value ℕ; }; total : ℕ; shares : slice-MutSlice-Value ℕ; shares-initial : slice-MutSlice-Value ℕ; guests : ℕ; share : ℕ; extra : ℕ; i : ℕ; i-initial : ℕ; target : Target; }
+      -- split_into-loop-i-measure is { args : { total : ℕ; shares : List ℕ; }; shares : List ℕ; share : ℕ; extra : ℕ; i : ℕ; }
+      this-call : ThisCall
+      args : { total : ℕ; shares : slice-MutSlice-Value ℕ; }
+      requires : ⟦some : 0 < length shares.old; few : length shares.old < 2 ^ 32⟧ where shares = args.shares
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      ranges : { total : args.total < (2 ^ 32); shares-last_length : length args.shares.new ≡ length args.shares.old; shares-length : (2 * (length args.shares.old)) < (address_space target); shares-items : EachItem ℕ (λ item. item < (2 ^ 32)) args.shares.old; }
+      len : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = { now = args.shares.old; }, result = len.result; }; range : len.result < (address_space target); }
+      guests : { result : ℕ; is : guests.result ≡ len.result; range : guests.result < (2 ^ 32); }
+      share : { result : ℕ; is : share.result ≡ args.total / guests.result; range : share.result < (2 ^ 32); }
+      extra : { result : ℕ; is : extra.result ≡ args.total % guests.result; range : extra.result < (2 ^ 32); }
+      loop-i : { shares : List ℕ; i : ℕ; shares-keeps_length : length loop-i.shares ≡ length args.shares.old; invariant : split_into.loop-i { this-call = this-call; args = args; total = args.total; shares = { old = loop-i.shares; new = args.shares.new; }; guests = guests.result; share = share.result; extra = extra.result; i = loop-i.i; shares-initial = args.shares; i-initial = 0; target = target; }; }
+      ranges-loop-i : { shares-length; shares-items; i : loop-i.i < (address_space target); }
+      len-2 : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = { now = loop-i.shares; }, result = len-2.result; }; range : len-2.result < (address_space target); }
+      loop-i-test : { is : loop-i.i < len-2.result; }
+      if-i-extra : { is : loop-i.i < extra.result; }
+      -- no longer known: if-i-extra
+      if-i-extra : { value : ℕ; branch :
+      | inl way
+        if-i-extra : { is : loop-i.i < extra.result; }
+        value-is : if-i-extra.value ≡ share.result + 1
+      | inr way
+        if-i-extra : { is : extra.result ≤ loop-i.i; }
+        value-is : if-i-extra.value ≡ share.result
+      }
+      ranges-if-i-extra : { value : if-i-extra.value < (2 ^ 32); }
+      element-shares : { value : ℕ; is : get_elem? loop-i.shares loop-i.i ≡ Some element-shares.value; }
+      i : { result : ℕ; is : i.result ≡ loop-i.i + 1; range : i.result < (address_space target); }
+    goal loop-i-preserved, line 16 : split_into.loop-i { this-call = this-call; args = args; total = args.total; shares = { old = set loop-i.shares loop-i.i if-i-extra.value; new = args.shares.new; }; guests = guests.result; share = share.result; extra = extra.result; i = i.result; shares-initial = args.shares; i-initial = 0; target = target; }
+      -- no longer known: loop-i-test, if-i-extra, ranges-if-i-extra, element-shares, i
+      loop-i-test : { is : len-2.result ≤ loop-i.i; }
+      end-shares : args.shares.new ≡ loop-i.shares
+    goal returns-clause-fair, line 19 : ⟦Fair total (length shares.old) shares.new⟧ where total = args.total, shares = args.shares
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.ch16_split.crate.needs use split_into-loop-i-preserved-goal
+      pub split_into-loop-i-preserved {𝓁} : split_into-loop-i-preserved-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      split_into-loop-i-preserved known = grind_qf
+
+found 1 error

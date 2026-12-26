@@ -1,0 +1,20 @@
+//! Chapter 16: `split_into` without its second `requires`. Goals of the casts stay open.
+ghost { from book.Ch16 use Fair };
+
+// ANCHOR: split_into
+/// Splits a bill, one share for each place. The first places pay one cent more.
+#[total]
+pub fn split_into(total: u32, shares: &mut [u32])
+    requires some { 0 < length shares.old }
+    ensures fair { Fair total (length shares.old) shares.new }
+{
+    let guests = shares.len() as u32;
+    let share = total / guests;
+    let extra = total % guests;
+    let mut i = 0;
+    while i < shares.len() {
+        shares[i] = if (i as u32) < extra { share + 1 } else { share };
+        i += 1;
+    }
+}
+// ANCHOR_END: split_into

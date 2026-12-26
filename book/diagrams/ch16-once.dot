@@ -1,0 +1,18 @@
+digraph G {
+  graph [bgcolor="white", fontname="Helvetica", fontsize=11, pad=0.2, nodesep=0.35, ranksep=0.32];
+  node  [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11,
+         color="#475569", fillcolor="#f1f5f9", penwidth=1.2, margin="0.14,0.06"];
+  edge  [color="#475569", fontname="Helvetica", fontsize=10, arrowsize=0.7];
+  fn    [label="split_into\na loop that writes to a slice"];
+  inv   [label="the invariant\nwhat is in memory after i places", fillcolor="#fef9c3", color="#a16207"];
+  goals [label="eleven goals"];
+  auto  [label="nine: indices, overflow,\ndivision, the end of the loop"];
+  two   [label="two: the loop keeps the invariant,\nand the invariant gives Fair"];
+  tac   [label="the default tactic", fillcolor="#dbeafe", color="#1d4ed8"];
+  lib   [label="Ch16.antt\nsplit, Fair and split_fair,\nlists and natural numbers", fillcolor="#dcfce7", color="#15803d"];
+  fn -> goals; inv -> goals;
+  goals -> auto; goals -> two;
+  auto -> tac [label="  answered by  "];
+  two -> lib [label="  answered with  "];
+  lib -> inv [label="  names the list  ", style=dashed, constraint=false];
+}

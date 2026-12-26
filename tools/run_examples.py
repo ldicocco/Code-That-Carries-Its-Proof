@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Check every program and every proof of the book.
 
-Six kinds of artifacts, each with a directive on one of its first lines (`//` in Rust,
+Seven kinds of artifacts, each with a directive on one of its first lines (`//` in Rust,
 `--` in AnTT):
 
 rust            code/rust/examples/chNN_*.rs
@@ -28,8 +28,11 @@ verifier        the cases of code/verifiers/, which code/verifiers/check.sh runs
                 compared with code/verifiers/output/NAME.txt. Without the image, these cases
                 are skipped, and the report says so.
 
-The crates of code/rattle/ are the seventh kind. It comes with the `rattle` image, which waits
-for the bootstrap of the compiler (docker/README.md).
+rattle          the cases of code/rattle/, which code/rattle/check.sh runs in the container that
+                docker/rattle.sh starts from the bootstrap of the compiler: a crate's proofs,
+                the goals that are left without them, or its program. The table CRATES says
+                what each must do, and the output is compared with
+                code/rattle/output/NAME.txt. Without the container, they are skipped, too.
 
 A snapshot is written by `--bless`, never by hand. A run without --only also reports the
 snapshots that nothing produces any more.
@@ -69,7 +72,7 @@ from book import ANTT, LEAN, RATTLE, ROOT, RUST, VERIFIERS
 OUTPUT = RUST / "output"
 COMPILE_FAIL = RUST / "compile_fail"
 MESSAGES = ANTT / "messages"
-KINDS = ["rust", "compile-fail", "lean", "antt", "antt-message", "verifier"]
+KINDS = ["rust", "compile-fail", "lean", "antt", "antt-message", "verifier", "rattle"]
 
 DIRECTIVE_RE = re.compile(r"^\s*(?://|--|#)\s*harness:\s*(.+)$")
 LEAN_MESSAGE_RE = re.compile(r"^(warning|info|error): (.*\.lean:\d+:\d+: .*)$")
@@ -258,6 +261,17 @@ class Box:
         return subprocess.run(command, cwd=folder, text=True, stdout=subprocess.PIPE,
                               stderr=subprocess.STDOUT)
 
+    @classmethod
+    def running(cls, name: str) -> Box | None:
+        """The container of this name, if it runs. `close` is not for this one."""
+        res = subprocess.run(["docker", "container", "inspect", "--format", "{{.State.Running}}",
+                              name], capture_output=True, text=True)
+        if res.stdout.strip() != "true":
+            return None
+        box = cls(None)
+        box.container = name
+        return box
+
     def close(self) -> None:
         if self.container:
             subprocess.run(["docker", "rm", "--force", self.container], capture_output=True)
@@ -363,6 +377,21 @@ VERIFIED = {
 VERIFIERS_IMAGE = "rattle-book/verifiers"
 
 
+def check_case(kind: str, name: str, case: Case, box: Box, folder: Path, bless: bool) -> Result:
+    """Runs one case with the folder's check.sh, which has to end as the case says."""
+    start = time.time()
+    res = box.run(folder, "./check.sh", *case.command.split())
+    missing = [text for text in case.texts if text not in res.stdout]
+    if (res.returncode == 0) != case.accepted or missing:
+        return Result(kind, name, False,
+                      f"expected {'success' if case.accepted else 'a refusal'}"
+                      f"{' with ' if case.texts else ''}{', '.join(case.texts)}, "
+                      f"got exit status {res.returncode}:\n{res.stdout[-3000:]}")
+    result = compare(kind, name, folder / "output" / f"{name}.txt", res.stdout, bless)
+    result.seconds = time.time() - start
+    return result
+
+
 def run_verifiers(only: str | None, bless: bool) -> Iterator[Result]:
     cases = {name: case for name, case in VERIFIED.items() if selected(name, only)}
     if not cases:
@@ -371,26 +400,40 @@ def run_verifiers(only: str | None, bless: bool) -> Iterator[Result]:
         print(f"skip verifier      {len(cases)} cases: there is no image {VERIFIERS_IMAGE} "
               "(docker/README.md)", flush=True)
         return
-
-    def check(name: str) -> Result:
-        case, start = cases[name], time.time()
-        res = box.run(VERIFIERS, "./check.sh", *case.command.split())
-        missing = [text for text in case.texts if text not in res.stdout]
-        if (res.returncode == 0) != case.accepted or missing:
-            return Result("verifier", name, False,
-                          f"expected {'success' if case.accepted else 'a refusal'}"
-                          f"{' with ' if case.texts else ''}{', '.join(case.texts)}, "
-                          f"got exit status {res.returncode}:\n{res.stdout[-3000:]}")
-        result = compare("verifier", name, VERIFIERS / "output" / f"{name}.txt", res.stdout, bless)
-        result.seconds = time.time() - start
-        return result
-
     box = Box(VERIFIERS_IMAGE)
     try:
         with ThreadPoolExecutor(3) as pool:
-            yield from pool.map(check, cases)
+            yield from pool.map(
+                lambda name: check_case("verifier", name, cases[name], box, VERIFIERS, bless), cases)
     finally:
         box.close()
+
+
+# ------------------------------------------------------------------ Rattle
+
+CRATES = {
+    "ch16_split": Case("prove ch16_split", True),
+    "ch16_split_goals": Case("goals ch16_split", False, ("goal overflow_add-shares",)),
+    "ch16_split_left": Case("left ch16_split", False, ("goal loop-i-preserved",)),
+    "ch16_bill": Case("run ch16_bill ch16_split", True),
+    "ch16_naive": Case("prove refused/ch16_naive", False, ("goal returns-clause-fair",)),
+    "ch16_no_limit": Case("prove refused/ch16_no_limit", False, ("goal cast-guests",)),
+}
+RATTLE_CONTAINER = "rattle-book-rattle"
+
+
+def run_rattle(only: str | None, bless: bool) -> Iterator[Result]:
+    cases = {name: case for name, case in CRATES.items() if selected(name, only)}
+    if not cases:
+        return
+    box = Box.running(RATTLE_CONTAINER)
+    if not box:
+        print(f"skip rattle        {len(cases)} cases: the container {RATTLE_CONTAINER} is not "
+              "running (docker/README.md)", flush=True)
+        return
+    with ThreadPoolExecutor(2) as pool:
+        yield from pool.map(
+            lambda name: check_case("rattle", name, cases[name], box, RATTLE, bless), cases)
 
 
 # ------------------------------------------------------------------ snapshots without a source
@@ -404,9 +447,10 @@ def orphans() -> Iterator[Result]:
         for snapshot in sorted(folder.glob(f"*{suffix}")):
             if not (sources / f"{snapshot.stem}{source_suffix}").exists():
                 yield Result("snapshot", snapshot.name, False, "nothing produces it: delete it")
-    for snapshot in sorted((VERIFIERS / "output").glob("*.txt")):
-        if snapshot.stem not in VERIFIED:
-            yield Result("snapshot", snapshot.name, False, "nothing produces it: delete it")
+    for folder, cases in [(VERIFIERS, VERIFIED), (RATTLE, CRATES)]:
+        for snapshot in sorted((folder / "output").glob("*.txt")):
+            if snapshot.stem not in cases:
+                yield Result("snapshot", snapshot.name, False, "nothing produces it: delete it")
 
 
 def report(result: Result) -> Result:
@@ -444,6 +488,8 @@ def main() -> int:
             runs.append(lambda: run_antt_messages(box, args.only, args.bless))
     if "verifier" in args.kind:
         runs.append(lambda: run_verifiers(args.only, args.bless))
+    if "rattle" in args.kind:
+        runs.append(lambda: run_rattle(args.only, args.bless))
     if not args.only:
         runs.append(orphans)
 

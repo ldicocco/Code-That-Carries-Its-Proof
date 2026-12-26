@@ -1,5 +1,5 @@
 #!/bin/bash
-# Bootstraps the Rattle compiler from source, and packs it for the `rattle` image.
+# Bootstraps the Rattle compiler from source. docker/rattle.sh then starts a container with it.
 #
 #   docker/bootstrap.sh            run every stage that is not done yet
 #   docker/bootstrap.sh status     say which stages are done
