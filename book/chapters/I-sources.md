@@ -53,6 +53,25 @@ most likely to want:
   Computer Science, 2021. The theory on which AnTT is based.
 - *Theorem Proving in Lean 4*, <https://lean-lang.org/theorem_proving_in_lean4/>.
 
+## Kernels
+
+- Leonardo de Moura, *Postmortem for kernel soundness bug #14576*, 1 August 2026,
+  <https://leodemoura.github.io/blog/2026-8-1-postmortem-for-kernel-soundness-bug-14576/>. The
+  false proof about the Collatz conjecture at the start of Chapter 14.
+- The release notes of Lean 4.33 and 4.34,
+  <https://lean-lang.org/doc/reference/latest/releases/v4.33.0/> and
+  <https://lean-lang.org/doc/reference/latest/releases/v4.34.0/>, and the repairs
+  <https://github.com/leanprover/lean4/pull/14806> (a stored result) and
+  <https://github.com/leanprover/lean4/pull/14807> (data out of a proof).
+- *Validating a Lean Proof*, in the Lean reference,
+  <https://lean-lang.org/doc/reference/latest/ValidatingProofs/>. Describes newer tools than those
+  of Lean 4.34.
+- *Lean Kernel Arena*, <https://arena.lean-lang.org/>. The numbers in Chapter 14 and Appendix F are
+  those of the round in progress on 26 December 2026.
+- Lawrence C. Paulson, *The de Bruijn criterion vs the LCF architecture*, 2022,
+  <https://lawrencecpaulson.github.io/2022/01/05/LCF.html>. The two designs, by the author of
+  Isabelle.
+
 ## Logic of programs
 
 - C. A. R. Hoare, *An Axiomatic Basis for Computer Programming*, 1969.

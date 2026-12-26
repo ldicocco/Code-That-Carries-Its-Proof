@@ -110,6 +110,8 @@ ch04_spaces.antt:7:11: Scope: `n+n` is not in scope: it was read as one name; if
 | `ConstructorOfWrongType` | a pattern does not belong to this type | is the value truncated (`∥ … ∥₁`)? |
 | `ExpectedRecord` | a tuple pattern or `.0` stands where AnTT does not see a pair | `abbrev` or `unfolding` for the type's definition; give an implicit argument |
 | `TacticRefused`, `NoProofFound` | a tactic gave up | read the values; list a lemma |
+| `BoundaryMismatch` | a clause for a path constructor does not agree with the clauses for its ends | the function must not see the difference; prove that it does not |
+| `AxiomNotAccepted` | a proof rests on an axiom that the project does not list | find a proof without it, or list it and say so |
 | `CannotInfer` | nothing says what type is expected | parentheses round a tactic's list; a typed `let` |
 | `DependsOnUnadmitted` | something it uses was refused | repair that first |
 | `ResourceLimit` | the step limit was reached | smaller steps, fewer lemmas |

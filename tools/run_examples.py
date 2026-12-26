@@ -12,8 +12,10 @@ compile-fail    code/rust/compile_fail/chNN_*.rs
                 rustc must refuse it, with these codes or texts, and its diagnostics are
                 compared with NAME.stderr beside it.
 lean            code/lean/Book/**/*.lean, built with `lake build`. Any message is a
-                failure: outputs that the book shows stand in `#guard_msgs`.
+                failure: outputs that the book shows stand in `#guard_msgs`. Then
+                `leanchecker` gives the finished files to Lean's kernel once more.
 antt            code/antt/src/**/*.antt, checked with `antt check src`: no hole, no error.
+                Then `antt-core` checks everything again with AnTT's second kernel.
 antt-message    code/antt/messages/src/chNN_*.antt, files whose messages the book shows.
                 `harness: refused KIND [KIND ...]`: AnTT must refuse the file with errors
                 of these kinds. `harness: goals`: the file has holes, and AnTT prints their
@@ -221,6 +223,12 @@ def run_lean(only: str | None, bless: bool) -> Iterator[Result]:
     ok = res.returncode == 0 and not messages
     yield Result("lean", "lake build", ok, "" if ok else output[-4000:],
                  time.time() - start)
+    if ok:
+        start = time.time()
+        res = subprocess.run(["lake", "env", "leanchecker", *modules], cwd=LEAN,
+                             capture_output=True, text=True)
+        yield Result("lean", "leanchecker", res.returncode == 0,
+                     (res.stdout + res.stderr)[-4000:], time.time() - start)
 
 
 # ------------------------------------------------------------------ AnTT
@@ -259,12 +267,25 @@ NOISE_RE = re.compile(r"admitted \(unchanged|, 0 rejected, 0 with holes")
 COUNTS_RE = re.compile(r"^\S+\.antt: (\d+ declaration\(s\) admitted|note: this answer rests on)")
 
 
+# Everything once more from an empty cache, and then by AnTT's second kernel.
+RECHECK = """
+cache=$(mktemp -d) && trap 'rm -r "$cache"' EXIT &&
+ANTT_CACHE_DIR=$cache antt check . > /dev/null 2>&1 &&
+antt-core --allow-native-ext nat "$cache"
+"""
+
+
 def run_antt(box: Box, only: str | None, bless: bool) -> Iterator[Result]:
     start = time.time()
     res = box.run(ANTT, "antt", "check", "src")
     output = "\n".join(ln for ln in res.stdout.splitlines() if not NOISE_RE.search(ln))
     yield Result("antt", "antt check src", res.returncode == 0,
                  "" if res.returncode == 0 else output[-6000:], time.time() - start)
+    if res.returncode == 0:
+        start = time.time()
+        res = box.run(ANTT, "sh", "-c", RECHECK)
+        yield Result("antt", "antt-core", res.returncode == 0,
+                     "" if res.returncode == 0 else res.stdout[-4000:], time.time() - start)
 
 
 def message(box: Box, path: Path, bless: bool) -> Result:

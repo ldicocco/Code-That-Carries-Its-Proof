@@ -1,0 +1,10 @@
+-- harness: refused BoundaryMismatch
+-- A function that looks at the order of a split that has none.
+from Prim.Native.Nat use ℕ
+from book.Ch14 use Split, shares, swap
+
+-- ANCHOR: code
+first : Split → ℕ
+first (shares a b) = a
+first (swap a b i) = a
+-- ANCHOR_END: code

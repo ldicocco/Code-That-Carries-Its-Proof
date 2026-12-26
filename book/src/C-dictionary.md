@@ -72,6 +72,7 @@ files and of AnTT's primer at the pin.
 | from falsity, anything | `absurd h` | `h.elim`, `absurd` |
 | decided | `Dec A`: `yes`, `no` | `Decidable A`: `isTrue`, `isFalse` |
 | a type of statements | `IsProp A` | `Prop` |
+| two proofs are equal | from `IsProp A`; `hlevel` finds it | `rfl` |
 | excluded middle | `Prim.Axiom.lem`, opt-in | `Classical.em` |
 
 ## Equality
@@ -87,6 +88,10 @@ files and of AnTT's primer at the pin.
 | functions that agree | `fun_ext h` | `funext h` |
 | a chain | `a ≡⟨ p ⟩ b ≡⟨ q ⟩ c ∎` | `calc a = b := p; _ = c := q` |
 | different | `a ≢ b` | `a ≠ b` |
+| a quotient | a constructor for a path; `Quot` of `std.Quot` | `Quot`, `Quot.mk`, `Quot.lift` |
+| related things are equal in it | the path constructor | the axiom `Quot.sound` |
+| equality of values with a proof inside | `Σ_prop_path prop p` | `Subtype.ext p` |
+| two types with an invertible map | equal, by `ua` | not equal in general |
 
 ## Numbers
 

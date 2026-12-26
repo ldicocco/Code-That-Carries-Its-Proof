@@ -22,7 +22,7 @@ where the long version is.
 | 11 Loops and Termination | 31 | well-founded recursion |
 | 12 Unsafe Code and Separation Logic | 26 to 29, 32 | a calculus of borrows, NLL and Polonius, RustBelt |
 | 13 Concurrency, Effects and IO | 20 Monads and Effects | effects as types |
-| 14 Two Kernels, Two Theories | 5, 10, 30 | classical axioms, proof irrelevance, universes |
+| 14 Two Kernels, Two Theories | 5, 10, 12, 30 | classical axioms, proof irrelevance, impredicativity, universes |
 | 15 Automation | Appendix D | the tactics of Mathlib |
 | 16 One Theorem, Three Ways | 31 | |
 | 17 Verifying Rust in Place | 31, "The landscape" | an overview of the tools |

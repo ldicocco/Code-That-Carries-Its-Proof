@@ -1,0 +1,2 @@
+ch14_first.antt:9:22: BoundaryMismatch: in `first`: make the case `first (swap a b i)` compute to the wanted value on the face `i = 1`, or change the end point's clause; match a later argument alike in the two clauses
+  on the face `i = 1` the case `first (swap a b i)` gives `a`, where `b` is wanted (at type `ℕ`): a clause for the path constructor `swap` must agree there with the clauses for its end points

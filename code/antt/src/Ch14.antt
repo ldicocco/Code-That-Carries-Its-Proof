@@ -1,0 +1,61 @@
+-- Chapter 14: propositions, quotients and equal types, in AnTT.
+from Prim.Native.Nat use ℕ, ◌+◌, ◌<◌
+from native.Bridge use le_prop
+from std.Bool use Bool, false, true, true≢false
+from std.Bool.Negation use not_equiv
+from std.HLevel use Σ_prop_path
+from std.Path use ap, refl, sym, transport, transport_refl, ◌∙◌, ◌≡◌
+from std.Univalence use ua, ua-glue_path
+
+-- ANCHOR: mere
+one_proof : (cents : ℕ) → IsProp (0 < cents)
+one_proof cents = hlevel le_prop
+
+one_reason : (m n : ℕ) → IsProp (m ≡ n)
+one_reason m n = hlevel
+-- ANCHOR_END: mere
+
+-- ANCHOR: subset
+abbrev Priced : Type 0
+Priced = (cents : ℕ) × (0 < cents)
+
+same_price : (a b : Priced) → a.0 ≡ b.0 → a ≡ b
+same_price a b same = Σ_prop_path one_proof same
+-- ANCHOR_END: subset
+
+-- ANCHOR: either
+Either : Type 0 → Type 0 → Type 1
+Either A B = (C : Type 0) → (A → C) → (B → C) → C
+-- ANCHOR_END: either
+
+-- ANCHOR: split
+pub data Split : Type 0 where
+  shares : ℕ → ℕ → Split
+  swap : (a b : ℕ) → shares a b ≡ shares b a
+
+same_sum : (a b : ℕ) → a + b ≡ b + a
+same_sum a b = omega
+
+total : Split → ℕ
+total (shares a b) = a + b
+total (swap a b i) = same_sum a b i
+-- ANCHOR_END: split
+
+-- ANCHOR: univalence
+flipped : Bool ≡ Bool
+flipped = ua not_equiv
+
+moved : transport flipped true ≡ false
+unfolding flipped transport
+moved = refl
+
+not_refl : ¬ (flipped ≡ refl)
+not_refl h =
+  true≢false (sym (transport_refl true) ∙ ap (λ p. transport p true) (sym h) ∙ moved)
+-- ANCHOR_END: univalence
+
+-- ANCHOR: lost
+value_lost : ◌≡◌ {A = (A : Type 0) × A} (Bool, true) (Bool, false)
+unfolding flipped
+value_lost = λ i. (flipped i, ua-glue_path not_equiv {a = true} {b = false} refl i)
+-- ANCHOR_END: lost

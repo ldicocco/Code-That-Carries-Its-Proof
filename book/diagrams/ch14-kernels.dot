@@ -1,0 +1,18 @@
+digraph G {
+  graph [bgcolor="white", fontname="Helvetica", fontsize=11, pad=0.2, nodesep=0.35, ranksep=0.55, rankdir=LR];
+  node  [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11,
+         color="#475569", fillcolor="#f1f5f9", penwidth=1.2, margin="0.14,0.08"];
+  edge  [color="#475569", fontname="Helvetica", fontsize=10, arrowsize=0.7];
+  person   [label="a person", fillcolor="#f1f5f9"];
+  model    [label="a language model", fillcolor="#f1f5f9"];
+  tactic   [label="a tactic", fillcolor="#f1f5f9"];
+  elab     [label="elaborator\nlarge, may be wrong\nabout proofs", fillcolor="#fee2e2", color="#b91c1c"];
+  term     [label="a term and\nits statement", fillcolor="#ffedd5", color="#c2410c"];
+  kernel   [label="kernel\nsmall, must be right", fillcolor="#dbeafe", color="#1d4ed8"];
+  second   [label="a second kernel", fillcolor="#dbeafe", color="#1d4ed8"];
+  verdict  [label="yes or no", fillcolor="#dcfce7", color="#15803d"];
+  person -> elab; model -> elab; tactic -> elab;
+  elab -> term [label="writes"];
+  term -> kernel; term -> second [style=dashed];
+  kernel -> verdict; second -> verdict [style=dashed];
+}

@@ -1,0 +1,11 @@
+-- harness: refused Axiom
+-- An axiom that nobody allowed.
+from Prim.Native.Nat use ℕ
+from std.Path use sym, ◌∙◌, ◌≡◌
+
+-- ANCHOR: code
+axiom free_lunch : (price : ℕ) → price ≡ 0
+
+all_the_same : (a b : ℕ) → a ≡ b
+all_the_same a b = free_lunch a ∙ sym (free_lunch b)
+-- ANCHOR_END: code

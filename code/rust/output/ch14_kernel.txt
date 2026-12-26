@@ -1,0 +1,8 @@
+A → B → A
+    guess 18: λ h0. λ h1. h0
+A → (A → B) → B
+    guess 3002: λ h0. λ h1. (h1 h0)
+A → (A → B) → C
+    none of 52692 guesses is a proof
+((A → B) → A) → A
+    none of 23170 guesses is a proof

@@ -1,0 +1,3 @@
+ch14_axiom.antt: what was checked declares or rests on 1 axiom, which nothing proves:
+ch14_axiom.antt: axiom: messages.ch14_axiom.free_lunch
+ch14_axiom.antt:7:7: AxiomNotAccepted: this check does not accept the axiom `messages.ch14_axiom.free_lunch`, on which `all_the_same` rests. To accept it, add "messages.ch14_axiom.free_lunch" to the list "axioms" at the top of antt-project.json, or pass `--allow-axioms messages.ch14_axiom.free_lunch` to `antt check`

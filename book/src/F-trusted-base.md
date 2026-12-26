@@ -40,8 +40,9 @@ Things to know before you rely on a verdict, all from AnTT's own documentation:
 | a proof by `native_decide` | also the compiler; `#print axioms` shows it |
 
 Lean's advantage is its surroundings. Its proofs can be exported and checked again by
-independent programs. AnTT's overview counts 25 of them, two with proofs of their own, and
-calls that "the strongest here". Lean has had soundness bugs too, and the same page counts
+independent programs. AnTT's overview counts 25 of them and calls that "the strongest here". On
+26 December 2026 the *Lean Kernel Arena* listed 34 besides the official one. Of these 29 checked
+all of Mathlib, and nine came with a proof of consistency, according to their authors. Lean has had soundness bugs too, and the same page counts
 eight fixes in two releases of 2026.
 
 ## Rattle
@@ -79,6 +80,17 @@ an observer can learn from its timing, and that it does not run out of stack.
 | Creusot | SMT solvers, through Why3 | the translation, the solvers |
 | Kani | a model checker, up to a bound | the bound, the translation, the solver |
 | rustc | types and borrows | itself; `unsafe` blocks |
+
+## Second opinions
+
+| | Command | What it finds |
+|---|---|---|
+| Lean | `lake env leanchecker MODULE` | what got past the kernel by a trick; it is the same kernel |
+| Lean | an external checker, such as `nanoda`, in a current version | also faults of the kernel |
+| AnTT | `antt check --no-cache .` | what an old or a foreign cache claimed |
+| AnTT | `antt-core CACHE_FOLDER`, after a check into an empty cache | also faults of the main kernel, as far as the second does not share them |
+
+`tools/run_examples.py` runs `leanchecker` and `antt-core` on all the proofs of this book.
 
 ## A checklist for a verdict
 

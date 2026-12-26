@@ -24,6 +24,9 @@ it ensures. In Rattle, both are types in AnTT. (Chapter 8)
 **Cubical type theory.** A type theory in which an equation is a path, a function from an
 interval. It makes function extensionality a theorem. (Chapter 6)
 
+**De Bruijn criterion.** The design in which a proof assistant writes complete proofs that a small,
+independent program can check. (Chapter 14)
+
 **Definitional equality.** Two terms are definitionally equal if the checker sees that they
 compute to the same thing. No proof is needed. Compare *propositional equality*. (Chapter 6)
 
@@ -47,8 +50,14 @@ a ghost argument. (Chapter 9)
 
 **Goal.** A statement that remains to be proved, together with what is known. (Chapter 4)
 
+**Higher inductive type.** A data type that has constructors for equations between its values,
+besides those for values. (Chapter 14)
+
 **Hole.** A place in a proof, written `?`, that is not filled in. The checker answers with
 its goal. (Chapter 4)
+
+**Impredicative.** Said of a definition that quantifies over a collection to which it belongs
+itself. Lean's `Prop` allows this, and AnTT does not. (Chapter 14)
 
 **Index.** An argument of a data type that its constructors choose, such as the length in
 `Vect A n`. An argument that is the same in all constructors is a **parameter**. (Chapter 5)
@@ -96,6 +105,9 @@ it by definition for `Prop`. (Chapters 3 and 14)
 (Chapter 3)
 
 **Propositional equality.** The statement, with a proof, that two terms are equal. (Chapter 6)
+
+**Quotient.** A type in which values that are related count as equal, so that no function can
+tell them apart. (Chapter 14)
 
 **Rattle.** A programming language close to Rust whose functions carry contracts and whose
 compiler checks proofs of them. (Chapter 2)

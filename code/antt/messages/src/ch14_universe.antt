@@ -1,0 +1,6 @@
+-- harness: refused TypeMismatch
+-- The same "or" as in Lean's `Prop`, claimed to live where its parts live.
+-- ANCHOR: code
+Either : Type 0 → Type 0 → Type 0
+Either A B = (C : Type 0) → (A → C) → (B → C) → C
+-- ANCHOR_END: code
