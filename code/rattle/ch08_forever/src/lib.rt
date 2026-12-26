@@ -1,0 +1,15 @@
+//! Chapter 8: promises that hold because nobody ever gets a result.
+
+// ANCHOR: forever
+pub fn lottery() -> u32
+    ensures { (result ≡ 6) × (result ≡ 49) }
+{
+    loop {}
+}
+
+pub fn refund(total: u32) -> u32
+    ensures { total < result }
+{
+    panic!()
+}
+// ANCHOR_END: forever

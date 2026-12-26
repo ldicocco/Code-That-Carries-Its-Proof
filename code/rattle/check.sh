@@ -252,7 +252,9 @@ start_program() {
 trial() {
     local crate=$1
     shift
-    mkdir "$work/proofs" && cp "$crate/proofs/Invariants.antt" "$work/proofs/" || return
+    mkdir "$work/proofs" || return
+    # Only a crate with a loop or a recursion has one.
+    [ ! -e "$crate/proofs/Invariants.antt" ] || cp "$crate/proofs/Invariants.antt" "$work/proofs/"
     printf '%s\n' 'from RattleGenerated.Prelude use ThisTarget' \
         'mod proofs ⦃this_target : ThisTarget⦄ where' "$@" > "$work/proofs/Lib.antt"
     theorem "$crate" "$work/proofs" --trial

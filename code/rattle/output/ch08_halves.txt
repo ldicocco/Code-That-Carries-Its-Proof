@@ -1,0 +1,3 @@
+Verdict: the bytes of ch08_halves are verified.
+1001
+exit status 0

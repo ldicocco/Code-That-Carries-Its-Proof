@@ -1,0 +1,5 @@
+Verdict: the bytes of ch08_price are verified.
+1100
+Some(1100) None
+0
+exit status 0

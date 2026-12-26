@@ -131,6 +131,9 @@ does not overflow. (Chapter 8)
 **Opaque.** Said of a definition that a proof cannot see through. In AnTT, definitions are
 opaque unless they are marked. (Chapters 4 and 6)
 
+**Partial correctness, total correctness.** Whether a contract says "if it returns, then" or "it returns,
+and". In Rattle, `#[total]` makes the difference. (Chapter 8)
+
 **Path.** What an equation is in AnTT: a function on a line with two ends, whose values at the ends
 are the two sides. (Chapter 6)
 
@@ -216,3 +219,6 @@ decided within the limits. In Rattle also the last step of a build, which joins 
 crates and covers the bytes of the executable. (Chapter 2)
 
 **View.** What Verus and Creusot call a model. (Chapters 7 and 17)
+
+**Weakest precondition.** The least that must be true before a program so that it ends and a given
+statement holds afterward. A function from programs and statements to propositions. (Chapter 8)

@@ -1,0 +1,7 @@
+Verdict: the bytes of ch08_drafts are verified.
+(0, 0)
+(0, 1001)
+(1001, 0)
+(500, 500)
+(501, 500)
+exit status 0

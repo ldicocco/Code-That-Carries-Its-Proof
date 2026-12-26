@@ -1,0 +1,49 @@
+error: `lottery` has goals that proofs/ doesn't answer
+ --> refused/ch08_forever/src/lib.rt:5:1
+  |
+5 | pub fn lottery() -> u32
+  | ^
+    given loop : lottery-loop → Type κ
+    given loop-measure : lottery-loop-measure → ℕ
+      -- lottery-loop is { this-call : ThisCall; args : { }; }
+      -- lottery-loop-measure is { args : { }; }
+      this-call : ThisCall
+    goal loop-init, line 8 : lottery.loop { this-call = this-call; args = args; }
+      loop : { invariant : lottery.loop { this-call = this-call; args = args; }; }
+    goal loop-preserved, line 8 : lottery.loop { this-call = this-call; args = args; }
+    goal loop-smaller, line 8 : (lottery.loop-measure { args = { }; }) < (lottery.loop-measure { args = { }; })
+    give those in proofs/Invariants.antt, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod invariants ⦃this_target : ThisTarget⦄ where
+      from Rattle.ch08_forever.crate.given use lottery-given
+      abbrev pub lottery {𝓁} : lottery-given {𝓁, _}
+      lottery = record { loop = ..; loop-measure = ..; }
+    answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.ch08_forever.crate.needs use lottery-loop-init-goal
+      pub lottery-loop-init {𝓁} : lottery-loop-init-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      lottery-loop-init known = grind_qf
+
+error: `refund` has goals that its tactic doesn't prove
+  --> refused/ch08_forever/src/lib.rt:12:1
+   |
+12 | pub fn refund(total: u32) -> u32
+   | ^
+      this-call : ThisCall
+      args : { total : ℕ; }
+      ranges : { total : args.total < (2 ^ 32); }
+    goal panic!abort-allowed, line 15 : (⟦⊤⟧) → (refund-panics_only_if this-call args.total)
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- The hypotheses hold, and the goal fails, where it asks for `⊥`, at `known.args.total` = `0`
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.ch08_forever.crate.needs use refund-panic!abort-allowed-goal
+      pub refund-panic!abort-allowed {𝓁} : refund-panic!abort-allowed-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      refund-panic!abort-allowed known = grind_qf
+
+found 2 errors

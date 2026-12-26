@@ -1,0 +1,42 @@
+//! Chapter 8: one function, and three places for the burden.
+ghost { from Rattle.core.specs.Sequences.Slice use HasAt };
+ghost { from native.List use get_elem?, get_or };
+
+// ANCHOR: strict
+#[total]
+pub fn price(prices: &[u32], dish: usize) -> u32
+    requires { dish < length prices.now }
+    ensures { HasAt prices.now dish result }
+{
+    prices[dish]
+}
+// ANCHOR_END: strict
+
+// ANCHOR: maybe
+#[total]
+pub fn price_if_any(prices: &[u32], dish: usize) -> Option<u32>
+    ensures { result ≡ get_elem? prices.now dish }
+{
+    if dish < prices.len() {
+        return Some(prices[dish]);
+    }
+    None
+}
+// ANCHOR_END: maybe
+
+// ANCHOR: default
+#[total]
+pub fn price_or(prices: &[u32], dish: usize, otherwise: u32) -> u32
+    ensures { result ≡ get_or prices.now dish otherwise }
+{
+    if dish < prices.len() { prices[dish] } else { otherwise }
+}
+// ANCHOR_END: default
+
+#[unconfined]
+fn main() {
+    let prices = [950, 1100, 400];
+    println!("{}", price(&prices, 1));
+    println!("{:?} {:?}", price_if_any(&prices, 1), price_if_any(&prices, 3));
+    println!("{}", price_or(&prices, 3, 0));
+}

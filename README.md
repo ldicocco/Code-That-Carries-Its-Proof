@@ -47,7 +47,7 @@ explains again what matters here.
 | 5 | [Types That Mention Values](book/chapters/05-types-that-mention-values.md) | verified |
 | 6 | [Equality and Computation](book/chapters/06-equality-and-computation.md) | verified |
 | 7 | [Values and Their Models](book/chapters/07-values-and-models.md) | verified |
-| 8 | [Contracts and Operators](sketches/src/08-contracts-and-operators.md) | sketch |
+| 8 | [Contracts and Operators](book/chapters/08-contracts-and-operators.md) | verified |
 | 9 | [Invariants, Ghosts and Laws](sketches/src/09-invariants-ghosts-laws.md) | sketch |
 
 **Part III — Ownership as Logic, Extended**

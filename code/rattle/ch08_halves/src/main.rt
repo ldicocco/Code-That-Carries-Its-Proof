@@ -1,0 +1,17 @@
+//! Chapter 8: three lines, and what has to be true between them.
+
+// ANCHOR: halves
+#[total]
+pub fn halves(a: u32) -> u32
+    ensures { result ≡ a }
+{
+    let half = a / 2;
+    let rest = a - half;
+    half + rest
+}
+// ANCHOR_END: halves
+
+#[unconfined]
+fn main() {
+    println!("{}", halves(1001));
+}

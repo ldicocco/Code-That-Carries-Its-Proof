@@ -6,7 +6,7 @@ Rattle's guide and reference at the book's pin. Chapters 2 and 7 to 13 explain t
 
 > [!NOTE]
 > **Draft.** The tables follow Rattle's documentation. Those about crates, contracts and operators have
-> been tried in Chapters 2, 7 and 16. The others wait for Chapters 8 to 11 and 13.
+> been tried in Chapters 2, 7, 8 and 16. The others wait for Chapters 9 to 11 and 13.
 
 ## Two dialects
 
@@ -157,6 +157,18 @@ definitions, `types.` to what the compiler generates for your types and constant
 | arithmetic on floats | the result is not NaN |
 
 When you *want* wrapping, say so: `wrapping_add` and its relatives have no obligation.
+
+Each obligation is a goal with a name of its own. These are Rattle's goals for six functions of one
+operator each (Chapter 8):
+
+```text
+goal overflow_add-result, line 6 : (args.food + args.drinks) < (2 ^ 32)
+goal overflow_sub-result, line 11 : args.bill ≤ args.paid
+goal nonzero_div-result, line 16 : 0 < args.guests
+goal in_bounds-prices, line 21 : args.dish < (length args.prices.now)
+goal cast-result, line 26 : args.count < (2 ^ 8)
+goal overflow_shl-result, line 31 : args.table < 32
+```
 
 ## Ownership
 

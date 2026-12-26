@@ -1,0 +1,33 @@
+//! Chapter 8: the six functions without their `requires`.
+
+// ANCHOR: operators
+#[total]
+pub fn sum(food: u32, drinks: u32) -> u32 {
+    food + drinks
+}
+
+#[total]
+pub fn change(paid: u32, bill: u32) -> u32 {
+    paid - bill
+}
+
+#[total]
+pub fn share(total: u32, guests: u32) -> u32 {
+    total / guests
+}
+
+#[total]
+pub fn price(prices: &[u32], dish: usize) -> u32 {
+    prices[dish]
+}
+
+#[total]
+pub fn table_number(count: usize) -> u8 {
+    count as u8
+}
+
+#[total]
+pub fn flag(table: u32) -> u32 {
+    1 << table
+}
+// ANCHOR_END: operators

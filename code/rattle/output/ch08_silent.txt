@@ -1,0 +1,28 @@
+error: `two_for_one` has goals that its tactic doesn't prove
+  --> refused/ch08_silent/src/lib.rt:12:1
+   |
+12 | pub fn two_for_one(price: u32) -> u32
+   | ^
+      this-call : ThisCall
+      args : { price : ℕ; }
+      ranges : { price : args.price < (2 ^ 32); }
+      half_price : { result : ℕ; ensures : { value : ⟦result ≤ price⟧ where price = args.price, result = half_price.result; }; range : half_price.result < (2 ^ 32); }
+      half_price-2 : { result : ℕ; ensures : { value : ⟦result ≤ price⟧ where price = args.price, result = half_price-2.result; }; range : half_price-2.result < (2 ^ 32); }
+    goal overflow_add-result, line 15 : (half_price.result + half_price-2.result) < (2 ^ 32)
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- The hypotheses hold, and the goal fails, where it asks for `Prim.Native.Nat.◌<◌ (Prim.Native.Nat.◌+◌ known.half_price.result known.half_price-2.result) (Prim.Native.Nat.◌^◌ 2 32)`
+      -- at `known.half_price.result` = `2147483648`, `known.half_price-2.result` = `2147483648`, `known.args.price` = `2147483648`
+    goal returns, line 15 : ⟦result ≤ price⟧ where price = args.price, result = half_price.result + half_price-2.result
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- The hypotheses hold, and the goal fails, where it asks for `Rattle.ch08_silent.contracts.two_for_one-ensures-as-written {𝓁} record {} known.this-call known.args.price (Prim.Native.Nat.◌+◌ known.half_price.result known.half_price-2.result)`
+      -- at `known.half_price.result` = `1`, `known.half_price-2.result` = `1`, `known.args.price` = `1`
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.ch08_silent.crate.needs use two_for_one-overflow_add-result-goal
+      pub two_for_one-overflow_add-result {𝓁} : two_for_one-overflow_add-result-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      two_for_one-overflow_add-result known = grind_qf
+
+found 1 error

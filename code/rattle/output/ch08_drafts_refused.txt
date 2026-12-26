@@ -1,0 +1,104 @@
+error: `draft_1` has goals that its tactic doesn't prove
+ --> refused/ch08_drafts/src/lib.rt:4:1
+  |
+4 | pub fn draft_1(total: u32) -> (u32, u32)
+  | ^
+      this-call : ThisCall
+      args : { total : ℕ; }
+      ranges : { total : args.total < (2 ^ 32); }
+    goal panic!abort-allowed, line 9 : (⟦⊤⟧) → (draft_1-panics_only_if this-call args.total)
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- The hypotheses hold, and the goal fails, where it asks for `⊥`, at `known.args.total` = `0`
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.ch08_drafts.crate.needs use draft_1-panic!abort-allowed-goal
+      pub draft_1-panic!abort-allowed {𝓁} : draft_1-panic!abort-allowed-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      draft_1-panic!abort-allowed known = grind_qf
+
+error: `draft_2` has goals that its tactic doesn't prove
+  --> refused/ch08_drafts/src/lib.rt:13:1
+   |
+13 | pub fn draft_2(total: u32) -> (u32, u32)
+   | ^
+      this-call : ThisCall
+      args : { total : ℕ; }
+      ranges : { total : args.total < (2 ^ 32); }
+    goal returns-clause-all, line 18 : ⟦result.0 + result.1 ≡ total⟧ where total = args.total, result = (0, 0)
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- The hypotheses hold, and the goal fails, where it asks for `Rattle.ch08_drafts.contracts.draft_2-ensures-all {𝓁} record {} known.this-call known.args.total (0, 0)`, at `known.args.total` = `1`
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.ch08_drafts.crate.needs use draft_2-returns-clause-all-goal
+      pub draft_2-returns-clause-all {𝓁} : draft_2-returns-clause-all-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      draft_2-returns-clause-all known = grind_qf
+
+error: `draft_3` has goals that its tactic doesn't prove
+  --> refused/ch08_drafts/src/lib.rt:22:1
+   |
+22 | pub fn draft_3(total: u32) -> (u32, u32)
+   | ^
+      this-call : ThisCall
+      args : { total : ℕ; }
+      ranges : { total : args.total < (2 ^ 32); }
+    goal returns-clause-order, line 27 : ⟦result.1 ≤ result.0⟧ where result = (0, args.total)
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- The hypotheses hold, and the goal fails, where it asks for `Rattle.ch08_drafts.contracts.draft_3-ensures-order {𝓁} record {} known.this-call known.args.total (0, known.args.total)`
+      -- at `known.args.total` = `1`
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.ch08_drafts.crate.needs use draft_3-returns-clause-order-goal
+      pub draft_3-returns-clause-order {𝓁} : draft_3-returns-clause-order-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      draft_3-returns-clause-order known = grind_qf
+
+error: `draft_4` has goals that its tactic doesn't prove
+  --> refused/ch08_drafts/src/lib.rt:31:1
+   |
+31 | pub fn draft_4(total: u32) -> (u32, u32)
+   | ^
+      this-call : ThisCall
+      args : { total : ℕ; }
+      ranges : { total : args.total < (2 ^ 32); }
+    goal returns-clause-close, line 36 : ⟦result.0 ≤ result.1 + 1⟧ where result = (args.total, 0)
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- The hypotheses hold, and the goal fails, where it asks for `Rattle.ch08_drafts.contracts.draft_4-ensures-close {𝓁} record {} known.this-call known.args.total (known.args.total, 0)`
+      -- at `known.args.total` = `2`
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.ch08_drafts.crate.needs use draft_4-returns-clause-close-goal
+      pub draft_4-returns-clause-close {𝓁} : draft_4-returns-clause-close-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      draft_4-returns-clause-close known = grind_qf
+
+error: `draft_5` has goals that its tactic doesn't prove
+  --> refused/ch08_drafts/src/lib.rt:40:1
+   |
+40 | pub fn draft_5(total: u32) -> (u32, u32)
+   | ^
+      this-call : ThisCall
+      args : { total : ℕ; }
+      ranges : { total : args.total < (2 ^ 32); }
+    goal returns-clause-all, line 45 : ⟦result.0 + result.1 ≡ total⟧ where total = args.total, result = (args.total / 2, args.total / 2)
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- The hypotheses hold, and the goal fails, where it asks for `Rattle.ch08_drafts.contracts.draft_5-ensures-all {𝓁} record {} known.this-call known.args.total (Prim.Native.Nat.◌/◌ known.args.total 2, Prim.Native.Nat.◌/◌ known.args.total 2)`
+      -- at `Prim.Native.Nat.◌/◌ known.args.total 2` = `0`, `known.args.total` = `1`, `Prim.Native.Nat.◌%◌ known.args.total 2` = `1`
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.ch08_drafts.crate.needs use draft_5-returns-clause-all-goal
+      pub draft_5-returns-clause-all {𝓁} : draft_5-returns-clause-all-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      draft_5-returns-clause-all known = grind_qf
+
+found 5 errors

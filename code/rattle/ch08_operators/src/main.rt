@@ -1,0 +1,57 @@
+//! Chapter 8: an operator is a function with a `requires`.
+
+// ANCHOR: arithmetic
+#[total]
+pub fn sum(food: u32, drinks: u32) -> u32
+    requires { food + drinks < 2 ^ 32 }
+    ensures { result ≡ food + drinks }
+{
+    food + drinks
+}
+
+#[total]
+pub fn change(paid: u32, bill: u32) -> u32
+    requires { bill ≤ paid }
+    ensures { bill + result ≡ paid }
+{
+    paid - bill
+}
+
+#[total]
+pub fn share(total: u32, guests: u32) -> u32
+    requires { 0 < guests }
+    ensures { result ≡ total / guests }
+{
+    total / guests
+}
+// ANCHOR_END: arithmetic
+
+// ANCHOR: others
+#[total]
+pub fn price(prices: &[u32], dish: usize) -> u32
+    requires { dish < length prices.now }
+{
+    prices[dish]
+}
+
+#[total]
+pub fn table_number(count: usize) -> u8
+    requires { count < 256 }
+    ensures { result ≡ count }
+{
+    count as u8
+}
+
+#[total]
+pub fn flag(table: u32) -> u32
+    requires { table < 32 }
+{
+    1 << table
+}
+// ANCHOR_END: others
+
+#[unconfined]
+fn main() {
+    println!("{} {} {}", sum(2000, 850), change(3000, 2850), share(2850, 3));
+    println!("{} {} {}", price(&[950, 400], 1), table_number(12), flag(12));
+}

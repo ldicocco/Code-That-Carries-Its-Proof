@@ -1,0 +1,16 @@
+digraph G {
+  graph [bgcolor="white", fontname="Helvetica", fontsize=11, pad=0.2, nodesep=0.5, ranksep=0.45];
+  node  [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11,
+         color="#475569", fillcolor="#f1f5f9", penwidth=1.2, margin="0.14,0.07"];
+  edge  [color="#475569", fontname="Helvetica", fontsize=10, arrowsize=0.7];
+  a [label="the caller\nproves requires", fillcolor="#dbeafe", color="#1d4ed8"];
+  b [label="the caller\nmay use ensures", fillcolor="#dbeafe", color="#1d4ed8"];
+  c [label="the contract", style="filled", fillcolor="#fef3c7", color="#b45309", width=4.6];
+  d [label="the function\nmay use requires", fillcolor="#dcfce7", color="#15803d"];
+  e [label="the function\nproves ensures", fillcolor="#dcfce7", color="#15803d"];
+  { rank=same; a; b; }
+  { rank=same; d; e; }
+  a -> b [style=dashed, label="the call"];
+  d -> e [style=dashed, label="the body"];
+  a -> c; c -> d; e -> c; c -> b;
+}

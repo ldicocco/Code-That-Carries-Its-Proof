@@ -442,6 +442,19 @@ CRATES = {
     "ch07_compare": Case("prove refused/ch07_compare", False, ("projects from a record",)),
     "ch07_buffers": Case("verify ch07_buffers", True, ("Verdict", "0 and 1000")),
     "ch07_cells": Case("verify ch07_cells", True, ("Verdict", "2")),
+    "ch08_operators": Case("verify ch08_operators", True, ("Verdict", "2850 150 950")),
+    "ch08_operators_goals": Case("goals refused/ch08_operators", False, ("overflow_shl-result",)),
+    "ch08_operators_refused": Case("prove refused/ch08_operators", False, ("found 6 errors",)),
+    "ch08_halves": Case("verify ch08_halves", True, ("Verdict", "1001")),
+    "ch08_halves_goals": Case("goals ch08_halves", False, ("goal overflow_sub-rest",)),
+    "ch08_price": Case("verify ch08_price", True, ("Verdict", "Some(1100) None")),
+    "ch08_silent": Case("prove refused/ch08_silent", False, ("goal returns",)),
+    "ch08_calls": Case("verify ch08_calls", True, ("Verdict", "998")),
+    "ch08_forever": Case("prove ch08_forever", True),
+    "ch08_forever_refused": Case("prove refused/ch08_forever", False,
+                                 ("goal loop-smaller", "goal panic!abort-allowed")),
+    "ch08_drafts": Case("verify ch08_drafts", True, ("Verdict", "(501, 500)")),
+    "ch08_drafts_refused": Case("prove refused/ch08_drafts", False, ("found 5 errors",)),
     "ch12_operations": Case("verify /work/rattle/rattle/tests/programs/operations", True,
                             ("Verdict", "exit status 7")),
     "ch16_split": Case("prove ch16_split", True),
@@ -463,7 +476,7 @@ def run_rattle(only: str | None, bless: bool) -> Iterator[Result]:
         print(f"skip rattle        {len(cases)} cases: the container {RATTLE_CONTAINER} is not "
               "running (docker/README.md)", flush=True)
         return
-    with ThreadPoolExecutor(2) as pool:
+    with ThreadPoolExecutor(3) as pool:
         yield from pool.map(
             lambda name: check_case("rattle", name, cases[name], box, RATTLE, bless), cases)
 

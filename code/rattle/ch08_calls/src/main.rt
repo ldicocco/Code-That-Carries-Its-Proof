@@ -1,0 +1,22 @@
+//! Chapter 8: the same caller, and a contract that says enough.
+
+// ANCHOR: calls
+#[total]
+pub fn half_price(price: u32) -> u32
+    ensures { result ≡ price / 2 }
+{
+    price / 2
+}
+
+#[total]
+pub fn two_for_one(price: u32) -> u32
+    ensures { result ≤ price }
+{
+    half_price(price) + half_price(price)
+}
+// ANCHOR_END: calls
+
+#[unconfined]
+fn main() {
+    println!("{}", two_for_one(999));
+}

@@ -1,0 +1,4 @@
+Verdict: the bytes of ch08_operators are verified.
+2850 150 950
+400 12 4096
+exit status 0

@@ -6,8 +6,8 @@ context. This appendix shows how they are built, so that you find the one line t
 matters. All AnTT messages here are captured from the files in `code/antt/messages`.
 
 > [!NOTE]
-> **Draft.** The section on Rattle has captured goals from the crates of Chapters 2, 7 and 16. Those
-> about unsafe code and calls that may panic will follow with Chapters 8 to 11 and 13.
+> **Draft.** The section on Rattle has captured goals from the crates of Chapters 2, 7, 8 and 16. Those
+> about unsafe code and about what a call may do will follow with Chapters 9 to 11 and 13.
 
 ## The parts of a goal
 
@@ -149,8 +149,9 @@ known at that place in the program. The names are made from the code:
 | `loop-i-init` | that the invariant holds before the loop over `i` |
 | `loop-i-preserved` | that one round preserves it |
 | `loop-i-smaller` | that one round makes the measure smaller |
+| `overflow_shl-x` | that a shift is less than the width |
 | `prove` | the fact in a `prove!` |
-| `…-allowed` | that a call that may panic or not end is allowed here |
+| `…-allowed` | that a call that may panic or not end is allowed here: `panic!abort-allowed` for a `panic!` |
 
 An open goal comes with everything that is known there, one named entry on a line. The goal itself is
 the last line that counts. This is what the compiler prints about Chapter 16's function when the limit
@@ -244,7 +245,7 @@ Three causes account for most of the goals that stay open:
    a shorthand `abbrev pub`, or prove a lemma about it.
 2. **A loop that says too little.** After a loop, only its invariant is known.
 3. **A callee that says too little.** A call is known only by its contract. If `count()` says
-   nothing about its result, nothing follows.
+   nothing about its result, nothing follows. Chapter 8 has the smallest example, `ch08_silent`.
 
 ## Refusals by the verifiers of Chapter 17
 

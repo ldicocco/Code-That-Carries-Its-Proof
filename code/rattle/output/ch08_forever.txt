@@ -1,0 +1,2 @@
+The theorem of ch08_forever is checked.
+The types of its code are checked.

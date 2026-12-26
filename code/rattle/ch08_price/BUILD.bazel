@@ -1,0 +1,6 @@
+load("@rattle//bazel:rules.bzl", "rattle_binary")
+
+rattle_binary(
+    name = "ch08_price",
+    deps = ["@rattle//library/std"],
+)

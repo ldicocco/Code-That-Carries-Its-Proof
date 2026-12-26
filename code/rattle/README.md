@@ -32,6 +32,16 @@ goal. `output/` has what the compiler printed, written by the harness.
 | `refused/ch07_fields` | 7 | no model, and a contract that forgets a field |
 | `refused/ch07_count` | 7 | a question that the model cannot answer |
 | `refused/ch07_compare` | 7 | a derived `==` that would see more than the model |
+| `ch08_operators` | 8 | one function for each operator that can go wrong |
+| `ch08_halves` | 8 | three lines whose goals are derived by hand in the text |
+| `ch08_price` | 8 | an index, with the burden on the caller, in the result or in the body |
+| `ch08_calls` | 8 | a caller, and a contract that says enough for it |
+| `ch08_forever` | 8 | false promises, kept by functions that never return |
+| `ch08_drafts` | 8 | five weak contracts with wrong bodies that they accept, and a sixth |
+| `refused/ch08_operators` | 8 | the operators without a `requires` |
+| `refused/ch08_silent` | 8 | the caller again, and a contract that says too little |
+| `refused/ch08_forever` | 8 | the same functions with `#[total]` |
+| `refused/ch08_drafts` | 8 | the wrong bodies against the last contract |
 | `ch16_split` | 16 | the bill, split in place; its contract uses `Fair` from `code/antt/src/Ch16.antt` |
 | `ch16_bill` | 16 | a program that calls it |
 | `refused/ch16_naive` | 16 | the remainder is lost: the goal `fair` stays open |

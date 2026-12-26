@@ -1,0 +1,5 @@
+wrapping:    44
+overflowing: (44, true)
+saturating:  255
+checked:     None
+plain:       a panic

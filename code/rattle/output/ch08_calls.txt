@@ -1,0 +1,3 @@
+Verdict: the bytes of ch08_calls are verified.
+998
+exit status 0

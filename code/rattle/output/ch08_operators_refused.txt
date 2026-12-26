@@ -1,0 +1,122 @@
+error: `sum` has goals that its tactic doesn't prove
+ --> refused/ch08_operators/src/lib.rt:5:1
+  |
+5 | pub fn sum(food: u32, drinks: u32) -> u32 {
+  | ^
+      this-call : ThisCall
+      args : { food : ℕ; drinks : ℕ; }
+      ranges : { food : args.food < (2 ^ 32); drinks : args.drinks < (2 ^ 32); }
+    goal overflow_add-result, line 6 : (args.food + args.drinks) < (2 ^ 32)
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- The hypotheses hold, and the goal fails, where it asks for `Prim.Native.Nat.◌<◌ (Prim.Native.Nat.◌+◌ known.args.food known.args.drinks) (Prim.Native.Nat.◌^◌ 2 32)`, at `known.args.food`
+      -- = `4294967295`, `known.args.drinks` = `1`
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.ch08_operators.crate.needs use sum-overflow_add-result-goal
+      pub sum-overflow_add-result {𝓁} : sum-overflow_add-result-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      sum-overflow_add-result known = grind_qf
+
+error: `change` has goals that its tactic doesn't prove
+  --> refused/ch08_operators/src/lib.rt:10:1
+   |
+10 | pub fn change(paid: u32, bill: u32) -> u32 {
+   | ^
+      this-call : ThisCall
+      args : { paid : ℕ; bill : ℕ; }
+      ranges : { paid : args.paid < (2 ^ 32); bill : args.bill < (2 ^ 32); }
+    goal overflow_sub-result, line 11 : args.bill ≤ args.paid
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- The hypotheses hold, and the goal fails, where it asks for `Prim.Native.Nat.◌≤◌ known.args.bill known.args.paid`, at `known.args.bill` = `1`, `known.args.paid` = `0`
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.ch08_operators.crate.needs use change-overflow_sub-result-goal
+      pub change-overflow_sub-result {𝓁} : change-overflow_sub-result-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      change-overflow_sub-result known = grind_qf
+
+error: `share` has goals that its tactic doesn't prove
+  --> refused/ch08_operators/src/lib.rt:15:1
+   |
+15 | pub fn share(total: u32, guests: u32) -> u32 {
+   | ^
+      this-call : ThisCall
+      args : { total : ℕ; guests : ℕ; }
+      ranges : { total : args.total < (2 ^ 32); guests : args.guests < (2 ^ 32); }
+    goal nonzero_div-result, line 16 : 0 < args.guests
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- The hypotheses hold, and the goal fails, where it asks for `Prim.Native.Nat.◌<◌ 0 known.args.guests`, at `known.args.guests` = `0`, `known.args.total` = `0`
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.ch08_operators.crate.needs use share-nonzero_div-result-goal
+      pub share-nonzero_div-result {𝓁} : share-nonzero_div-result-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      share-nonzero_div-result known = grind_qf
+
+error: `price` has goals that its tactic doesn't prove
+  --> refused/ch08_operators/src/lib.rt:20:1
+   |
+20 | pub fn price(prices: &[u32], dish: usize) -> u32 {
+   | ^
+      this-call : ThisCall
+      args : { prices : slice-RefSlice-Value ℕ; dish : ℕ; }
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      ranges : { prices-length : (2 * (length args.prices.now)) < (address_space target); prices-items : EachItem ℕ (λ item. item < (2 ^ 32)) args.prices.now; dish : args.dish < (address_space target); }
+    goal in_bounds-prices, line 21 : args.dish < (length args.prices.now)
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.ch08_operators.crate.needs use price-in_bounds-prices-goal
+      pub price-in_bounds-prices {𝓁} : price-in_bounds-prices-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      price-in_bounds-prices known = grind_qf
+
+error: `table_number` has goals that its tactic doesn't prove
+  --> refused/ch08_operators/src/lib.rt:25:1
+   |
+25 | pub fn table_number(count: usize) -> u8 {
+   | ^
+      this-call : ThisCall
+      args : { count : ℕ; }
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      ranges : { count : args.count < (address_space target); }
+    goal cast-result, line 26 : args.count < (2 ^ 8)
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.ch08_operators.crate.needs use table_number-cast-result-goal
+      pub table_number-cast-result {𝓁} : table_number-cast-result-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      table_number-cast-result known = grind_qf
+
+error: `flag` has goals that its tactic doesn't prove
+  --> refused/ch08_operators/src/lib.rt:30:1
+   |
+30 | pub fn flag(table: u32) -> u32 {
+   | ^
+      this-call : ThisCall
+      args : { table : ℕ; }
+      ranges : { table : args.table < (2 ^ 32); }
+    goal overflow_shl-result, line 31 : args.table < 32
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- The hypotheses hold, and the goal fails, where it asks for `Prim.Native.Nat.◌<◌ known.args.table 32`, at `known.args.table` = `32`
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.ch08_operators.crate.needs use flag-overflow_shl-result-goal
+      pub flag-overflow_shl-result {𝓁} : flag-overflow_shl-result-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      flag-overflow_shl-result known = grind_qf
+
+found 6 errors

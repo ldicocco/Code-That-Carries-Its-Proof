@@ -1,0 +1,17 @@
+//! Chapter 8: a caller that knows less than its reader.
+
+// ANCHOR: silent
+#[total]
+pub fn half_price(price: u32) -> u32
+    ensures { result ≤ price }
+{
+    price / 2
+}
+
+#[total]
+pub fn two_for_one(price: u32) -> u32
+    ensures { result ≤ price }
+{
+    half_price(price) + half_price(price)
+}
+// ANCHOR_END: silent

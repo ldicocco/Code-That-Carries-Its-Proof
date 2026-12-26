@@ -1,0 +1,57 @@
+//! Chapter 8: five contracts for splitting a bill between two, each with a wrong body that it
+//! accepts, and a sixth.
+
+// ANCHOR: drafts
+pub fn draft_1(total: u32) -> (u32, u32) {
+    panic!()
+}
+
+#[total]
+pub fn draft_2(total: u32) -> (u32, u32) {
+    (0, 0)
+}
+
+#[total]
+pub fn draft_3(total: u32) -> (u32, u32)
+    ensures all { result.0 + result.1 ≡ total }
+{
+    (0, total)
+}
+
+#[total]
+pub fn draft_4(total: u32) -> (u32, u32)
+    ensures all { result.0 + result.1 ≡ total }
+    ensures order { result.1 ≤ result.0 }
+{
+    (total, 0)
+}
+
+#[total]
+pub fn draft_5(total: u32) -> (u32, u32)
+    ensures order { result.1 ≤ result.0 }
+    ensures close { result.0 ≤ result.1 + 1 }
+{
+    (total / 2, total / 2)
+}
+// ANCHOR_END: drafts
+
+// ANCHOR: final
+#[total]
+pub fn split_two(total: u32) -> (u32, u32)
+    ensures all { result.0 + result.1 ≡ total }
+    ensures order { result.1 ≤ result.0 }
+    ensures close { result.0 ≤ result.1 + 1 }
+{
+    let second = total / 2;
+    (total - second, second)
+}
+// ANCHOR_END: final
+
+#[unconfined]
+fn main() {
+    println!("{:?}", draft_2(1001));
+    println!("{:?}", draft_3(1001));
+    println!("{:?}", draft_4(1001));
+    println!("{:?}", draft_5(1001));
+    println!("{:?}", split_two(1001));
+}
