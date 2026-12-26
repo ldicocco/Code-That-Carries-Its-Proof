@@ -66,7 +66,7 @@ explains again what matters here.
 | 14 | [Two Kernels, Two Theories](book/chapters/14-two-kernels.md) | verified |
 | 15 | [Automation](book/chapters/15-automation.md) | verified |
 | 16 | [One Theorem, Three Ways](sketches/src/16-one-theorem-three-ways.md) | sketch |
-| 17 | [Verifying Rust in Place](sketches/src/17-verifying-rust-in-place.md) | sketch |
+| 17 | [Verifying Rust in Place](book/chapters/17-verifying-rust-in-place.md) | verified |
 | 18 | [From MIR to Bytes](book/chapters/18-from-mir-to-bytes.md) | verified |
 
 **Part V — Specifications, Trust and Agents**
@@ -103,6 +103,7 @@ Mathlib, and Rust 1.100.1.
 | [`code/lean/`](code/lean/) | Lean proofs | [elan](https://github.com/leanprover/elan) |
 | [`code/rust/`](code/rust/) | Rust examples, standard library only | [rustup](https://rustup.rs) |
 | [`code/antt/`](code/antt/) | AnTT proofs, and files that AnTT must refuse | the `workbench` image |
+| [`code/verifiers/`](code/verifiers/) | one function for Kani, Verus, Creusot and Aeneas | the `verifiers` image |
 | [`code/rattle/`](code/rattle/) | Rattle crates (none yet) | the `rattle` image (in preparation) |
 
 Lean, Rust and AnTT run natively on x86-64 and arm64, Macs with Apple silicon included.

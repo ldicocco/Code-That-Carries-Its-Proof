@@ -1,0 +1,9 @@
+VERIFICATION RESULT:
+ ** 1 of 2708 failed (2707 undetermined)
+Failed Checks: unwinding assertion loop 0
+ File: "src/lib.rs", line 13, in split_into
+
+VERIFICATION:- FAILED
+[Kani] info: Verification output shows one or more unwinding failures.
+[Kani] tip: Consider increasing the unwinding value or disabling `--unwinding-assertions`.
+

@@ -1,0 +1,22 @@
+VERIFICATION RESULT:
+ ** 1 of 2745 failed (249 unreachable)
+Failed Checks: "no cent is lost"
+ File: "src/proofs.rs", line 19, in proofs::check
+
+VERIFICATION:- FAILED
+
+Concrete playback unit test for `proofs::naive_into_is_fair`:
+/// Test generated for harness `proofs::naive_into_is_fair`
+///
+/// Check for `panic`: ""no cent is lost""
+
+#[test]
+fn kani_concrete_playback_naive_into_is_fair() {
+    let concrete_vals: Vec<Vec<u8>> = vec![
+        // 4294967281
+        vec![241, 255, 255, 255],
+        // 2ul
+        vec![2, 0, 0, 0, 0, 0, 0, 0],
+    ];
+    kani::concrete_playback_run(concrete_vals, naive_into_is_fair);
+}

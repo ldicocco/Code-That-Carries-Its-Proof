@@ -1,0 +1,20 @@
+digraph G {
+  graph [bgcolor="white", fontname="Helvetica", fontsize=11, pad=0.2, nodesep=0.3, ranksep=0.24];
+  node  [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11,
+         color="#475569", fillcolor="#f1f5f9", penwidth=1.2, margin="0.12,0.05"];
+  edge  [color="#475569", fontname="Helvetica", fontsize=10, arrowsize=0.7];
+  rust   [label="your function in Rust"];
+  rustc  [label="rustc\nresolves names, checks types and borrows", fillcolor="#fee2e2", color="#b91c1c"];
+  kani   [label="Kani\nunrolls the loops", fillcolor="#fee2e2", color="#b91c1c"];
+  verus  [label="Verus\nmakes formulas", fillcolor="#fee2e2", color="#b91c1c"];
+  creu   [label="Creusot\ntranslates for Why3,\nwhich makes formulas", fillcolor="#fee2e2", color="#b91c1c"];
+  aen    [label="Charon and Aeneas\ntranslate into\na function in Lean", fillcolor="#fee2e2", color="#b91c1c"];
+  cbmc   [label="CBMC with a\nSAT solver", fillcolor="#fee2e2", color="#b91c1c"];
+  z3     [label="Z3", fillcolor="#fee2e2", color="#b91c1c"];
+  smt    [label="Alt-Ergo, Z3,\ncvc5 or Colibri2", fillcolor="#fee2e2", color="#b91c1c"];
+  you    [label="a proof by you,\ntactics or a model", fillcolor="#dcfce7", color="#15803d"];
+  lean   [label="Lean's kernel", fillcolor="#dbeafe", color="#1d4ed8"];
+  rust -> rustc;
+  rustc -> kani; rustc -> verus; rustc -> creu; rustc -> aen;
+  kani -> cbmc; verus -> z3; creu -> smt; aen -> you; you -> lean;
+}

@@ -2,8 +2,8 @@
 # Setting Up
 
 The book's code needs four toolchains: AnTT, Lean, Rust and Rattle. The first three run
-natively on almost any machine. Rattle is a compiler for x86-64 Linux that has to be built
-from source. This appendix gives you two Docker images, so that you can run everything on
+natively on almost any machine. Chapter 17 adds four verifiers for Rust. Rattle is a compiler for x86-64 Linux that has to be built
+from source. This appendix gives you Docker images, so that you can run everything on
 any computer that has Docker, including a Mac with Apple silicon.
 
 > [!NOTE]
@@ -17,6 +17,7 @@ any computer that has Docker, including a Mac with Apple silicon.
 | Rust examples | Rust 1.100 | anywhere |
 | Lean files | Lean 4.34.1, no Mathlib | anywhere |
 | AnTT proofs | the `workbench` image, or AnTT built from source | natively on arm64 and x86-64 |
+| Kani, Verus, Creusot and Aeneas | the `verifiers` image, for Chapter 17 only | natively on arm64 and x86-64 |
 | Rattle crates | the `rattle` image | x86-64 Linux; on Apple silicon under Rosetta |
 
 If you only want to read and to try the proofs, build `workbench` and skip the rest of
@@ -78,6 +79,37 @@ version of Lean and some minutes. This script does, and compares what it prints 
 ```sh
 RATTLE=/path/to/rattle code/x86-demo/run.sh
 ```
+
+## The `verifiers` image
+
+Chapter 17 runs one function through Kani, Verus, Creusot and Aeneas. Each of them brings its own
+version of Rust, Creusot brings OCaml and four solvers, and Aeneas its own Lean with a part of
+Mathlib. In an image of their own they get in nobody's way:
+
+```sh
+docker build --target verifiers -t rattle-book/verifiers docker
+python3 tools/run_examples.py --kind verifier
+```
+
+Creusot has no binaries and is compiled, together with its solvers, and so is Aeneas's library. On
+the M4 Pro with four of its processors that took 37 minutes, and 3 GB of memory are enough. The
+image occupies 20 GB. If you are here for the rest of the book, you can do without it.
+
+By hand you use the script that the harness uses. It copies the example to a temporary folder,
+runs the tool, and leaves out what differs from run to run:
+
+```sh
+docker run --rm -it -v "$PWD:/book" rattle-book/verifiers
+cd /book/code/verifiers
+./check.sh kani split_into_is_fair
+./check.sh verus split.rs
+./check.sh creusot src/lib.rs
+./check.sh aeneas SplitFair.lean
+```
+
+If you want only one of the tools on your own machine, take Kani or Verus. `cargo install --locked
+kani-verifier` and `cargo kani setup` are all that Kani needs, on Linux and on a Mac. Verus is a
+folder to unpack. Aeneas publishes binaries as well, and Creusot has to be compiled.
 
 ## The `rattle` image
 

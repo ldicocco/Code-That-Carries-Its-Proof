@@ -25,7 +25,7 @@ where the long version is.
 | 14 Two Kernels, Two Theories | 5, 10, 12, 30 | classical axioms, proof irrelevance, impredicativity, universes |
 | 15 Automation | Appendix D | the tactics of Mathlib |
 | 16 One Theorem, Three Ways | 31 | |
-| 17 Verifying Rust in Place | 31, "The landscape" | an overview of the tools |
+| 17 Verifying Rust in Place | 31, "The landscape"; 26 | an overview of the tools; why a `&mut` is alone |
 | 18 From MIR to Bytes | 9 Type Safety, Proved | a proof by induction over programs, for a whole small language |
 | 19 What the Proof Does Not Say | 31, "What a proof gives you" | |
 | 20 to 22 | 33 The Verdict | |

@@ -1,0 +1,39 @@
+note: function body check: not all errors may have been reported; rerun with a higher value for --multiple-errors to find other potential errors in this function
+  --> refused/no_limit.rs:24:1
+   |
+24 | pub fn split_into(total: u32, shares: &mut [u32])
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error: postcondition not satisfied
+  --> refused/no_limit.rs:28:9
+   |
+28 |           final(shares)@.len() == old(shares)@.len(),
+   |           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ failed this postcondition
+...
+64 |       proof {
+   |  ___________-
+65 | |         assert(shares@.take(shares@.len() as int) =~= shares@);
+66 | |     }
+   | |_____- at the end of the function body
+
+note: recommendation not met: value may be out of range of the target type (use `#[verifier::truncate]` on the cast to silence this warning)
+  --> refused/no_limit.rs:33:18
+   |
+33 |     let guests = shares.len() as u32;
+   |                  ^^^^^^^^^^^^
+
+error: possible division by zero
+  --> refused/no_limit.rs:34:17
+   |
+34 |     let share = total / guests;
+   |                 ^^^^^^^^^^^^^^
+
+error: invariant not satisfied before loop
+  --> refused/no_limit.rs:46:13
+   |
+46 |             i <= shares@.len() == guests,
+   |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+verification results:: 5 verified, 1 errors
+error: aborting due to 3 previous errors
+

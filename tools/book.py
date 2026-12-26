@@ -41,6 +41,7 @@ ANTT = CODE / "antt"
 LEAN = CODE / "lean"
 RUST = CODE / "rust"
 RATTLE = CODE / "rattle"
+VERIFIERS = CODE / "verifiers"
 DOCKERFILE = ROOT / "docker" / "Dockerfile"
 
 

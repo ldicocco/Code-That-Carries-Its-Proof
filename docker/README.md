@@ -3,11 +3,12 @@
 | Image | Built with | Contains | Platform |
 |---|---|---|---|
 | `rattle-book/workbench` | `docker build --target workbench -t rattle-book/workbench docker` | AnTT and its libraries, Lean 4, Rust | native (arm64 and x86-64) |
+| `rattle-book/verifiers` | `docker build --target verifiers -t rattle-book/verifiers docker` | Kani, Verus, Creusot, Aeneas; only for Chapter 17 | native (arm64 and x86-64) |
 | `rattle-book/bootstrap` | `docker/bootstrap.sh` | what builds the Rattle compiler from source | native, with x86-64 programs from stage 2 on |
 | `rattle-book/rattle` | not written yet | the Rattle compiler, Bazel, Rattle's libraries | `linux/amd64` |
 
-There are no prebuilt images and none are published. Every image is built from the sources
-of the pinned commit (`RATTLE_REV` in the [`Dockerfile`](Dockerfile)). Appendix A of the
+There are no prebuilt images and none are published. The images for Rattle are built from the
+sources of the pinned commit (`RATTLE_REV` in the [`Dockerfile`](Dockerfile)). Appendix A of the
 book explains the setup step by step; this page is for whoever maintains the images.
 
 ## Using the workbench
@@ -18,6 +19,16 @@ docker run --rm -it -v "$PWD:/book" -v rattle-book-antt-cache-native:/cache \
 ```
 
 `tools/run_examples.py` starts it by itself when there is no `antt` on the `PATH`.
+
+## The verifiers
+
+- The versions are arguments of the `Dockerfile`, with checksums for both processors. Aeneas
+  publishes a build every night and may delete old ones.
+- Creusot is compiled with opam. Its list of packages names `gitlab.inria.fr` for Why3, which turns
+  automatic downloads away when it is busy. The image takes the same commit from AdaCore's copy.
+- While something else needs the memory, build in a limited builder:
+  `docker buildx create --name limited --driver docker-container --driver-opt memory=3g`, then
+  `docker buildx build --builder limited --load …`.
 
 ## Bootstrapping Rattle
 

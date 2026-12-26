@@ -1,0 +1,20 @@
+VERIFICATION RESULT:
+ ** 1 of 1 failed
+Failed Checks: "there is somebody to divide by"
+ File: "src/proofs.rs", line 58, in proofs::how_many_guests
+
+VERIFICATION:- FAILED
+
+Concrete playback unit test for `proofs::how_many_guests`:
+/// Test generated for harness `proofs::how_many_guests`
+///
+/// Check for `panic`: ""there is somebody to divide by""
+
+#[test]
+fn kani_concrete_playback_how_many_guests() {
+    let concrete_vals: Vec<Vec<u8>> = vec![
+        // 9223372036854775808ul
+        vec![0, 0, 0, 0, 0, 0, 0, 128],
+    ];
+    kani::concrete_playback_run(concrete_vals, how_many_guests);
+}

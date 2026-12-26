@@ -116,10 +116,35 @@ most likely to want:
 
 ## Tools for Rust
 
-- Aeneas, <https://github.com/AeneasVerif/aeneas>
-- Verus, <https://github.com/verus-lang/verus>
-- Creusot, <https://github.com/creusot-rs/creusot>
-- Kani, <https://github.com/model-checking/kani>
+- Kani 0.69.0, <https://github.com/model-checking/kani>. Its book,
+  <https://model-checking.github.io/kani/>, has pages on loop unwinding, on loop contracts and on
+  the undefined behavior that it does not see.
+- *Verify Rust Std Lib*, <https://github.com/model-checking/verify-rust-std>. The fork of Rust's
+  repository in which the standard library is being verified.
+- Verus `0.2026.12.20`, <https://github.com/verus-lang/verus>, and its guide,
+  <https://verus-lang.github.io/verus/guide/>, with chapters on mutable references and on nonlinear
+  arithmetic.
+- Travis Hance, Laila Elbeheiry, Yusuke Matsushita and Derek Dreyer, *VerusBelt: A Semantic
+  Foundation for Verus's Proof-Oriented Extensions to the Rust Type System*, PLDI 2026,
+  <https://doi.org/10.1145/3808325>.
+- Creusot 0.16.0, <https://github.com/creusot-rs/creusot>, and the chapter on mutable borrows in its
+  guide, which is part of the repository.
+- Yusuke Matsushita, Takeshi Tsukada and Naoki Kobayashi, *RustHorn: CHC-based Verification for Rust
+  Programs*, 2020, <https://arxiv.org/abs/2002.09002>. A `&mut` as a pair of values.
+- Yusuke Matsushita, Xavier Denis, Jacques-Henri Jourdan and Derek Dreyer, *RustHornBelt*, PLDI 2022.
+- Aeneas, build of 26 December 2026, <https://github.com/AeneasVerif/aeneas>. The README lists what it
+  does not translate yet.
+- Son Ho and Jonathan Protzenko, *Aeneas: Rust Verification by Functional Translation*, ICFP 2022,
+  <https://arxiv.org/abs/2206.07185>.
+- Son Ho, Aymeric Fromherz and Jonathan Protzenko, *Sound Borrow-Checking for Rust via Symbolic
+  Semantics*, ICFP 2024, <https://arxiv.org/abs/2404.02680>.
+- Microsoft Research, *Rewriting SymCrypt in Rust to Modernize Microsoft's Cryptographic Library*, 10
+  June 2025,
+  <https://www.microsoft.com/en-us/research/blog/rewriting-symcrypt-in-rust-to-modernize-microsofts-cryptographic-library/>.
+- Daniel Jackson, *Software Abstractions*, 2006. Alloy and the small scope hypothesis.
+- The others of Chapter 17: Prusti, <https://github.com/viperproject/prusti-dev>; Flux,
+  <https://github.com/flux-rs/flux>; hax, <https://github.com/cryspen/hax>; RefinedRust,
+  <https://plv.mpi-sws.org/refinedrust/>; Gillian-Rust, <https://arxiv.org/abs/2403.15122>.
 - The state of arithmetic in const generics: the tracking issues
   <https://github.com/rust-lang/rust/issues/76560> and
   <https://github.com/rust-lang/rust/issues/132980>. Chapter 5.

@@ -155,6 +155,21 @@ Three causes account for most of the goals that stay open:
 3. **A callee that says too little.** A call is known only by its contract. If `count()` says
    nothing about its result, nothing follows.
 
+## Refusals by the verifiers of Chapter 17
+
+| Tool | Message | Meaning |
+|---|---|---|
+| Kani | `Failed Checks:` with your text or one of its own | there is an input; `--concrete-playback=print` shows it |
+| Kani | `unwinding assertion loop 0` | the bound for loops is too small; nothing else was decided |
+| Verus | `postcondition not satisfied`, `invariant not satisfied …` | no proof was found; the code or a hint is wrong |
+| Verus | `recommendation not met` | often the reason for the error below it |
+| Creusot | `Goal …: ✘` | at least one goal of this function was not proved by any solver |
+| Aeneas | an error of Charon or Aeneas | the function uses something that it cannot translate |
+| Aeneas, in Lean | `unsolved goals` | as for every Lean proof: read the goal |
+
+Only Kani's first message proves that something is wrong. All the others say that nobody has shown
+the opposite.
+
 ## Errors in Lean, for comparison
 
 | AnTT | Lean 4 |

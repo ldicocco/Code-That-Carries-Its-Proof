@@ -6,8 +6,7 @@ that is for each toolchain in the book, and how to reduce it. Chapters 14, 18 an
 the reasons.
 
 > [!NOTE]
-> **Draft.** The rows for Aeneas, Verus, Creusot and Kani will be filled in with Chapter 17.
-> Line counts are those that AnTT's overview gives, counted on 16 December 2026. We have not
+> **Draft.** Rattle's section is from its documentation until Chapter 2 has run it. Line counts are those that AnTT's overview gives, counted on 16 December 2026. We have not
 > counted them again.
 
 ## AnTT
@@ -77,13 +76,17 @@ an observer can learn from its timing, and that it does not run out of stack.
 
 ## Tools for existing Rust
 
-| Tool | Checks | Trusted besides its own checker |
-|---|---|---|
-| Aeneas | Lean's kernel | the translation from Rust to Lean |
-| Verus | an SMT solver | the encoding of programs as formulas, the solver |
-| Creusot | SMT solvers, through Why3 | the translation, the solvers |
-| Kani | a model checker, up to a bound | the bound, the translation, the solver |
-| rustc | types and borrows | itself; `unsafe` blocks |
+| Tool | What decides | You trust | What is known about that |
+|---|---|---|---|
+| Aeneas | Lean's kernel | Charon and Aeneas, which translate Rust to Lean; their models of the standard library | its way of stepping through a program is a correct borrow checker, proved by its authors |
+| Verus | Z3 | the translation into formulas, the contracts given to the standard library, Z3 | *VerusBelt* proves its proof-oriented types sound, and names the translation as "entirely trusted code" |
+| Creusot | any one of several solvers | the translation, Why3, each solver | *RustHornBelt* proves the idea of prophecies sound |
+| Kani | CBMC with a SAT solver | the translation, CBMC, the solver, and that your bounds are large enough | a loop that needs more rounds than the bound is reported |
+| rustc | types and borrows | itself; every `unsafe` block | *RustBelt*, for a model of the language |
+
+For all four, rustc comes twice. Its front end supplies the program that is verified, and its back
+end compiles the program afterward. Neither is proved. A mistake in the second is what Rattle's theorem
+about its compiler excludes, and these tools cannot. Chapter 17 compares them on one function.
 
 ## Second opinions
 

@@ -1,0 +1,15 @@
+error: postcondition not satisfied
+  --> refused/naive.rs:18:9
+   |
+18 |           sum(final(shares)@) == total,
+   |           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ failed this postcondition
+...
+36 |       proof {
+   |  ___________-
+37 | |         assert(shares@.take(shares@.len() as int) =~= shares@);
+38 | |     }
+   | |_____- at the end of the function body
+
+verification results:: 3 verified, 1 errors
+error: aborting due to 1 previous error
+

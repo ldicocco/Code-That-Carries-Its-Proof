@@ -15,6 +15,9 @@ product of two variables for `omega`. (Chapter 15)
 **Axiom.** A statement that is taken for granted. Checkers list the axioms on which a
 theorem rests, and you should read that list. (Chapters 1 and 14)
 
+**Bounded model checking.** Unrolling the loops of a program up to a bound and asking a solver
+whether any input makes an assertion fail. Complete up to the bound, and silent beyond it. (Chapter 17)
+
 **Certificate.** Data that makes a claim easy to check without trusting its producer. A proof
 is a certificate. (Chapter 1)
 
@@ -61,6 +64,9 @@ a ghost argument. (Chapter 9)
 
 **Higher inductive type.** A data type that has constructors for equations between its values,
 besides those for values. (Chapter 14)
+
+**Harness.** For Kani, a function without arguments from which the checker starts, much like a test.
+In this book also the script that runs all examples. (Chapter 17)
 
 **Hole.** A place in a proof, written `?`, that is not filled in. The checker answers with
 its goal. (Chapter 4)
@@ -113,6 +119,9 @@ checks before running it. (Chapter 1)
 **Proof irrelevance.** The principle that any two proofs of a proposition are equal. Lean has
 it by definition for `Prop`. (Chapters 3 and 14)
 
+**Prophecy.** A name for a value that will be known only later, such as what a `&mut` will hold when
+its borrow ends. (Chapter 17)
+
 **Proposition.** A statement that may or may not hold, read as the type of its evidence.
 (Chapter 3)
 
@@ -133,6 +142,8 @@ and 9)
 
 **Separation logic.** A logic for programs with pointers in which a statement also says which
 memory it speaks about. (Chapter 12)
+
+**Small scope hypothesis.** The experience that most mistakes show in a small example. (Chapter 17)
 
 **SMT solver.** An automatic prover for formulas with arithmetic, equality and arrays. Verus
 and Creusot use one. (Chapter 17)

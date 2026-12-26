@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Check every program and every proof of the book.
 
-Five kinds of artifacts, each with a directive on one of its first lines (`//` in Rust,
+Six kinds of artifacts, each with a directive on one of its first lines (`//` in Rust,
 `--` in AnTT):
 
 rust            code/rust/examples/chNN_*.rs
@@ -22,7 +22,13 @@ antt-message    code/antt/messages/src/chNN_*.antt, files whose messages the boo
                 goals. `harness: nf NAME` and `harness: type NAME`: it prints a normal form
                 or a type. The output is compared with code/antt/messages/NAME.txt.
 
-The crates of code/rattle/ are the sixth kind. It comes with the `rattle` image, which waits
+verifier        the cases of code/verifiers/, which code/verifiers/check.sh runs in the image
+                `verifiers`: Kani, Verus, Creusot and Aeneas. Each must accept or refuse as
+                the table VERIFIED says, with the texts that it names, and what it prints is
+                compared with code/verifiers/output/NAME.txt. Without the image, these cases
+                are skipped, and the report says so.
+
+The crates of code/rattle/ are the seventh kind. It comes with the `rattle` image, which waits
 for the bootstrap of the compiler (docker/README.md).
 
 A snapshot is written by `--bless`, never by hand. A run without --only also reports the
@@ -58,12 +64,12 @@ from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 from pathlib import Path
 
-from book import ANTT, LEAN, RATTLE, ROOT, RUST
+from book import ANTT, LEAN, RATTLE, ROOT, RUST, VERIFIERS
 
 OUTPUT = RUST / "output"
 COMPILE_FAIL = RUST / "compile_fail"
 MESSAGES = ANTT / "messages"
-KINDS = ["rust", "compile-fail", "lean", "antt", "antt-message"]
+KINDS = ["rust", "compile-fail", "lean", "antt", "antt-message", "verifier"]
 
 DIRECTIVE_RE = re.compile(r"^\s*(?://|--|#)\s*harness:\s*(.+)$")
 LEAN_MESSAGE_RE = re.compile(r"^(warning|info|error): (.*\.lean:\d+:\d+: .*)$")
@@ -237,15 +243,12 @@ class Box:
     """Runs commands in this repository, on this machine or in one container that lives as
     long as the harness."""
 
-    def __init__(self, image: str | None, platform: str | None = None) -> None:
+    def __init__(self, image: str | None, *options: str) -> None:
         self.container = None
         if image:
-            volume = f"rattle-book-antt-cache-{(platform or 'native').replace('/', '-')}"
-            options = ["--platform", platform] if platform else []
             self.container = subprocess.run(
                 ["docker", "run", "--detach", "--rm", "--init", *options,
-                 "--volume", f"{ROOT}:/book", "--volume", f"{volume}:/cache",
-                 "--env", "ANTT_CACHE_DIR=/cache", image, "sleep", "infinity"],
+                 "--volume", f"{ROOT}:/book", image, "sleep", "infinity"],
                 capture_output=True, text=True, check=True).stdout.strip()
 
     def run(self, folder: Path, *command: str) -> subprocess.CompletedProcess[str]:
@@ -258,6 +261,16 @@ class Box:
     def close(self) -> None:
         if self.container:
             subprocess.run(["docker", "rm", "--force", self.container], capture_output=True)
+
+
+def antt_box(platform: str | None) -> Box:
+    if shutil.which("antt") and not platform:
+        return Box(None)
+    volume = f"rattle-book-antt-cache-{(platform or 'native').replace('/', '-')}"
+    options = ["--volume", f"{volume}:/cache", "--env", "ANTT_CACHE_DIR=/cache"]
+    if not platform:
+        return Box("rattle-book/workbench", *options)
+    return Box(f"rattle-book/workbench:{platform.split('/')[-1]}", "--platform", platform, *options)
 
 
 # What a clean check says of modules that have nothing to say.
@@ -324,6 +337,62 @@ def run_antt_messages(box: Box, only: str | None, bless: bool) -> Iterator[Resul
         yield from pool.map(lambda p: message(box, p, bless), paths)
 
 
+# ------------------------------------------------------------------ Kani, Verus, Creusot, Aeneas
+
+@dataclass
+class Case:
+    command: str                # what follows `check.sh`
+    accepted: bool
+    texts: tuple[str, ...] = ()     # what the output must contain
+
+
+VERIFIED = {
+    "ch17_kani_split_into": Case("kani split_into_is_fair", True, ("SUCCESSFUL",)),
+    "ch17_kani_naive_into": Case("kani naive_into_is_fair", False, ("no cent is lost",)),
+    "ch17_kani_bound_too_small": Case("kani bound_too_small", False, ("unwinding assertion",)),
+    "ch17_kani_how_many_guests": Case("kani how_many_guests", False, ("somebody to divide by",)),
+    "ch17_verus_split": Case("verus split.rs", True, ("6 verified, 0 errors",)),
+    "ch17_verus_naive": Case("verus refused/naive.rs", False, ("postcondition not satisfied",)),
+    "ch17_verus_no_limit": Case("verus refused/no_limit.rs", False, ("division by zero",)),
+    "ch17_creusot_split": Case("creusot src/lib.rs", True, ("Proved",)),
+    "ch17_creusot_naive": Case("creusot refused/naive.rs", False, ("naive_into: ✘",)),
+    "ch17_aeneas_translate": Case("aeneas translate", True),
+    "ch17_aeneas_split_fair": Case("aeneas SplitFair.lean", True),
+    "ch17_aeneas_no_limit": Case("aeneas refused/NoLimit.lean", False, ("unsolved goals",)),
+}
+VERIFIERS_IMAGE = "rattle-book/verifiers"
+
+
+def run_verifiers(only: str | None, bless: bool) -> Iterator[Result]:
+    cases = {name: case for name, case in VERIFIED.items() if selected(name, only)}
+    if not cases:
+        return
+    if subprocess.run(["docker", "image", "inspect", VERIFIERS_IMAGE], capture_output=True).returncode:
+        print(f"skip verifier      {len(cases)} cases: there is no image {VERIFIERS_IMAGE} "
+              "(docker/README.md)", flush=True)
+        return
+
+    def check(name: str) -> Result:
+        case, start = cases[name], time.time()
+        res = box.run(VERIFIERS, "./check.sh", *case.command.split())
+        missing = [text for text in case.texts if text not in res.stdout]
+        if (res.returncode == 0) != case.accepted or missing:
+            return Result("verifier", name, False,
+                          f"expected {'success' if case.accepted else 'a refusal'}"
+                          f"{' with ' if case.texts else ''}{', '.join(case.texts)}, "
+                          f"got exit status {res.returncode}:\n{res.stdout[-3000:]}")
+        result = compare("verifier", name, VERIFIERS / "output" / f"{name}.txt", res.stdout, bless)
+        result.seconds = time.time() - start
+        return result
+
+    box = Box(VERIFIERS_IMAGE)
+    try:
+        with ThreadPoolExecutor(3) as pool:
+            yield from pool.map(check, cases)
+    finally:
+        box.close()
+
+
 # ------------------------------------------------------------------ snapshots without a source
 
 def orphans() -> Iterator[Result]:
@@ -335,6 +404,9 @@ def orphans() -> Iterator[Result]:
         for snapshot in sorted(folder.glob(f"*{suffix}")):
             if not (sources / f"{snapshot.stem}{source_suffix}").exists():
                 yield Result("snapshot", snapshot.name, False, "nothing produces it: delete it")
+    for snapshot in sorted((VERIFIERS / "output").glob("*.txt")):
+        if snapshot.stem not in VERIFIED:
+            yield Result("snapshot", snapshot.name, False, "nothing produces it: delete it")
 
 
 def report(result: Result) -> Result:
@@ -365,13 +437,13 @@ def main() -> int:
 
     box = None
     if {"antt", "antt-message"} & set(args.kind):
-        local = shutil.which("antt") and not args.platform
-        image = "rattle-book/workbench" + (f":{args.platform.split('/')[-1]}" if args.platform else "")
-        box = Box(None if local else image, args.platform)
+        box = antt_box(args.platform)
         if "antt" in args.kind:
             runs.append(lambda: run_antt(box, args.only, args.bless))
         if "antt-message" in args.kind:
             runs.append(lambda: run_antt_messages(box, args.only, args.bless))
+    if "verifier" in args.kind:
+        runs.append(lambda: run_verifiers(args.only, args.bless))
     if not args.only:
         runs.append(orphans)
 

@@ -1,0 +1,21 @@
+NoLimit.lean:16:69: error: unsolved goals
+case hnz
+total : U32
+shares : Slice U32
+some_guest : 0 < shares.length
+out : U32
+out_post : out = UScalar.cast UScalarTy.U32 shares.len
+⊢ ↑out ≠ 0
+
+case a
+total : U32
+shares : Slice U32
+some_guest : 0 < shares.length
+out : U32
+out_post : out = UScalar.cast UScalarTy.U32 shares.len
+share : U32
+share_post : ↑share = ↑total / ↑out
+⊢ (do
+      let extra ← total % out
+      split_into_loop shares share extra 0#usize) ⦃
+    out => out.length = shares.length ⦄

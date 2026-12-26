@@ -1,0 +1,4 @@
+File "src/lib.rs", line 26, characters 1-50: proof failed
+Goal Coma.vc_naive_into: ✘
+Error: 1 unproved file
+Error: 'why3find prove' failed
