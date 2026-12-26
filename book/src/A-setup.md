@@ -2,14 +2,14 @@
 # Setting Up
 
 The book's code needs four toolchains: AnTT, Lean, Rust and Rattle. The first three run
-natively on almost any machine. Chapter 17 adds four verifiers for Rust. Rattle is a compiler for x86-64 Linux that has to be built
-from source. This appendix gives you Docker images, so that you can run everything on
-any computer that has Docker, including a Mac with Apple silicon.
+natively on almost any machine. Chapter 17 adds four verifiers for Rust. Rattle is a compiler for
+x86-64 Linux that has to be built from source. This appendix gives you Docker images, so that you can
+run everything on any computer that has Docker, including a Mac with Apple silicon.
 
 > [!NOTE]
-> **Draft.** Everything here has been run on a Mac with an Apple M4 Pro. What is missing is the last
-> step of Rattle's own build, which proves its library as well and links a verdict. Chapter 2 will
-> add it.
+> **Draft.** This has been run on a Mac with an Apple M4 Pro, and all times are from that machine. Two
+> things are still missing: the second check of the AnTT proofs with an x86-64 image, which is described
+> below, and a run of everything on an x86-64 computer.
 
 ## What you need for which chapter
 
@@ -158,25 +158,51 @@ compiled by Rattle itself and took 14 minutes together, and stages 4 and 5 were 
 When the bootstrap has finished, start a container that uses its result:
 
 ```sh
-docker/rattle.sh                                   # about a minute the first time
+docker/rattle.sh                                   # about 7 minutes the first time
 python3 tools/run_examples.py --kind rattle        # all of the book's crates
 ```
 
-The first start checks Rattle's logic and the contracts of its crate `core`, and keeps the result in
-a volume. By hand you use the script that the harness uses:
+The first start checks Rattle's logic, and the contracts and proofs of its library, and keeps the
+result in a volume. That took six minutes with eight processors and 10 GB of memory. Later starts take
+a second. By hand you use the script that the harness uses:
 
 ```sh
 docker exec -it rattle-book-rattle bash
 cd /book/code/rattle
-./check.sh prove ch16_split              # the crate's theorem, and the types of its code
+./check.sh verify ch02_max               # prove a program, make a verdict for its bytes, run it
+./check.sh prove ch16_split              # only the crate's theorem, and the types of its code
 ./check.sh goals ch16_split              # every goal, before any proof
 ./check.sh left ch16_split               # what the default tactic leaves, with what is known
-./check.sh run ch16_bill ch16_split      # compile without proofs, and run
+./check.sh run ch16_bill                 # compile without proofs, and run
 ```
 
-This is less than Rattle's own build does. That one uses Bazel, proves the library too, and links a
-verdict for the whole program. `check.sh` proves one crate and takes the contracts of the library for
-granted.
+`prove` takes the contracts of the crates below for granted. `verify` also needs their theorems, joins
+all of them, and refuses if one is missing.
+
+To try something of your own, copy a crate, for example `ch02_max`, to a folder beside it, and change
+the name in its `BUILD.bazel`. A binary has its root in `src/main.rt` or `src/main.rs`, and a library in
+`src/lib.rt`.
+
+### With Rattle's own build
+
+`check.sh` runs the steps of Rattle's build one by one, because then you can look at each. Rattle's
+authors warn that steps run by hand may trust files that are out of date (Appendix F). Our script
+deletes what an earlier run has left before it repeats a step. Bazel, which Rattle uses, keeps track of
+that by itself, and a verdict that has to count should come from there. `code/rattle` is a Bazel module
+for this purpose:
+
+```sh
+cd code/rattle
+bazel build --override_module=rattle=/path/to/rattle/rattle //ch02_max
+bazel-bin/ch02_max/ch02_max; echo $?
+```
+
+The compiler is expected where Rattle's own bootstrap puts it, in `build/rattle` of that folder. We
+have built `ch02_seven` with Bazel on the M4 Pro, from nothing and with 9 GB of memory. It took 7
+minutes and 42 seconds, nearly all of it for the proofs of `core`. Programs that print need the whole
+library and take longer. The crates of Chapter 16 use the book's AnTT library, which is not declared for
+Bazel, so for them `check.sh` is the only way here. The book's containers have no Bazel. Install version
+9.3.1, which `code/rattle/.bazelversion` names.
 
 ## Without Docker
 
@@ -224,5 +250,8 @@ nearly every symbol. Of AnTT's own symbols, these are the ones that you will mis
 - **A module is not part of a library**: `src/Lib.antt` has no `mod` line for it.
 - **The bootstrap stops with "Killed"**: a job ran out of memory. Raise `MEMORY`, or set
   `JOBS=1`, and start it again. It continues with the stage that failed.
+- **`goals that proofs/ doesn't answer`**: the crate has no proof and no default tactic. The message
+  prints the line that is missing (Chapter 2).
+- **`may do any IO`**: mark the function `#[unconfined]`. `run` does not ask for that, `verify` does.
 - **`Illegal instruction`**: either the program panicked, since Rattle's panics end with that
   signal, or the emulator lacks an instruction. The command in the box above tells which.

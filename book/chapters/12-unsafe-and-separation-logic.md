@@ -478,8 +478,13 @@ fn main() -> u8
 ```
 
 `addr` turns a pointer into a number, and `with_addr` makes a pointer of a number again. `store`
-and `load` are what `*p = 7` and `*p` become. We have not run this program ourselves. It is one of
-the tests in Rattle's repository.
+and `load` are what `*p = 7` and `*p` become. The program is one of the tests in Rattle's repository.
+We have built it there with its proofs, and it returns 7:
+
+```text
+Verdict: the bytes of operations are verified.
+exit status 7
+```
 
 ### The words
 

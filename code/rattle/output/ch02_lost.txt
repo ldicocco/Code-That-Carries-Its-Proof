@@ -1,0 +1,24 @@
+error: `divide` has goals that its tactic doesn't prove
+ --> refused/ch02_lost/src/lib.rt:6:1
+  |
+6 | pub fn divide(total: u32, guests: u32) -> (u32, u32)
+  | ^
+      this-call : ThisCall
+      args : { total : ℕ; guests : ℕ; }
+      requires : ⟦0 < guests⟧ where guests = args.guests
+      ranges : { total : args.total < (2 ^ 32); guests : args.guests < (2 ^ 32); }
+    goal returns, line 10 : ⟦specs.AddsUp total guests result.0 result.1⟧ where total = args.total, guests = args.guests, result = (args.total / args.guests, 0)
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- The hypotheses hold, and the goal fails, where it asks for `std.Path.◌≡◌ (Prim.Native.Nat.◌+◌ (Prim.Native.Nat.◌*◌ known.args.guests (Prim.Native.Nat.◌/◌ known.args.total known.args.guests)) 0) known.args.total`
+      -- at `Prim.Native.Nat.◌*◌ known.args.guests (Prim.Native.Nat.◌/◌ known.args.total known.args.guests)` = `0`, `Prim.Native.Nat.◌/◌ known.args.total known.args.guests` = `0`
+      -- `known.args.guests` = `2`, `known.args.total` = `1`, `Prim.Native.Nat.◌%◌ known.args.total known.args.guests` = `1`
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.ch02_lost.crate.needs use divide-returns-goal
+      pub divide-returns {𝓁} : divide-returns-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      divide-returns known = grind_qf
+
+found 1 error

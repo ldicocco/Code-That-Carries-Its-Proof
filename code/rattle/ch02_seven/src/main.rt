@@ -1,0 +1,10 @@
+//! Chapter 2: the smallest total program.
+
+// ANCHOR: main
+#[total]
+fn main() -> u8
+    ensures { result ≡ 7 }
+{
+    7
+}
+// ANCHOR_END: main

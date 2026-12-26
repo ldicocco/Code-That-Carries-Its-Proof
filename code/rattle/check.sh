@@ -3,22 +3,26 @@
 # without the lines that differ from run to run. The exit status is the compiler's. It runs
 # in the container that docker/rattle.sh starts.
 #
-#   check.sh prove CRATE           the crate's theorem, and then the types of its code
-#   check.sh goals CRATE           every goal of the crate, one on a line, with records cut short
-#   check.sh left CRATE            the goals that the default tactic leaves, with what is known
-#   check.sh run CRATE [CRATE...]  compile it, the crates below it and Rattle's library with no
-#                                  proofs, and run it
-#   check.sh prepare               only what the others need first; about 3 minutes, once
-#   check.sh versions              which compiler this is
+#   check.sh prove CRATE     the crate's theorem, and then the types of its code
+#   check.sh goals CRATE     every goal of the crate, one on a line, with records cut short
+#   check.sh left CRATE      the goals that the default tactic leaves, with what is known
+#   check.sh verify CRATE    all theorems below a program and its own, a verdict for its bytes,
+#                            and then run it
+#   check.sh run CRATE       compile a program and all below it with no proofs, and run it
+#   check.sh prepare         what the others need first: the logic and the contracts of `core`
+#   check.sh library         the contracts and theorems of all of Rattle's library
+#   check.sh versions        which compiler this is
 #
-# Rattle's own build does this with Bazel, which also proves the library and links a verdict.
-# Here a crate is proved against the contracts of Rattle's crate `core`, and `core` is not
-# proved again. Its contracts and the logic below them are checked when they are prepared.
+# Rattle's own build does this with Bazel. These are the same steps with the same options, taken
+# from its bazel/proofs.bzl, and a crate's name and dependencies are read from its BUILD.bazel.
+# Rattle's authors warn that steps run by hand may trust an old cache (THREAT_MODEL.md, "Known
+# holes"). So whatever is made again here starts without one.
 set -uo pipefail
 rattle_source=${RATTLE_SOURCE:-/work/rattle/rattle}
 cache=${RATTLE_CACHE:-/cache}
 rattle=$cache/rattle
 threads=${THREADS:-4}
+library=$rattle_source/library
 cd "$(dirname "$0")" || exit
 book=$(cd ../antt/src && pwd)
 # What Rattle's build sets too: larger pages, and more memory at a time.
@@ -62,15 +66,65 @@ antt_files() {
         while read -r file; do echo "--antt ${2-}$file=$1/$file"; done
 }
 
-check_core() {
-    local core=$rattle_source/library/core
-    "$rattle" interface --crate-name core --library-crates core --output "$cache/core.rti" \
-        --codegen-output "$cache/core.rtc" "$core/src/lib.rt" &&
-        "$rattle" contracts --crate-name core --library-crates core --output "$cache/core.contracts" \
-            --threads "$threads" $(logic_words logic) --checked-logic "$cache/logic" --max-type-depth 2 \
-            $(antt_files "$core/specs") $(antt_files "$core/lemmas" Lemmas/) \
-            $(antt_files "$core/proofs" ../proofs/ | grep ' \.\./proofs/Impls[./]') \
-            --untracked "$core/src/lib.rt"
+# describe NAME: sets what the BUILD.bazel of a crate of Rattle's library says about it.
+describe() {
+    below=(core) options=() unproved=() constants=
+    case $1 in
+        core) below=() options=(--max-type-depth 2)
+            unproved=(any-outline mem object slice-disjoint) ;;
+        os) options=(--max-type-depth 1) ;;
+        access) below=(core os) options=(--max-type-depth 0) ;;
+        heap) below=(core os access) options=(--max-type-depth 4) constants=yes ;;
+        global) ;;
+        alloc) below=(core global) options=(--max-type-depth 6) constants=yes
+            unproved=(alloc object vec) ;;
+        std) below=(core os access heap global alloc) options=(--max-type-depth 9) constants=yes
+            unproved=(error object rc-object-counts string sync-arc-object-counts) ;;
+    esac
+}
+
+# with OPTION SUFFIX NAME...: the option with that file of each crate
+with() {
+    local option=$1 suffix=$2 name
+    shift 2
+    for name; do echo "$option $cache/library/$name.$suffix"; done
+}
+
+library_step() {
+    local step=$1 name=$2
+    shift 2
+    "$rattle" "$step" --crate-name "$name" --library-crates "$(IFS=,; set -- "${below[@]}" "$name"; echo "$*")" \
+        --threads "$threads" "$@" "$library/$name/src/lib.rt"
+}
+
+# The contracts of a crate of the library, given those below it.
+library_contracts() {
+    local name=$1 below options unproved constants
+    describe "$name"
+    rm -rf "$cache/library/$name".{rti,rtc,contracts{,.below,.layouts,.records,.cache}}
+    library_step interface "$name" $(with --interface rti "${below[@]}") \
+        $(with --codegen-interface rtc "${below[@]}") \
+        --output "$cache/library/$name.rti" --codegen-output "$cache/library/$name.rtc" &&
+        library_step contracts "$name" $(logic_words logic) --checked-logic "$cache/logic" \
+            "${options[@]}" $(with --interface rti "${below[@]}") \
+            ${constants:+$(with --codegen-interface rtc "${below[@]}")} \
+            $(with --contracts contracts "${below[@]}") \
+            $(antt_files "$library/$name/specs") $(antt_files "$library/$name/lemmas" Lemmas/) \
+            $(antt_files "$library/$name/proofs" ../proofs/ | grep ' \.\./proofs/Impls[./]') \
+            --untracked --output "$cache/library/$name.contracts"
+}
+
+# Its theorem. `--sliced`: a verdict takes only what the program reaches, and checks the types of that.
+library_theorem() {
+    local name=$1 below options unproved constants
+    describe "$name"
+    rm -rf "$cache/library/$name.theorem"{,.cache}
+    library_step theorem "$name" $(logic_words logic) --checked-logic "$cache/logic" \
+        "${options[@]}" $(with --interface rti "${below[@]}") \
+        ${constants:+$(with --codegen-interface rtc "${below[@]}")} \
+        $(with --contracts contracts "${below[@]}" "$name") \
+        $(printf -- '--unproved-module %s-unproved ' "${unproved[@]}" | grep -v 'module -unproved') \
+        $(antt_files "$library/$name/proofs") --sliced --untracked --output "$cache/library/$name.theorem"
 }
 
 # once KEY NAME COMMAND...: runs it unless it has succeeded for this key
@@ -86,42 +140,110 @@ once() {
 # The newest compiler that the bootstrap has finished.
 take_compiler() { install "$rattle_source/build/stage$1/rattle" "$rattle"; }
 
+# prepare NAME...: the logic, and the contracts of these crates of the library
 prepare() {
     exec 9> "$cache/lock" && flock 9
-    local stage books
+    local stage books name
+    mkdir -p "$cache/library"
     stage=$(cd "$rattle_source/../../stamps" && ls -d [2-5] | tail -1)
     [ -n "$stage" ] || { echo "The bootstrap has not finished stage 2 yet."; return 1; }
     books=$(find "$book" -name '*.antt' -print0 | sort -z | xargs -0 cat | sha256sum)
     once "$stage" compiler take_compiler "$stage" &&
         once "$stage" logic check_logic logic &&
-        once "$stage" core check_core &&
-        once "$stage $books" book_logic check_logic book_logic
-    local status=$?
+        once "$stage $books" book_logic check_logic book_logic || return
+    for name in "${@:-core}"; do
+        once "$stage" "library/$name.contracts" library_contracts "$name" || return
+    done
     exec 9>&-
-    return $status
+}
+
+# The theorems of these crates of the library, for a verdict.
+prove_library() {
+    prepare "$@" || return
+    exec 9> "$cache/lock" && flock 9
+    local name
+    for name; do
+        once "$(cat "$cache/compiler.key")" "library/$name.theorem" library_theorem "$name" || return
+    done
+    exec 9>&-
+}
+
+# rule CRATE: sets the crate's name, the crates of the library that it reaches, and those of the book
+# that it names, from its BUILD.bazel. Every crate has `core`, as with Rattle's rules.
+rule() {
+    local file=$1/BUILD.bazel
+    name=$(sed -nE 's/^ *name = "(.*)",$/\1/p' "$file")
+    for root in "$1"/src/{lib.rt,main.rt,main.rs}; do [ ! -e "$root" ] || break; done
+    named=(core) reached=(core) ours=()
+    if grep -q '"@rattle//library/std"' "$file"; then
+        named=(core std) reached=(core os access heap global alloc std)
+    fi
+    read -ra ours <<< "$(sed -nE 's/^.*"\/\/(ch[0-9a-z_]+)".*$/\1/p' "$file" | tr '\n' ' ')"
 }
 
 # theorem CRATE PROOFS OPTION...
 theorem() {
-    local crate=$1 proofs=$2 name
-    name=$(basename "$crate")
+    local crate=$1 proofs=$2 name root named reached ours below specs
+    rule "$crate"
     shift 2
+    # If other crates have read its contracts, its theorem has to be about the same ones.
+    specs=$(antt_files "$crate/specs" | sed 's/^--antt/--spec/')
+    [ ! -e "$work/$name.contracts" ] || specs="--contracts $work/$name.contracts"
     "$rattle" theorem --crate-name "$name" --output "$work/$name.theorem" --threads "$threads" \
         $(logic_words book_logic) --checked-logic "$cache/book_logic" \
-        --interface "$cache/core.rti" --codegen-interface "$cache/core.rtc" \
-        --contracts "$cache/core.contracts" $(antt_files "$proofs") --untracked "$@" \
-        "$crate/src/lib.rt" 2>&1
+        $(with --interface rti "${named[@]}") $(with --contracts contracts "${reached[@]}") \
+        $(for below in "${ours[@]}"; do echo "--interface $work/$below.rti --contracts $work/$below.contracts"; done) \
+        $specs $(antt_files "$proofs") --untracked "$@" "$root" 2>&1
+}
+
+# What the crates above a library of the book need of it: its interface and its contracts.
+publish() {
+    local name root named reached ours
+    rule "$1"
+    "$rattle" interface --crate-name "$name" --output "$work/$name.rti" \
+        --codegen-output "$work/$name.rtc" $(with --interface rti "${named[@]}") \
+        $(with --codegen-interface rtc "${named[@]}") "$root" 2>&1 &&
+        "$rattle" contracts --crate-name "$name" --output "$work/$name.contracts" --threads "$threads" \
+            $(logic_words book_logic) --checked-logic "$cache/book_logic" \
+            $(with --interface rti "${named[@]}") $(with --contracts contracts "${reached[@]}") \
+            $(antt_files "$1/specs") --untracked "$root" 2>&1
 }
 
 prove() {
-    local name
-    name=$(basename "$1")
+    local name root named reached ours below
+    rule "$1"
+    for below in "${ours[@]}"; do publish "$below" || return; done
     theorem "$1" "$1/proofs" || return
     echo "The theorem of $name is checked."
     "$rattle" typing --crate-name "$name" --output "$work/$name.typing" --threads "$threads" \
         $(logic_words book_logic) --checked-logic "$cache/book_logic" \
-        --contracts "$cache/core.contracts" --untracked "$work/$name.theorem" 2>&1 || return
+        $(with --contracts contracts "${reached[@]}") \
+        $(for below in "${ours[@]}"; do echo "--contracts $work/$below.contracts"; done) \
+        --untracked "$work/$name.theorem" 2>&1 || return
     echo "The types of its code are checked."
+}
+
+verify() {
+    local name root named reached ours below theorems=()
+    rule "$1"
+    for below in "${ours[@]}"; do
+        publish "$below" && theorem "$below" "$below/proofs" || return
+        theorems+=("$work/$below.theorem")
+    done
+    theorem "$1" "$1/proofs" || return
+    "$rattle" verdict --crate-name "$name" --output "$work/$name" --threads "$threads" \
+        $(logic_words book_logic) --checked-logic "$cache/book_logic" \
+        $(for below in "${reached[@]}"; do echo "$cache/library/$below.theorem"; done) \
+        "${theorems[@]}" "$work/$name.theorem" 2>&1 || return
+    echo "Verdict: the bytes of $name are verified."
+    start_program "$work/$name"
+}
+
+# The program's status is part of what it says. What the shell says about a panic has a process
+# number in it, and is left out.
+start_program() {
+    { chmod +x "$1" && "$1" 2>&1; } 2>/dev/null
+    echo "exit status $?"
 }
 
 # trial CRATE LINE...: the goals that are left if proofs/Lib.antt has only these lines
@@ -146,18 +268,18 @@ goals() {
 }
 
 run() {
-    local library=$rattle_source/library name=$1 crate crates=()
-    shift
-    for crate; do crates+=("$crate=$crate/src/lib.rt,core,std"); done
-    crates+=("$name=$name/src/main.rt,core,std$(printf ',%s' "$@")")
+    local name root named reached ours below crates=()
+    rule "$1"
+    for below in "${ours[@]}"; do crates+=("$below=$below/src/lib.rt,core,std"); done
+    crates+=("$name=$root,core,std$(printf ',%s' "${ours[@]}" | sed 's/,$//')")
     "$rattle" build --unproved --threads "$threads" --crate-name "$name" --output "$work/$name" \
         --library-crates core,os,access,heap,global,alloc,std \
         "core=$library/core/src/lib.rt" "os=$library/os/src/lib.rt,core" \
         "access=$library/access/src/lib.rt,core,os" \
         "heap=$library/heap/src/lib.rt,core,access,os" \
         "global=$library/global/src/lib.rt,core" "alloc=$library/alloc/src/lib.rt,core,global" \
-        "std=$library/std/src/lib.rt,core,access,alloc,global,heap,os" "${crates[@]}" 2>&1 &&
-        "$work/$name"
+        "std=$library/std/src/lib.rt,core,access,alloc,global,heap,os" "${crates[@]}" 2>&1 || return
+    start_program "$work/$name"
 }
 
 versions() {
@@ -165,8 +287,11 @@ versions() {
 }
 
 work=$(mktemp -d) && trap 'rm -rf "$work"' EXIT
+all=(core os access heap global alloc std)
 case ${1-} in
-    prepare) prepare ;;
-    prove | goals | left | run | versions) prepare && "$@" ;;
+    prepare | versions) prepare core && "$1" ;;
+    library) prove_library "${all[@]}" ;;
+    prove | goals | left | run) rule "$2" && prepare "${reached[@]}" && "$@" ;;
+    verify) rule "$2" && prove_library "${reached[@]}" && "$@" ;;
     *) sed -n '2,/^set/{/^set/d;s/^# \{0,1\}//p;}' "$0"; exit 2 ;;
 esac

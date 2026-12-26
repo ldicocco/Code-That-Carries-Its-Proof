@@ -1,0 +1,21 @@
+error: `receipt` has goals that its tactic doesn't prove
+ --> refused/ch02_unchecked/src/main.rs:5:1
+  |
+5 | fn receipt(total: u32, guests: u32) -> String {
+  | ^
+      this-call : ThisCall
+      args : { total : ℕ; guests : ℕ; }
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      ranges : { total : args.total < (2 ^ 32); guests : args.guests < (2 ^ 32); }
+    goal divide-share-requires, line 6 : ⟦0 < guests⟧ where guests = args.guests
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.ch02_unchecked.crate.needs use receipt-divide-share-requires-goal
+      pub receipt-divide-share-requires {𝓁} : receipt-divide-share-requires-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      receipt-divide-share-requires known = grind_qf
+
+found 1 error

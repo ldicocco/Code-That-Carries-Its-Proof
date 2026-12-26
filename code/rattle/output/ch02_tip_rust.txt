@@ -1,0 +1,4 @@
+Verdict: the bytes of ch02_tip_rust are verified.
+panicked at ch02_tip_rust/src/main.rs:4:5:
+attempt to add with overflow
+exit status 132

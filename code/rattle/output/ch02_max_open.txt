@@ -1,0 +1,29 @@
+error: `max` has goals that proofs/ doesn't answer
+ --> refused/ch02_max_open/src/lib.rt:5:1
+  |
+5 | pub fn max(x: u8, y: u8) -> u8
+  | ^
+      this-call : ThisCall
+      args : { x : ℕ; y : ℕ; }
+      ranges : { x : args.x < (2 ^ 8); y : args.y < (2 ^ 8); }
+      if-x-y : { value : ℕ; branch :
+      | inl way
+        if-x-y : { is : args.x < args.y; }
+        value-is : if-x-y.value ≡ args.y
+      | inr way
+        if-x-y : { is : args.y ≤ args.x; }
+        value-is : if-x-y.value ≡ args.x
+      }
+      ranges-if-x-y : { value : if-x-y.value < (2 ^ 8); }
+    goal returns, line 8 : ⟦result ≡ specs.larger x y⟧ where x = args.x, y = args.y, result = if-x-y.value
+    to have the default tactic try every goal, put this line in proofs/Lib.antt:
+      pub from Rattle.core.specs.Lemmas.Auto use auto as default_tactic
+    or answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.ch02_max_open.crate.needs use max-returns-goal
+      pub max-returns {𝓁} : max-returns-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      max-returns known = grind_qf
+
+found 1 error

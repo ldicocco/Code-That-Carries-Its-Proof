@@ -5,8 +5,8 @@ A summary of what differs, for looking things up while you read. The facts are f
 Rattle's guide and reference at the book's pin. Chapters 2 and 7 to 13 explain them.
 
 > [!NOTE]
-> **Draft.** The listings here are fragments from Rattle's documentation. They will be
-> replaced by files that the book's harness builds.
+> **Draft.** The tables follow Rattle's documentation. Those about crates, contracts and operators have
+> been tried in Chapters 2 and 16. The others wait for Chapters 7 to 11 and 13.
 
 ## Two dialects
 
@@ -20,7 +20,23 @@ Rattle's guide and reference at the book's pin. Chapters 2 and 7 to 13 explain t
 | the verdict without contracts | no undefined behavior | no undefined behavior |
 
 The two can call each other. Ordinary Rust often gets its safety verdict in the second
-dialect with no change but the first line.
+dialect with no change at all: Chapter 2 builds an example of Chapter 1 as it is. The same line,
+`total + tip`, is a goal in the first dialect and a check at run time in the second:
+
+```rattle
+{{#include ../../code/rattle/ch02_tip_rust/src/main.rs:3:9}}
+```
+
+```text
+{{#include ../../code/rattle/output/ch02_tip_rust.txt}}
+```
+
+You cannot write a contract in a `.rs` file. To give one to a single function, move it to a `.rt` file
+beside the others and declare it with `mod`, as Chapter 2 does with `divide`. All that call it have to
+show then what it requires.
+
+In a build without proofs, plain Rattle has neither the proof nor the check. The sum above is then 0,
+without a word.
 
 ## A crate
 
@@ -38,6 +54,16 @@ dialect with no change but the first line.
 | `bazel run //pkg:name` | the same, and runs it |
 | `bazel run //pkg:name.dev` | checks quickly what changed; gives no verdict |
 | `rattle build --unproved` | compiles without proofs; no guarantees at all |
+
+The smallest contract, and its proof by the default tactic:
+
+```rattle
+{{#include ../../code/rattle/ch02_seven/src/main.rt:main}}
+```
+
+```antt
+{{#include ../../code/rattle/ch02_seven/proofs/Lib.antt}}
+```
 
 ## Contracts
 
@@ -111,7 +137,7 @@ Chapter 12 explains the logic and reads one of these proofs.
 | Goal's name | It asks |
 |---|---|
 | `returns` | the `ensures` at the function's end |
-| `f-requires` | the `requires` of a call to `f` |
+| `f-requires`, `f-x-requires` | the `requires` of a call to `f`; `x` is what gets the result |
 | `overflow…`, `cast-x` | an arithmetic result, or a number after `as`, fits |
 | `nonzero_div…`, `nonzero_rem…` | the divisor is not zero |
 | `in_bounds…` | an index is inside the slice |

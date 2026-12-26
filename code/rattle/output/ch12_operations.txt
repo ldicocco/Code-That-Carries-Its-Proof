@@ -1,0 +1,2 @@
+Verdict: the bytes of operations are verified.
+exit status 7

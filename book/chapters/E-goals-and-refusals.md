@@ -6,8 +6,8 @@ context. This appendix shows how they are built, so that you find the one line t
 matters. All AnTT messages here are captured from the files in `code/antt/messages`.
 
 > [!NOTE]
-> **Draft.** The section on Rattle has captured goals from one function. Those about borrows, unsafe
-> code and calls that may panic will follow with Chapters 2 and 7 to 13.
+> **Draft.** The section on Rattle has captured goals from the crates of Chapters 2 and 16. Those about
+> borrows, unsafe code and calls that may panic will follow with Chapters 7 to 11 and 13.
 
 ## The parts of a goal
 
@@ -141,7 +141,7 @@ known at that place in the program. The names are made from the code:
 |---|---|
 | `returns` | the `ensures`, at the end of the function |
 | `returns-clause-fair` | only the `ensures` that is named `fair` |
-| `g-requires` | what `g` requires, at the call |
+| `g-requires`, `g-x-requires` | what `g` requires, at the call; `x` is what gets the result |
 | `overflow_add-x`, … | that an operation's result fits; `x` is what gets the result |
 | `cast-x` | that a number fits the type after `as` |
 | `nonzero_div-x`, `nonzero_rem-x` | that the divisor is not zero |
@@ -180,6 +180,36 @@ Read it from the bottom. The goal asks whether the length fits into 32 bits. The
 it. Its `range` says only that it is below the size of the address space, which is not enough. So
 either the contract has to say more, or the code has to test the length. A proof refers to these
 entries by their names, as in `known.len.range`.
+
+When the default tactic has tried and failed, its report stands below the goal. If it has found values,
+they are there too. This is Chapter 2's sum that need not fit:
+
+```text
+error: `add_tip` has goals that its tactic doesn't prove
+ --> refused/ch02_tip/src/main.rt:5:1
+  |
+5 | pub fn add_tip(total: u32, tip: u32) -> u32 {
+  | ^
+      this-call : ThisCall
+      args : { total : ℕ; tip : ℕ; }
+      ranges : { total : args.total < (2 ^ 32); tip : args.tip < (2 ^ 32); }
+    goal overflow_add-result, line 6 : (args.total + args.tip) < (2 ^ 32)
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- The hypotheses hold, and the goal fails, where it asks for `Prim.Native.Nat.◌<◌ (Prim.Native.Nat.◌+◌ known.args.total known.args.tip) (Prim.Native.Nat.◌^◌ 2 32)`, at `known.args.total`
+      -- = `4294967295`, `known.args.tip` = `1`
+```
+
+| The line says | It means |
+|---|---|
+| "goals that proofs/ doesn't answer" | there is no proof and no default tactic; nothing has been tried |
+| "goals that its tactic doesn't prove" | the default tactic has tried |
+| "the hypotheses hold, and the goal fails, … at" | a counterexample, with full names: `known.args.tip` is the argument `tip` |
+| "change the statement, or bring in a hypothesis …" | advice for the general case; it does not know which of the two is right |
+| "answer each goal in proofs/, like this" | a proof to begin with, for the first open goal |
+
+A counterexample comes from the tactic, and nobody has checked it. If you find it possible, the code,
+the contract or an invariant is wrong. If it cannot happen, a fact is missing among those above the
+goal. A message without values, such as that for `ch16_no_limit`, decides nothing.
 
 Three causes account for most of the goals that stay open:
 

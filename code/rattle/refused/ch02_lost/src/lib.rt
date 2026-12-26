@@ -1,0 +1,12 @@
+//! Chapter 2: the remainder is forgotten.
+
+// ANCHOR: divide
+/// What everybody pays, and how many guests pay a cent more.
+#[total]
+pub fn divide(total: u32, guests: u32) -> (u32, u32)
+    requires { 0 < guests }
+    ensures { specs.AddsUp total guests result.0 result.1 }
+{
+    (total / guests, 0)
+}
+// ANCHOR_END: divide

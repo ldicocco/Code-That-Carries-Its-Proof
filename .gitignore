@@ -5,6 +5,9 @@ target/
 /book/.build/
 # The compiler that docker/bootstrap.sh packs for the `rattle` image
 /docker/dist/
+# What Bazel leaves in the module of the Rattle crates
+/code/rattle/bazel-*
+/code/rattle/MODULE.bazel.lock
 # Python
 __pycache__/
 *.py[cod]

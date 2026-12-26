@@ -1,0 +1,8 @@
+from Prim.Native.Nat use ℕ, ◌*◌, ◌+◌, ◌<◌
+from std.Path use ◌≡◌
+
+-- ANCHOR: bill
+-- `guests` pay `share` each, and `extra` of them one cent more.
+abbrev pub AddsUp : (total guests share extra : ℕ) → Type 0
+AddsUp total guests share extra = (guests * share + extra ≡ total) × (extra < guests)
+-- ANCHOR_END: bill

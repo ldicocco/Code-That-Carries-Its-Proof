@@ -1,0 +1,22 @@
+error: `add_tip` has goals that its tactic doesn't prove
+ --> refused/ch02_tip/src/main.rt:5:1
+  |
+5 | pub fn add_tip(total: u32, tip: u32) -> u32 {
+  | ^
+      this-call : ThisCall
+      args : { total : ℕ; tip : ℕ; }
+      ranges : { total : args.total < (2 ^ 32); tip : args.tip < (2 ^ 32); }
+    goal overflow_add-result, line 6 : (args.total + args.tip) < (2 ^ 32)
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- The hypotheses hold, and the goal fails, where it asks for `Prim.Native.Nat.◌<◌ (Prim.Native.Nat.◌+◌ known.args.total known.args.tip) (Prim.Native.Nat.◌^◌ 2 32)`, at `known.args.total`
+      -- = `4294967295`, `known.args.tip` = `1`
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.ch02_tip.crate.needs use add_tip-overflow_add-result-goal
+      pub add_tip-overflow_add-result {𝓁} : add_tip-overflow_add-result-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      add_tip-overflow_add-result known = grind_qf
+
+found 1 error

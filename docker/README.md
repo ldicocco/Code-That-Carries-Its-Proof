@@ -51,12 +51,14 @@ docker/rattle.sh stop     # remove it
 
 The container uses the image and the volume of the bootstrap, and the newest compiler that has been
 finished there, from stage 2 on. It never writes to that volume. On the first start it checks
-Rattle's logic and the contracts of the crate `core`, about a minute, and keeps them in the volume
-`rattle-book-rattle`. When the book's AnTT library changes, the logic step is repeated once.
+Rattle's logic and proves its library, which took six minutes on an M4 Pro with eight processors and
+10 GB, and keeps the result in the volume `rattle-book-rattle`. `CPUS` and `MEMORY` change these limits;
+with less memory the proofs of `core` and `std` run on fewer threads. When the book's AnTT library
+changes, the logic step is repeated once.
 
 [`code/rattle/check.sh`](../code/rattle/check.sh) runs the compiler's steps on one crate. The
 harness calls it (`tools/run_examples.py --kind rattle`), and skips these cases if the container
-does not run. Still to do: the library's own theorems and a verdict for a whole program.
+does not run.
 
 ## Facts to remember
 

@@ -1,0 +1,15 @@
+//! Chapter 2: a sum that may not fit.
+
+// ANCHOR: tip
+#[total]
+pub fn add_tip(total: u32, tip: u32) -> u32 {
+    total + tip
+}
+// ANCHOR_END: tip
+
+// ANCHOR: main
+#[unconfined]
+fn main() {
+    println!("{}", add_tip(4_294_967_295, 1));
+}
+// ANCHOR_END: main

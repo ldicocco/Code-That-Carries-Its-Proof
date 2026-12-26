@@ -460,13 +460,8 @@ tactics to automation to language models, only has to produce terms for it.
 Rattle takes the second way for its contracts. This is a function from Rattle's own guide,
 with the contract that Chapter 2 will prove:
 
-```rattle,ignore
-#[total]
-pub fn max(x: u8, y: u8) -> u8
-    ensures { result ≡ specs.larger x y }
-{
-    if x < y { y } else { x }
-}
+```rattle
+{{#include ../../code/rattle/ch02_max/src/main.rt:max}}
 ```
 
 The text in braces after `ensures` is a dependent type. It mentions the arguments and the

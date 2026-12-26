@@ -1,0 +1,3 @@
+note: this build checks no proof, so no theorem covers it
+33
+exit status 0

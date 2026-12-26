@@ -36,7 +36,7 @@ explains again what matters here.
 | | Chapter | Status |
 |---|---|---|
 | 1 | [The Checker Problem](book/chapters/01-checker-problem.md) | verified |
-| 2 | [Rattle in One Sitting](sketches/src/02-rattle-in-one-sitting.md) | sketch |
+| 2 | [Rattle in One Sitting](book/chapters/02-rattle-in-one-sitting.md) | verified |
 | 3 | [Propositions as Types, Again](book/chapters/03-propositions-as-types.md) | verified |
 | 4 | [AnTT for Lean Readers](book/chapters/04-antt-for-lean-readers.md) | verified |
 

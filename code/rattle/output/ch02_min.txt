@@ -1,0 +1,31 @@
+error: `max` has goals that its tactic doesn't prove
+ --> refused/ch02_min/src/lib.rt:5:1
+  |
+5 | pub fn max(x: u8, y: u8) -> u8
+  | ^
+      this-call : ThisCall
+      args : { x : ℕ; y : ℕ; }
+      ranges : { x : args.x < (2 ^ 8); y : args.y < (2 ^ 8); }
+      if-x-y : { value : ℕ; branch :
+      | inl way
+        if-x-y : { is : args.x < args.y; }
+        value-is : if-x-y.value ≡ args.x
+      | inr way
+        if-x-y : { is : args.y ≤ args.x; }
+        value-is : if-x-y.value ≡ args.y
+      }
+      ranges-if-x-y : { value : if-x-y.value < (2 ^ 8); }
+    goal returns, line 8 : ⟦result ≡ specs.larger x y⟧ where x = args.x, y = args.y, result = if-x-y.value
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- The hypotheses hold, and the goal fails, where it asks for `Rattle.ch02_min.contracts.max-ensures-as-written {𝓁} record {} known.this-call known.args.x known.args.y known.if-x-y.value`
+      -- at `Rattle.ch02_min.specs.larger known.args.x known.args.y` = `1`, `known.if-x-y.value` = `0`, `known.args.y` = `1`, `native.Bool.ltb known.args.x known.args.y` = `std.Bool.true`, `known.args.x` = `0`
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.ch02_min.crate.needs use max-returns-goal
+      pub max-returns {𝓁} : max-returns-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      max-returns known = grind_qf
+
+found 1 error

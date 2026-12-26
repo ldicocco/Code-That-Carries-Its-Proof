@@ -1,0 +1,19 @@
+//! Chapter 2: the larger of two bytes. `max` is from Rattle's guide (Copyright 2026 Anthropic PBC, Apache 2.0).
+
+// ANCHOR: max
+#[total]
+pub fn max(x: u8, y: u8) -> u8
+    ensures { result ≡ specs.larger x y }
+{
+    if x < y { y } else { x }
+}
+// ANCHOR_END: max
+
+// ANCHOR: main
+#[total]
+fn main() -> u8
+    ensures { result ≡ 9 }
+{
+    max(4, 9)
+}
+// ANCHOR_END: main

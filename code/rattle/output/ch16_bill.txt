@@ -1,3 +1,4 @@
-note: this build checks no proof, so no theorem covers it
+Verdict: the bytes of ch16_bill are verified.
 [334, 333, 333]
 [4, 4, 3, 3, 3, 3]
+exit status 0

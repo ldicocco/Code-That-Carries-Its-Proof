@@ -6,8 +6,9 @@ that is for each toolchain in the book, and how to reduce it. Chapters 14, 18 an
 the reasons.
 
 > [!NOTE]
-> **Draft.** Rattle's section is from its documentation until Chapter 2 has run it. Line counts are those that AnTT's overview gives, counted on 16 December 2026. We have not
-> counted them again.
+> **Draft.** Line counts are those that AnTT's overview gives, counted on 16 December 2026. We have not
+> counted them again. The book's own verdicts (Chapters 2 and 16) were made with the compiler's steps run
+> by a script, and not yet by Rattle's own build.
 
 ## AnTT
 
@@ -58,14 +59,19 @@ A verdict on a program without foreign code rests on AnTT and on:
 | Bazel, the rules, the caches | they decide what is checked | |
 
 The borrow checker and the generator of proofs are *not* on the list. If they are wrong, a
-proof fails.
+proof fails. A verdict also needs the theorem of every crate below the program. We left one out to
+see, and the compiler refused.
 
 Three events add to the list:
 
 - **Foreign code.** Each foreign function's contract becomes an axiom. "One false axiom voids
   every guarantee", and the guarantee ends at MIR instead of the executable.
 - **Axioms** such as excluded middle, which a crate must ask for, and every crate above it too.
-- **Unproved modules**, which `BUILD.bazel` lists.
+- **Unproved modules**, which `BUILD.bazel` lists. Rattle's library has some, and a program that reaches
+  one gets no verdict.
+- **Steps run by hand**, as the book's `check.sh` does. Rattle's threat model lists stale files as a
+  known hole and tells how its authors once got a false contract accepted that way. The script deletes
+  what an earlier run has left before it repeats a step. For a verdict of record use Rattle's own build.
 
 Below the executable there may be more. On a Mac with Apple silicon Rosetta translates every
 instruction once more, and no proof covers that. Chapter 18 follows the chain from the text to the

@@ -1,0 +1,29 @@
+error: `divide` has goals that its tactic doesn't prove
+ --> refused/ch02_nobody/src/lib.rt:6:1
+  |
+6 | pub fn divide(total: u32, guests: u32) -> (u32, u32)
+  | ^
+      this-call : ThisCall
+      args : { total : ℕ; guests : ℕ; }
+      ranges : { total : args.total < (2 ^ 32); guests : args.guests < (2 ^ 32); }
+    goal nonzero_div-result, line 9 : 0 < args.guests
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- The hypotheses hold, and the goal fails, where it asks for `Prim.Native.Nat.◌<◌ 0 known.args.guests`, at `known.args.guests` = `0`, `known.args.total` = `0`
+    goal nonzero_rem-result, line 9 : 0 < args.guests
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- The hypotheses hold, and the goal fails, where it asks for `Prim.Native.Nat.◌<◌ 0 known.args.guests`, at `known.args.guests` = `0`, `known.args.total` = `0`
+    goal returns, line 9 : ⟦specs.AddsUp total guests result.0 result.1⟧ where total = args.total, guests = args.guests, result = (args.total / args.guests, args.total % args.guests)
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- The hypotheses hold, and the goal fails, where it asks for `Prim.Native.Nat.◌<◌ (Prim.Native.Nat.◌%◌ known.args.total known.args.guests) known.args.guests`
+      -- at `Prim.Native.Nat.◌%◌ known.args.total known.args.guests` = `0`, `known.args.guests` = `0`, `known.args.total` = `0`, `Prim.Native.Nat.◌*◌ known.args.guests (Prim.Native.Nat.◌/◌ known.args.total known.args.guests)`
+      -- = `0`
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.ch02_nobody.crate.needs use divide-nonzero_div-result-goal
+      pub divide-nonzero_div-result {𝓁} : divide-nonzero_div-result-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      divide-nonzero_div-result known = grind_qf
+
+found 1 error

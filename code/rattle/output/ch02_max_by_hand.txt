@@ -1,0 +1,2 @@
+The theorem of ch02_max_by_hand is checked.
+The types of its code are checked.

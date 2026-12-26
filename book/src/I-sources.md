@@ -16,6 +16,8 @@ most likely to want:
 | `rattle/docs/REFERENCE.md` | the detailed rules |
 | `rattle/docs/THREAT_MODEL.md` and `THREAT_MODEL_DETAILS.md` | what is trusted, known holes, contracts that mislead |
 | `rattle/docs/BY_HAND.md` | proofs in separation logic |
+| `rattle/tests/outside/` | a crate in a Bazel module of your own |
+| `rattle/examples/` | larger programs; the README of `rounding` says how long its searches take |
 | `antt/docs/primer.md` | AnTT, for an agent that writes proofs; dense and complete |
 | `antt/docs/overview.md` | AnTT's design, its record of faults, comparisons |
 | `skills/` | instructions for language models that write Rattle and AnTT |

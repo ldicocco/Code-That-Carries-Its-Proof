@@ -10,7 +10,7 @@ where the long version is.
 | Here | In TPO | What TPO adds |
 |---|---|---|
 | 1 The Checker Problem | 31 Proving Programs Correct | a sorting function and a binary search, specified and proved in Lean |
-| 2 Rattle in One Sitting | 1 Two Languages, One Idea | the first steps with Lean |
+| 2 Rattle in One Sitting | 1 Two Languages, One Idea; 31; 32 | the first steps with Lean; specifications as theorems; what "safe" means, and how it was proved for Rust |
 | 3 Propositions as Types, Again | 4, 5, 10 | natural deduction, intuitionism, and the correspondence in full |
 | 4 AnTT for Lean Readers | 2 Lean 4 for Rust Programmers | the language that this chapter compares with |
 | 5 Types That Mention Values | 30 Dependent Types | Π and Σ, `Vect`, `Fin`, universes, const generics |

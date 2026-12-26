@@ -1,0 +1,10 @@
+//! Chapter 2: `max` from Rattle's guide (Copyright 2026 Anthropic PBC, Apache 2.0), with its branches exchanged.
+
+// ANCHOR: max
+#[total]
+pub fn max(x: u8, y: u8) -> u8
+    ensures { result ≡ specs.larger x y }
+{
+    if x < y { x } else { y }
+}
+// ANCHOR_END: max

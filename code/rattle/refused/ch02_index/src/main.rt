@@ -1,0 +1,13 @@
+//! Chapter 2: an index that nobody has checked.
+
+// ANCHOR: index
+pub fn get(xs: &[u32], at: usize) -> u32 {
+    xs[at]
+}
+
+#[unconfined]
+fn main() {
+    let all = [11, 22, 33, 44];
+    println!("{}", get(&all[0..2], 2));
+}
+// ANCHOR_END: index

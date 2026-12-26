@@ -1,0 +1,1 @@
+../../../rust/examples/ch01_weak_suite.rs

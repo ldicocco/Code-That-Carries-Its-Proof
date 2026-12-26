@@ -1,0 +1,20 @@
+//! Chapter 2: the arithmetic of the bill, and a program that prints.
+
+// ANCHOR: divide
+/// What everybody pays, and how many guests pay a cent more.
+#[total]
+pub fn divide(total: u32, guests: u32) -> (u32, u32)
+    requires { 0 < guests }
+    ensures { specs.AddsUp total guests result.0 result.1 }
+{
+    (total / guests, total % guests)
+}
+// ANCHOR_END: divide
+
+// ANCHOR: main
+#[unconfined]
+fn main() {
+    let (share, extra) = divide(1000, 3);
+    println!("{share} cents each, and one more for {extra} of them");
+}
+// ANCHOR_END: main

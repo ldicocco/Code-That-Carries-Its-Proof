@@ -362,19 +362,14 @@ A second crate, `ch16_bill`, calls the function for 10.00 among three and 0.20 a
 {{#include ../../code/rattle/output/ch16_bill.txt}}
 ```
 
-The first line of the output is the compiler's, and it is honest. We ran this program after a
-build that skips proofs. Separately, we had the compiler check the crate:
+The first line is the *verdict* that Chapter 2 introduced. Nine theorems stand behind it. The crate `ch16_split` has one, checked by AnTT, and it relies on what the contracts of Rattle's
+library say, for example that `shares.len()` returns the length. The seven crates of the library have
+theirs. So has `ch16_bill`, whose `main` had to show that three guests are more than none and not too
+many. The verdict joins them, and it is about the bytes of this executable.
 
-```text
-{{#include ../../code/rattle/output/ch16_split.txt}}
-```
-
-This is the theorem of the crate `ch16_split`, checked by AnTT. It takes for granted what the
-contracts of Rattle's crate `core` say, for example that `shares.len()` returns the length. The
-proofs behind those contracts belong to the library. A *verdict*, the last step of a full build,
-puts all theorems from the library to `main` together and covers the bytes of the executable. We
-have not built one for this example, and so for the numbers above no theorem speaks. For
-`split_into` itself, as a function, one does.
+It does not say that `[334, 333, 333]` appears on the screen. `main` prints, and a function that prints
+has no `ensures`. What is proved is that `split_into` keeps its contract both times that it is called,
+and that the contract allows no unfair split.
 
 ## When the program is wrong
 
@@ -409,8 +404,10 @@ loop ends and keeps its invariant. One goal stays open:
 {{#include ../../code/rattle/output/ch16_naive.txt:27:28}}
 ```
 
-The compiler does not say that the goal is false. It says "if", and it cannot know better. What
-you get is the name `fair`, the line, and all that is known at that place. Nobody can answer this
+The compiler does not say that the goal is false. It says "if". In Chapter 2, where the cent was lost
+in one line, the tactic printed the values with which it happens. Here there is a loop and a list in
+between, and it has found none. What you get is the name `fair`, the line, and all that is known at
+that place. Nobody can answer this
 goal, since with one cent and two guests it is false. An agent that sees it can repair the
 function, or it can change the clause `fair`. That is why the clause should be out of its reach
 (Chapter 20).
@@ -479,7 +476,8 @@ Here is what it costs.
 > Lean ran on macOS. AnTT ran in a Linux container, also on arm64, and without its cache. The
 > Rattle compiler is an x86-64 program that ran under Rosetta, with four threads. Its time is for
 > the theorem of the crate and the types of its code. Before the first crate, the logic and the
-> contracts of `core` are checked once, which took about a minute.
+> contracts of `core` are checked once, which took about a minute. The verdict about `ch16_bill` is
+> not in this row. It also needs the proofs of Rattle's library, which took six minutes, once.
 
 Do not add up the columns. The lines of an `omega` and those of a definition do not weigh the
 same, the authors had seen the example before, and one function is not a sample. The numbers are
@@ -509,10 +507,9 @@ is as wide as in Lean.
 
 With the **Rattle** version this gap is closed, and there are others. The contract has to mean
 what you think, and you have to read `requires` as carefully as `ensures`. The compiler's front
-end has to read the source as you do. A stack that is too small can still end the program. In a
-full build, the model of the processor and of Linux has to fit the real ones. Chapter 18 goes
-through the list, and Appendix F has it as a table. In our own check the contracts of the library
-are taken for granted as well.
+end has to read the source as you do. A stack that is too small can still end the program. The model
+of the processor and of Linux has to fit the real ones. Chapter 18 goes through the list, and
+Appendix F has it as a table.
 
 Trust has moved from "these two functions are the same", which nobody checks and which changes
 with every commit, to a list of things that are the same for all programs.

@@ -1,0 +1,3 @@
+Verdict: the bytes of ch02_bill are verified.
+333 cents each, and one more for 1 of them
+exit status 0

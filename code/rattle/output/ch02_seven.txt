@@ -1,0 +1,2 @@
+Verdict: the bytes of ch02_seven are verified.
+exit status 7

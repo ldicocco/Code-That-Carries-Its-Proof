@@ -1,0 +1,9 @@
+"""The book's crates, for Rattle's own build. It has to be told where Rattle's source is:
+
+    bazel build --override_module=rattle=/path/to/rattle/rattle //ch02_max
+
+The compiler has to be bootstrapped there. The crates of Chapter 16 also need the logic `//:book`, that
+is `code/antt/src`, which is not declared here. `check.sh` proves those without Bazel.
+"""
+
+bazel_dep(name = "rattle")

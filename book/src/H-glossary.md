@@ -28,7 +28,10 @@ function that returns such a result. (Chapter 5)
 results of calls whose arguments are in the same classes. (Chapter 15)
 
 **Contract.** The statement attached to a function: what it requires of its caller and what
-it ensures. In Rattle, both are types in AnTT. (Chapter 8)
+it ensures. In Rattle, both are types in AnTT. (Chapters 2 and 8)
+
+**Counterexample.** Values for which a statement does not hold. A tactic that fails may print some,
+and nobody has checked them. (Chapters 1 and 2)
 
 **Cubical type theory.** A type theory in which an equation is a path, a function from an
 interval. It makes function extensionality a theorem. (Chapter 6)
@@ -40,13 +43,16 @@ independent program can check. (Chapter 14)
 a counterexample. (Chapter 15)
 
 **Default tactic.** The tactic that Rattle tries on every goal for which a crate has no proof. A crate
-names it in `proofs/Lib.antt`. (Chapter 16)
+names it in `proofs/Lib.antt`. (Chapter 2)
 
 **Definitional equality.** Two terms are definitionally equal if the checker sees that they
 compute to the same thing. No proof is needed. Compare *propositional equality*. (Chapter 6)
 
 **Dependent type.** A type that mentions a value, such as the type of lists of length `n`.
 (Chapters 1 and 5)
+
+**Dialect.** One of the two ways in which Rattle reads source text: its own, where overflows and indices
+are goals, and that of Rust, where they are checks at run time. (Chapter 2)
 
 **Differential testing.** Feeding the same inputs to two implementations, or to a specification and
 an implementation, and looking at the differences. (Chapter 19)
@@ -63,10 +69,13 @@ of the lists of that length. A predicate is a family too. (Chapter 5)
 **Frame rule.** The rule of separation logic by which a proof about some memory stays valid
 in the presence of any other memory. (Chapter 12)
 
+**Front end.** The part of a compiler that reads the source text. In Rattle it also turns clauses into
+propositions, so it decides what a theorem is about, and it is trusted. (Chapters 2 and 18)
+
 **Ghost.** Something that exists only in proofs and not when the program runs: a ghost field,
 a ghost argument. (Chapter 9)
 
-**Goal.** A statement that remains to be proved, together with what is known. (Chapter 4)
+**Goal.** A statement that remains to be proved, together with what is known. (Chapters 2 and 4)
 
 **Higher inductive type.** A data type that has constructors for equations between its values,
 besides those for values. (Chapter 14)
@@ -152,6 +161,9 @@ target is one that the source allows. It carries promises from the source to the
 **Refinement type.** A type together with a condition that its values satisfy. (Chapters 5
 and 9)
 
+**Safety.** The property of a program that it has no undefined behavior, whatever its input. It says
+nothing about whether the results are right. (Chapter 2)
+
 **Separation logic.** A logic for programs with pointers in which a statement also says which
 memory it speaks about. (Chapter 12)
 
@@ -195,4 +207,5 @@ has it as a theorem that computes. (Chapter 14)
 **Vacuous.** Said of a statement that holds because its condition is never met. (Chapter 19)
 
 **Verdict.** What a checker says about a program or a library: accepted, refused, or not
-decided within the limits. (Chapter 2)
+decided within the limits. In Rattle also the last step of a build, which joins the theorems of all
+crates and covers the bytes of the executable. (Chapter 2)

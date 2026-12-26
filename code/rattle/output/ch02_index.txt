@@ -1,0 +1,21 @@
+error: `get` has goals that its tactic doesn't prove
+ --> refused/ch02_index/src/main.rt:4:1
+  |
+4 | pub fn get(xs: &[u32], at: usize) -> u32 {
+  | ^
+      this-call : ThisCall
+      args : { xs : slice-RefSlice-Value ℕ; at : ℕ; }
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      ranges : { xs-length : (2 * (length args.xs.now)) < (address_space target); xs-items : EachItem ℕ (λ item. item < (2 ^ 32)) args.xs.now; at : args.at < (address_space target); }
+    goal in_bounds-xs, line 5 : args.at < (length args.xs.now)
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.ch02_index.crate.needs use get-in_bounds-xs-goal
+      pub get-in_bounds-xs {𝓁} : get-in_bounds-xs-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      get-in_bounds-xs known = grind_qf
+
+found 1 error

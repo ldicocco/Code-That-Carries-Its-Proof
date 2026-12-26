@@ -1,0 +1,5 @@
+Verdict: the bytes of ch02_moved are verified.
+nobody to pay
+333 cents each, and one more for 1 of them
+250 cents each, and one more for 0 of them
+exit status 0
