@@ -15,6 +15,8 @@
 #
 # Rattle's own build does this with Bazel. These are the same steps with the same options, taken
 # from its bazel/proofs.bzl, and a crate's name and dependencies are read from its BUILD.bazel.
+# One thing is left out: Bazel also gives `verdict` the bodies of the crates below, as hints for the
+# optimizer. So a program that uses more of the library gets other bytes there, also verified.
 # Rattle's authors warn that steps run by hand may trust an old cache (THREAT_MODEL.md, "Known
 # holes"). So whatever is made again here starts without one.
 set -uo pipefail

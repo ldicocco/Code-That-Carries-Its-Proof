@@ -197,12 +197,18 @@ bazel build --override_module=rattle=/path/to/rattle/rattle //ch02_max
 bazel-bin/ch02_max/ch02_max; echo $?
 ```
 
-The compiler is expected where Rattle's own bootstrap puts it, in `build/rattle` of that folder. We
-have built `ch02_seven` with Bazel on the M4 Pro, from nothing and with 9 GB of memory. It took 7
-minutes and 42 seconds, nearly all of it for the proofs of `core`. Programs that print need the whole
-library and take longer. The crates of Chapter 16 use the book's AnTT library, which is not declared for
-Bazel, so for them `check.sh` is the only way here. The book's containers have no Bazel. Install version
-9.3.1, which `code/rattle/.bazelversion` names.
+The compiler is expected where Rattle's own bootstrap puts it, in `build/rattle` of that folder. The
+book's containers have no Bazel. Install version 9.3.1, which `code/rattle/.bazelversion` names.
+
+We have built all crates of Chapter 2 in this way, on the M4 Pro and with 9 GB of memory. The first
+build took 13 minutes without the downloads, nearly all of it for the proofs of the library. The
+seven programs were accepted and the seven wrong ones refused, as with the script. The executable of
+`ch02_max` is even the same, byte for byte. Those that print are not. Bazel also hands the last step
+the code of the library's functions, as hints for the optimizer, and our script leaves them out. Both
+versions have their verdict.
+
+The crates of Chapter 16 use the book's AnTT library, which is not declared for Bazel. For them
+`check.sh` is the only way here.
 
 ## Without Docker
 

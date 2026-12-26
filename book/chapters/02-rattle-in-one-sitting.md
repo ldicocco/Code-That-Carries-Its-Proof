@@ -741,7 +741,8 @@ One warning belongs to the way in which we did it. The threat model lists stale 
 hole: steps that are run by hand may trust something that was checked before a change. Rattle's
 authors once got a false contract accepted in this way. Our script deletes what an earlier run has
 left before it repeats a step. All the same, for a verdict on which something depends, use
-Rattle's own build, and start it from nothing.
+Rattle's own build, and start it from nothing. We have done that too for this chapter. It accepts
+and refuses the same crates.
 
 ### What we have read
 

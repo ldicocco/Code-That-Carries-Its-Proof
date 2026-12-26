@@ -7,8 +7,8 @@ the reasons.
 
 > [!NOTE]
 > **Draft.** Line counts are those that AnTT's overview gives, counted on 16 December 2026. We have not
-> counted them again. The book's own verdicts (Chapters 2 and 16) were made with the compiler's steps run
-> by a script, and not yet by Rattle's own build.
+> counted them again. The book's own verdicts were made with the compiler's steps run by a script.
+> Rattle's own build has confirmed those of Chapter 2, and not yet that of Chapter 16.
 
 ## AnTT
 
