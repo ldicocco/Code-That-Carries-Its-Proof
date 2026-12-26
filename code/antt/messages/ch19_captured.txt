@@ -1,0 +1,2 @@
+ch19_captured.antt:11:18: warning: this pattern binds a variable spelled like a definition: `limit` matches everything here. (in `IsTheLimit`)
+  `limit` is not a `pattern abbrev`, so it is not matched; for a variable, write another name, or `_`

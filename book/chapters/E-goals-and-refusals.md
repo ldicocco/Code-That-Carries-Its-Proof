@@ -170,6 +170,20 @@ Three causes account for most of the goals that stay open:
 Only Kani's first message proves that something is wrong. All the others say that nobody has shown
 the opposite.
 
+## Accepted, with a warning
+
+A warning refuses nothing, and it can be more important than an error. If a name in a pattern is also
+the name of a definition, the pattern does not compare with it:
+
+```text
+ch19_captured.antt:11:18: warning: this pattern binds a variable spelled like a definition: `limit` matches everything here. (in `IsTheLimit`)
+  `limit` is not a `pattern abbrev`, so it is not matched; for a variable, write another name, or `_`
+```
+
+Lean's linter says of the same definition that the variable "is not explicitly referenced". In a
+clause of Rattle there is no warning at all. Chapter 19 has this case and five others in which
+everything is accepted and the statement says too little.
+
 ## Errors in Lean, for comparison
 
 | AnTT | Lean 4 |

@@ -56,6 +56,7 @@ pub mod Ch14
 pub mod Ch15
 pub mod Ch16
 pub mod AppD
+pub mod Ch19
 ```
 
 `mod` and `pub` mean what they mean in Rust. A file that no `mod` line reaches is not part

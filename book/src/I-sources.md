@@ -27,7 +27,8 @@ most likely to want:
   Chapter 1.
 - Modestas Valauskas, *Three bugs in Anthropic's verified Rattle parser*, 19 December 2026,
   <https://modulovalue.com/blog/bugs-in-a-verified-parser/>. A proof that is right about a
-  specification that is not. It reports that the three bugs were fixed in a fork.
+  specification that is not. It reports that the three bugs were fixed in a fork, and quotes the
+  answer of Sujay Jayakar, one of Rattle's authors, on Hacker News.
 - George C. Necula, *Proof-Carrying Code*, POPL 1997.
 
 ## Proofs in practice
@@ -38,7 +39,11 @@ most likely to want:
 - *Scaling Verification of Cryptographic Software with Aeneas, Rust, and Lean*, 2026,
   <https://arxiv.org/abs/2609.15648>. SymCrypt.
 - Craig Disselkoen and others, *How We Built Cedar: A Verification-Guided Approach*, 2024,
-  <https://arxiv.org/abs/2407.01688>.
+  <https://arxiv.org/abs/2407.01688>. Proofs and random tests, and what each of them found.
+- Pedro Fonseca, Kaiyuan Zhang, Xi Wang and Arvind Krishnamurthy, *An Empirical Study on the
+  Correctness of Formally Verified Distributed Systems*, EuroSys 2017,
+  <https://www.cs.purdue.edu/homes/pfonseca/papers/eurosys2017-dsbugs.pdf>. Sixteen bugs, where they
+  were, and two ways to test a specification. Chapter 19.
 
 ## Type theory
 

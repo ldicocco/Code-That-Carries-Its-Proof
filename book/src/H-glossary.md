@@ -45,6 +45,9 @@ compute to the same thing. No proof is needed. Compare *propositional equality*.
 **Dependent type.** A type that mentions a value, such as the type of lists of length `n`.
 (Chapters 1 and 5)
 
+**Differential testing.** Feeding the same inputs to two implementations, or to a specification and
+an implementation, and looking at the differences. (Chapter 19)
+
 **Elaborator.** The part of a proof assistant that turns what you write into terms that the
 kernel checks. It fills in implicit arguments and runs tactics. (Chapter 14)
 
@@ -101,6 +104,9 @@ which Rattle's proofs speak. Rattle's is similar to rustc's. (Chapter 18)
 
 **Model.** The mathematical value that stands for a program's value in statements: a natural
 number for a `u8`, a list for a `Vec`. (Chapter 7)
+
+**Mutant.** A program with a mistake put in on purpose, to see whether the tests or the contract
+notice. (Chapter 19)
 
 **Obligation.** A statement that a tool requires you to prove, for example that an addition
 does not overflow. (Chapter 8)

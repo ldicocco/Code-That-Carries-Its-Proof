@@ -1,0 +1,29 @@
+-- Chapter 19: contracts that say too little, in AnTT.
+from Prim.Native.Nat use ℕ, ◌-◌, ◌/◌, ◌<◌
+from std.Path use refl, ◌≡◌
+
+-- ANCHOR: vacuous
+-- A bill is open if less was paid than is due. It is refundable if more was paid.
+abbrev Open : ℕ → ℕ → Type 0
+Open total paid = paid < total
+
+abbrev Refundable : ℕ → ℕ → Type 0
+Refundable total paid = Open total paid × (total < paid)
+
+refund : ℕ → ℕ → ℕ
+refund total paid = 1000000
+
+refund_is_exact : (total paid : ℕ) → Refundable total paid → refund total paid ≡ paid - total
+refund_is_exact total paid allowed = omega (allowed.0, allowed.1)
+
+nobody_may_call : (total paid : ℕ) → Refundable total paid → ⊥
+nobody_may_call total paid allowed = omega (allowed.0, allowed.1)
+-- ANCHOR_END: vacuous
+
+-- ANCHOR: arithmetic
+underpaid : 20 - 5000 ≡ 0
+underpaid = refl
+
+by_nobody : 1000 / 0 ≡ 0
+by_nobody = refl
+-- ANCHOR_END: arithmetic

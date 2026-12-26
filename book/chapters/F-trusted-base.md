@@ -106,4 +106,5 @@ about its compiler excludes, and these tools cannot. Chapter 17 compares them on
 3. On which platform?
 4. Are there modules that are listed as unproved?
 5. Is there foreign code?
-6. Who wrote the statement, and who has read it?
+6. Who wrote the statement, and who has read it? Chapter 19 has a second list for that.
+7. Does the build fail if you give it a false theorem? Keep one in it.

@@ -27,7 +27,7 @@ where the long version is.
 | 16 One Theorem, Three Ways | 31 | |
 | 17 Verifying Rust in Place | 31, "The landscape"; 26 | an overview of the tools; why a `&mut` is alone |
 | 18 From MIR to Bytes | 9 Type Safety, Proved | a proof by induction over programs, for a whole small language |
-| 19 What the Proof Does Not Say | 31, "What a proof gives you" | |
+| 19 What the Proof Does Not Say | 31, "What a proof gives you"; 2 | theorem and code as two things; subtraction that stops at zero |
 | 20 to 22 | 33 The Verdict | |
 
 ## By idea

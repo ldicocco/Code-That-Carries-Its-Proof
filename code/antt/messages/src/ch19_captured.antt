@@ -1,0 +1,17 @@
+-- harness: goals
+-- Chapter 19: a constant's name in a pattern is a new variable.
+from Prim.Native.Nat use ℕ
+from std.Option use Option, none as None, some as Some
+
+-- ANCHOR: code
+limit : ℕ
+limit = 50000
+
+IsTheLimit : Option ℕ → Type 0
+IsTheLimit (Some limit) = Unit
+IsTheLimit None = ⊥
+
+seven : IsTheLimit (Some 7)
+unfolding IsTheLimit
+seven = tt
+-- ANCHOR_END: code
