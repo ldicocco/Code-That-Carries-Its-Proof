@@ -94,7 +94,7 @@ This is less innocent than it looks. To accept `head v` for `v : Vect A (2 + 3)`
 find out that `2 + 3` is a successor. So it has to compute, and what it computes was written by you.
 Three consequences follow.
 
-**Programs in types must end.** If a definition ran for ever, so would the checker. Chapter 3 gave a
+**Programs in types must end.** If a definition ran forever, so would the checker. Chapter 3 gave a
 reason of logic for the termination check, and here is one of engineering.
 
 **The checker can be slow, and it is not to blame.** If you put a prime test into a type, it will

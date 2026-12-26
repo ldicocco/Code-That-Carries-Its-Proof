@@ -124,6 +124,10 @@ tell them apart. (Chapter 14)
 **Rattle.** A programming language close to Rust whose functions carry contracts and whose
 compiler checks proofs of them. (Chapter 2)
 
+**Refinement.** The relation between a target program and its source in which every run of the
+target is one that the source allows. It carries promises from the source to the target.
+(Chapter 18)
+
 **Refinement type.** A type together with a condition that its values satisfy. (Chapters 5
 and 9)
 
@@ -140,6 +144,9 @@ and Creusot use one. (Chapter 17)
 
 **Total.** Said of a function that returns a value for every argument: it ends and does not
 panic. (Chapters 3 and 8)
+
+**Translation validation.** Checking after each run of a compiler that its output means the same as
+its input, in place of a proof about the compiler. (Chapter 18)
 
 **Transport.** Carrying a value along an equation between types or between the values that a
 type mentions. (Chapter 6)

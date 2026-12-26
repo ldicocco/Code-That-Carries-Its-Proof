@@ -86,7 +86,7 @@ goal fails. Check the values against what you know (Chapter 15):
 |---|---|---|
 | `Scope` | a name is unknown | the `use` line that the message prints; spaces |
 | `TypeMismatch` | a term has another type | `unfolding`, or `omega` for arithmetic |
-| `RewriteUndetermined` | an equation could be applied for ever, or in several places | take it off the list of `simp`; use it once with `rw` |
+| `RewriteUndetermined` | an equation could be applied forever, or in several places | take it off the list of `simp`; use it once with `rw` |
 | `MissingCases` | a clause is missing | paste the one that it prints |
 | `NotStructural` | a recursive call is not on a smaller part | recurse on something that shrinks |
 | `ConstructorOfWrongType` | a pattern does not belong to this type | is the value truncated (`∥ … ∥₁`)? |

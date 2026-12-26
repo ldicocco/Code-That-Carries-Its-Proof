@@ -1,0 +1,50 @@
+4000b0:  48 bc 00 40 55 55 55     movabs rsp,0x555555554000
+4000b7:  55 00 00 
+4000ba:  48 c7 c0 07 00 00 00     mov    rax,0x7
+4000c1:  50                       push   rax
+4000c2:  48 c7 c0 02 00 00 00     mov    rax,0x2
+4000c9:  50                       push   rax
+4000ca:  48 c7 c0 01 00 00 00     mov    rax,0x1
+4000d1:  59                       pop    rcx
+4000d2:  48 01 c8                 add    rax,rcx
+4000d5:  59                       pop    rcx
+4000d6:  48 0f af c1              imul   rax,rcx
+4000da:  48 f7 d8                 neg    rax
+4000dd:  48 c7 c2 0a 00 00 00     mov    rdx,0xa
+4000e4:  52                       push   rdx
+4000e5:  48 89 c3                 mov    rbx,rax
+4000e8:  48 85 db                 test   rbx,rbx
+4000eb:  79 03                    jns    0x4000f0
+4000ed:  48 f7 d8                 neg    rax
+4000f0:  48 c7 c2 00 00 00 00     mov    rdx,0x0
+4000f7:  48 c7 c1 0a 00 00 00     mov    rcx,0xa
+4000fe:  48 f7 f1                 div    rcx
+400101:  48 c7 c1 30 00 00 00     mov    rcx,0x30
+400108:  48 01 ca                 add    rdx,rcx
+40010b:  52                       push   rdx
+40010c:  48 85 c0                 test   rax,rax
+40010f:  75 df                    jne    0x4000f0
+400111:  48 85 db                 test   rbx,rbx
+400114:  79 08                    jns    0x40011e
+400116:  48 c7 c2 2d 00 00 00     mov    rdx,0x2d
+40011d:  52                       push   rdx
+40011e:  48 c7 c0 01 00 00 00     mov    rax,0x1
+400125:  48 c7 c7 01 00 00 00     mov    rdi,0x1
+40012c:  48 89 e6                 mov    rsi,rsp
+40012f:  48 c7 c2 01 00 00 00     mov    rdx,0x1
+400136:  0f 05                    syscall
+400138:  48 29 d0                 sub    rax,rdx
+40013b:  48 85 c0                 test   rax,rax
+40013e:  79 10                    jns    0x400150
+400140:  48 c7 c0 e7 00 00 00     mov    rax,0xe7
+400147:  48 c7 c7 01 00 00 00     mov    rdi,0x1
+40014e:  0f 05                    syscall
+400150:  59                       pop    rcx
+400151:  48 b8 00 40 55 55 55     movabs rax,0x555555554000
+400158:  55 00 00 
+40015b:  48 29 e0                 sub    rax,rsp
+40015e:  48 85 c0                 test   rax,rax
+400161:  75 bb                    jne    0x40011e
+400163:  48 c7 c0 e7 00 00 00     mov    rax,0xe7
+40016a:  48 c7 c7 00 00 00 00     mov    rdi,0x0
+400171:  0f 05                    syscall

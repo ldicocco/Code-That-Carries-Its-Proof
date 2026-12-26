@@ -69,6 +69,16 @@ python3 tools/run_examples.py --kind antt antt-message --platform linux/amd64
 Building that image compiles AnTT with an emulated compiler. Expect it to take several
 times as long as the native build.
 
+### Rattle's demo compiler
+
+One listing of Chapter 18 comes from a program in Rattle's repository, a small verified
+compiler that is written in Lean. The harness does not build it, since it needs another
+version of Lean and some minutes. This script does, and compares what it prints with the book:
+
+```sh
+RATTLE=/path/to/rattle code/x86-demo/run.sh
+```
+
 ## The `rattle` image
 
 Rattle's source has no prebuilt compiler to go with it, and the compiler is written in

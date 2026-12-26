@@ -351,7 +351,7 @@ about "all", and measure how much a proof varies.
 > Statements about "all" are the delicate point. The solver has to choose for which terms it uses
 > `forall x. P(f(x))`. It waits for a term of a certain shape, here `f(…)`, and this shape is
 > called a **trigger**. If the trigger is too narrow, the solver does not find the fact that it
-> needs. If it is too wide, one instance produces the next one, for ever.
+> needs. If it is too wide, one instance produces the next one, forever.
 
 ### Is a prover with a kernel immune?
 

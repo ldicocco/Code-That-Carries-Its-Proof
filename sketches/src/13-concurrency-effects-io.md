@@ -7,7 +7,7 @@
 > Rattle `3237c14` (tests `counter`, `cat`, `cancel`). Plan: Section 5.
 
 "Fearless concurrency" is Rust's best known promise, and it is precise: no data races. Two
-threads may still wait for each other for ever. They may still lose an update, if each of
+threads may still wait for each other forever. They may still lose an update, if each of
 them reads, computes and writes under its own short lock. The program is free of races and
 wrong, on one run in a hundred thousand.
 
@@ -54,7 +54,7 @@ Plan:
 - `Relaxed` is stronger here than in C++: Rattle's documentation says that it behaves like
   acquire or release. One paragraph on weak memory and why it is hard.
 
-## No thread waits for ever
+## No thread waits forever
 
 Plan:
 

@@ -42,8 +42,8 @@ Things to know before you rely on a verdict, all from AnTT's own documentation:
 Lean's advantage is its surroundings. Its proofs can be exported and checked again by
 independent programs. AnTT's overview counts 25 of them and calls that "the strongest here". On
 26 December 2026 the *Lean Kernel Arena* listed 34 besides the official one. Of these 29 checked
-all of Mathlib, and nine came with a proof of consistency, according to their authors. Lean has had soundness bugs too, and the same page counts
-eight fixes in two releases of 2026.
+all of Mathlib, and nine came with a proof of consistency, according to their authors. Lean has had soundness bugs too, and the same page
+counts eight fixes in two releases of 2026.
 
 ## Rattle
 
@@ -67,6 +67,10 @@ Three events add to the list:
   every guarantee", and the guarantee ends at MIR instead of the executable.
 - **Axioms** such as excluded middle, which a crate must ask for, and every crate above it too.
 - **Unproved modules**, which `BUILD.bazel` lists.
+
+Below the executable there may be more. On a Mac with Apple silicon Rosetta translates every
+instruction once more, and no proof covers that. Chapter 18 follows the chain from the text to the
+processor, and says of each step whether it is proved or tested.
 
 And some things are never claimed: how long a program takes, how much memory it uses, what
 an observer can learn from its timing, and that it does not run out of stack.

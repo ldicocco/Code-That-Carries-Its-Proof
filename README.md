@@ -67,7 +67,7 @@ explains again what matters here.
 | 15 | [Automation](book/chapters/15-automation.md) | verified |
 | 16 | [One Theorem, Three Ways](sketches/src/16-one-theorem-three-ways.md) | sketch |
 | 17 | [Verifying Rust in Place](sketches/src/17-verifying-rust-in-place.md) | sketch |
-| 18 | [From MIR to Bytes](sketches/src/18-from-mir-to-bytes.md) | sketch |
+| 18 | [From MIR to Bytes](book/chapters/18-from-mir-to-bytes.md) | verified |
 
 **Part V — Specifications, Trust and Agents**
 

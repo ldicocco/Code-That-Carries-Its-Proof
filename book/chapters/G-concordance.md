@@ -26,7 +26,7 @@ where the long version is.
 | 15 Automation | Appendix D | the tactics of Mathlib |
 | 16 One Theorem, Three Ways | 31 | |
 | 17 Verifying Rust in Place | 31, "The landscape" | an overview of the tools |
-| 18 From MIR to Bytes | 9 Type Safety, Proved | what a proof about a language looks like |
+| 18 From MIR to Bytes | 9 Type Safety, Proved | a proof by induction over programs, for a whole small language |
 | 19 What the Proof Does Not Say | 31, "What a proof gives you" | |
 | 20 to 22 | 33 The Verdict | |
 

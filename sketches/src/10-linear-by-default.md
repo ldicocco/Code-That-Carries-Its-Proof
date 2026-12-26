@@ -72,7 +72,7 @@ Plan:
 
 Plan:
 
-- A linear value can sit in a `static` or in an `Rc` cycle for ever. Linear means "not
+- A linear value can sit in a `static` or in an `Rc` cycle forever. Linear means "not
   dropped silently", not "eventually consumed". For "eventually", see totality (Chapter 11)
   and Rattle's own note on it.
 - Panics abort: no unwinding, so no destructor runs on the way out. What that simplifies in

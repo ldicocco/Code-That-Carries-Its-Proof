@@ -1,0 +1,5 @@
+$ compile 1 2 add 7 mul neg > program
+$ wc -c < program
+371
+$ ./program
+-21

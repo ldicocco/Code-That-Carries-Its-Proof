@@ -1,0 +1,17 @@
+digraph G {
+  graph [bgcolor="white", fontname="Helvetica", fontsize=11, pad=0.2, nodesep=0.3, ranksep=0.24, rankdir=TB];
+  node  [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11,
+         color="#475569", fillcolor="#f1f5f9", penwidth=1.2, margin="0.14,0.03", height=0.3, width=2.4];
+  edge  [color="#475569", fontname="Helvetica", fontsize=10, arrowsize=0.7];
+  meant  [label="what somebody wanted"];
+  source [label="source text, with contracts"];
+  mir    [label="MIR, with goals"];
+  bytes  [label="a file of bytes"];
+  model  [label="a process on the model"];
+  real   [label="a process on your machine"];
+  meant -> source [label="  a person reads (Chapter 19)", color="#64748b", fontcolor="#64748b", style=dashed];
+  source -> mir [label="  front end: tested", color="#b91c1c", fontcolor="#b91c1c"];
+  mir -> bytes [label="  back end: writes them", color="#15803d", fontcolor="#15803d"];
+  bytes -> model [label="  runs only as the MIR allows: proved", color="#15803d", fontcolor="#15803d"];
+  model -> real [label="  does the model fit? tested", color="#b91c1c", fontcolor="#b91c1c"];
+}

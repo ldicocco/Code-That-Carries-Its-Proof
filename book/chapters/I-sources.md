@@ -39,8 +39,6 @@ most likely to want:
   <https://arxiv.org/abs/2609.15648>. SymCrypt.
 - Craig Disselkoen and others, *How We Built Cedar: A Verification-Guided Approach*, 2024,
   <https://arxiv.org/abs/2407.01688>.
-- Xavier Leroy, *Formal Verification of a Realistic Compiler*, Communications of the ACM,
-  2009. CompCert.
 
 ## Type theory
 
@@ -83,6 +81,26 @@ most likely to want:
   that vary.
 - `antt/docs/primer-tactics.md` in Rattle's repository. What each of AnTT's tactics does, and in
   which order it tries things.
+
+## Compilers
+
+- John McCarthy and James Painter, *Correctness of a Compiler for Arithmetic Expressions*, in
+  Mathematical Aspects of Computer Science, Proceedings of Symposia in Applied Mathematics 19,
+  1967. The first proof about a compiler.
+- Xuejun Yang, Yang Chen, Eric Eide and John Regehr, *Finding and Understanding Bugs in C
+  Compilers*, PLDI 2011, <https://doi.org/10.1145/1993316.1993532>. The figures at the start of
+  Chapter 18.
+- Xavier Leroy, *Formal Verification of a Realistic Compiler*, Communications of the ACM, 2009,
+  <https://xavierleroy.org/publi/compcert-CACM.pdf>. CompCert.
+- Silvain Rideau and Xavier Leroy, *Validating Register Allocation and Spilling*, CC 2010,
+  <https://xavierleroy.org/publi/validation-regalloc.pdf>. The check in Chapter 18, for real code.
+- Ramana Kumar, Magnus Myreen, Michael Norrish and Scott Owens, *CakeML: A Verified
+  Implementation of ML*, POPL 2014.
+- Thomas Sewell, Magnus Myreen and Gerwin Klein, *Translation Validation for a Verified OS
+  Kernel*, PLDI 2013, <https://doi.org/10.1145/2491956.2462183>. seL4 and gcc.
+- In Rattle's repository: `rattle/compiler/backend/refinement/README.md` for the theorem,
+  `x86-model/README.md` and `x86-model/x86/docs/CLAIM.md` for the model, `x86-model/x86-demo` and
+  `rattle/examples/exprc` for the small compilers.
 
 ## Logic of programs
 

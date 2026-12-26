@@ -422,7 +422,7 @@ fn everything<A>() -> A {
 }
 ```
 
-rustc warns that it recurses for ever and accepts it, and it accepts `panic!()` as a body
+rustc warns that it recurses forever and accepts it, and it accepts `panic!()` as a body
 without a word. So every Rust type, read as a proposition, has "evidence", and the
 correspondence breaks down at the point where it would have to exclude something. What a
 Rust signature promises is that *if* the function returns, it returns a value of this
@@ -435,7 +435,7 @@ should not end, and an allocator may fail.
 Rattle keeps two languages instead, and connects them. Programs may loop and panic, as in
 Rust. What is claimed *about* a program is a type in AnTT, where nothing loops. The claim
 can then include the very properties that Rust's types leave out: `#[total]` on a Rattle
-function says that it neither panics nor runs for ever, and somebody has to prove that.
+function says that it neither panics nor runs forever, and somebody has to prove that.
 
 ![Rust's types promise something about a value if there is one; a contract is a type in a language where every program ends.](../images/ch03-two-languages.svg)
 

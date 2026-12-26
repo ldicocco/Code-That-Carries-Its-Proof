@@ -47,7 +47,7 @@ Plan, one small checked example for each, in the system where it bites most:
 - **Arithmetic of another kind.** `-` stops at zero and division by zero gives zero, in Lean
   and in AnTT. `a - b + b ≡ a` is false, `x / 0 ≡ 0` is true.
 - **Blind.** Equality of models, where the model forgets (Chapter 7).
-- **Not for ever.** `ensures` holds *if* it returns.
+- **Not forever.** `ensures` holds *if* it returns.
 
 ## Testing a statement
 
