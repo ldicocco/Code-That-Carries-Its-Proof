@@ -1,0 +1,8 @@
+-- harness: refused NoProofFound
+-- A goal that is true, and further away than the search looks.
+from Prim.Native.Nat use ℕ, ◌+◌
+
+-- ANCHOR: code
+chain : (P : ℕ → Type 0) → ((n : ℕ) → P (n + 1) → P n) → P 40 → P 0
+chain P h p = search
+-- ANCHOR_END: code

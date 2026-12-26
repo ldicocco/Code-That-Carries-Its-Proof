@@ -1,0 +1,18 @@
+-- harness: refused NoProofFound
+-- Two attempts at the sum of the splitter's shares. The third is in book.Ch15.
+from Prim.Native.Nat use ℕ
+from book.Ch04 use sum, sum_append
+from book.Ch16 use split
+from std.Path use ◌≡◌
+
+-- ANCHOR: first
+first_try : (total guests : ℕ) → sum (split total guests) ≡ total
+unfolding split
+first_try total guests = grind
+-- ANCHOR_END: first
+
+-- ANCHOR: second
+second_try : (total guests : ℕ) → sum (split total guests) ≡ total
+unfolding split
+second_try total guests = grind sum_append
+-- ANCHOR_END: second

@@ -1,0 +1,2 @@
+ch15_refuted.antt:7:17: TacticRefused: in `smaller`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `a` = 0, `b` = 0. It read 1 hypothesis about numbers. A fact that it needs may stand in no hypothesis: hand it over in the list, `omega h`
+  `grind` with the same list may prove it: it also splits on the premise of a hypothesis, opens more records and compares products by their factors

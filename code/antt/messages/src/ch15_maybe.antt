@@ -1,0 +1,8 @@
+-- harness: refused TacticRefused
+-- A goal that is true, and not linear.
+from Prim.Native.Nat use ℕ, ◌*◌, ◌≤◌
+
+-- ANCHOR: code
+more_costs_more : (a b c : ℕ) → a ≤ b → a * c ≤ b * c
+more_costs_more a b c h = omega
+-- ANCHOR_END: code

@@ -72,6 +72,18 @@ most likely to want:
   <https://lawrencecpaulson.github.io/2022/01/05/LCF.html>. The two designs, by the author of
   Isabelle.
 
+## Automation
+
+- Yi Zhou, Jay Bosamiya, Yoshiki Takashima, Jessica Li, Marijn Heule and Bryan Parno, *Mariposa:
+  Measuring SMT Instability in Automated Program Verification*, FMCAD 2023,
+  <https://doi.org/10.34727/2023/isbn.978-3-85448-060-0_26>. The figures in Chapter 15.
+- *Verification Optimization*, in the Dafny documentation,
+  <https://dafny.org/latest/VerificationOptimization/VerificationOptimization>, and the *Verus
+  Tutorial and Reference*, <https://verus-lang.github.io/verus/guide/>. What to do about proofs
+  that vary.
+- `antt/docs/primer-tactics.md` in Rattle's repository. What each of AnTT's tactics does, and in
+  which order it tries things.
+
 ## Logic of programs
 
 - C. A. R. Hoare, *An Axiomatic Basis for Computer Programming*, 1969.

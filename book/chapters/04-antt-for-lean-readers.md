@@ -53,6 +53,7 @@ pub mod Ch05Vect
 pub mod Ch06
 pub mod Ch06Unary
 pub mod Ch14
+pub mod Ch15
 pub mod Ch16
 pub mod AppD
 ```

@@ -1,0 +1,7 @@
+-- harness: nf coffee
+-- The proof that `omega` writes. The constructors are named here so that they print shortly.
+from Prim.Native.Nat use ℕ, zero-le, ◌*◌, ◌+◌, ◌≤◌
+from Prim.Native.Nat.Arith use add, at, clash, fork, le, leaf, mul, num, start
+
+coffee : (x y : ℕ) → 2 * x + 3 * y ≤ 12 → 3 ≤ x → 3 ≤ y → ⊥
+coffee x y budget hx hy = omega

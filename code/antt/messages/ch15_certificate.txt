@@ -1,0 +1,1 @@
+λ x y budget hx hy. clash (fork 2 y (leaf x) (leaf 0)) (le 1 (add (mul (num 2) (at 1)) (mul (num 3) (at 2))) (num 12) budget (le 2 (num 3) (at 1) hx (le 3 (num 3) (at 2) hy start))) (zero-le {n = 0})

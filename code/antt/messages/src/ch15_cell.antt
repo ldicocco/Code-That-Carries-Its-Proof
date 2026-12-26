@@ -1,0 +1,9 @@
+-- harness: nf same_result
+-- The proof that congruence closure writes.
+from Prim.Native.Nat use ℕ
+from std.Path use ◌≡◌
+
+-- ANCHOR: code
+same_result : (f : ℕ → ℕ) (a b : ℕ) → a ≡ b → f a ≡ f b
+same_result f a b h = cc
+-- ANCHOR_END: code

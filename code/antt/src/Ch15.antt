@@ -1,0 +1,55 @@
+-- Chapter 15: automation. What AnTT's tactics prove, and the splitter after a change.
+from Prim.Native.Nat use ℕ, ◌%◌, ◌*◌, ◌+◌, ◌-◌, ◌/◌, ◌<◌, ◌≤◌
+from book.Ch04 use sum, sum_append
+from book.Ch16 use sum_replicate
+use book.Ch16
+from native.List use length, length-append, replicate
+from native.Nat use div-add-mod, mod-lt
+from std.List use List, ◌++◌
+from std.Path use ◌≡◌
+
+-- ANCHOR: coffee
+pub coffee : (x y : ℕ) → 2 * x + 3 * y ≤ 12 → 3 ≤ x → 3 ≤ y → ⊥
+coffee x y budget hx hy = omega
+-- ANCHOR_END: coffee
+
+-- ANCHOR: congruence
+pub same_cell : (f : ℕ → ℕ → ℕ) (a b c d : ℕ) → a ≡ b → c ≡ d → f a d ≡ f b c
+same_cell f a b c d p q = cc
+-- ANCHOR_END: congruence
+
+-- ANCHOR: products
+rounded_down : (total guests : ℕ) → 0 < guests → guests * (total / guests) ≤ total
+rounded_down total guests some = omega
+
+more_costs_more : (a b c : ℕ) → a ≤ b → a * c ≤ b * c
+more_costs_more a b c h = grind
+
+joined : (xs ys : List ℕ) → length (xs ++ ys) ≡ length ys + length xs
+joined xs ys = omega length-append
+-- ANCHOR_END: products
+
+-- ANCHOR: chain
+chain : (P : ℕ → Type 0) → ((n : ℕ) → P (n + 1) → P n) → P 40 → P 0
+chain P h p = search depth 41
+-- ANCHOR_END: chain
+
+-- ANCHOR: third
+third_try : (total guests : ℕ) → sum (Ch16.split total guests) ≡ total
+unfolding Ch16.split
+third_try total guests = grind (sum_append, sum_replicate)
+-- ANCHOR_END: third
+
+-- ANCHOR: split
+split : ℕ → ℕ → List ℕ
+split total guests =
+    replicate (guests - total % guests) (total / guests)
+    ++ replicate (total % guests) (total / guests + 1)
+-- ANCHOR_END: split
+
+-- ANCHOR: robust
+split_sum : (total guests : ℕ) → 0 < guests → sum (split total guests) ≡ total
+unfolding split
+split_sum total guests some =
+  grind (sum_append, sum_replicate, mod-lt total some, div-add-mod total guests)
+-- ANCHOR_END: robust

@@ -1,0 +1,9 @@
+-- harness: refused RewriteUndetermined
+-- An equation that can be used for ever.
+from Prim.Native.Nat use ℕ
+from std.Path use ◌≡◌
+
+-- ANCHOR: code
+settled : (f : ℕ → ℕ) → ((n : ℕ) → f n ≡ f (f n)) → (a : ℕ) → f a ≡ 3
+settled f h a = simp h
+-- ANCHOR_END: code

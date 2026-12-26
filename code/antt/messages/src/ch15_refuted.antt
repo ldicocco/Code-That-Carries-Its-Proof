@@ -1,0 +1,8 @@
+-- harness: refused TacticRefused
+-- A goal that is false.
+from Prim.Native.Nat use ℕ, ◌<◌, ◌≤◌
+
+-- ANCHOR: code
+smaller : (a b : ℕ) → a ≤ b → a < b
+smaller a b h = omega
+-- ANCHOR_END: code

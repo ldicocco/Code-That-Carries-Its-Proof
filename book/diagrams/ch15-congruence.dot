@@ -1,0 +1,13 @@
+digraph G {
+  graph [bgcolor="white", fontname="Helvetica", fontsize=11, pad=0.2, nodesep=0.35, ranksep=0.6, rankdir=LR, compound=true];
+  node  [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11,
+         color="#475569", fillcolor="#f1f5f9", penwidth=1.2, margin="0.14,0.08"];
+  edge  [color="#475569", fontname="Helvetica", fontsize=10, arrowsize=0.7];
+  subgraph cluster_ab { label="given: a ≡ b"; color="#1d4ed8"; style="rounded"; fontsize=10;
+    a [label="a", fillcolor="#dbeafe"]; b [label="b", fillcolor="#dbeafe"]; }
+  subgraph cluster_cd { label="given: c ≡ d"; color="#1d4ed8"; style="rounded"; fontsize=10;
+    c [label="c", fillcolor="#dbeafe"]; d [label="d", fillcolor="#dbeafe"]; }
+  subgraph cluster_f { label="so these two are equal"; color="#15803d"; style="rounded"; fontsize=10;
+    fad [label="f a d", fillcolor="#dcfce7"]; fbc [label="f b c", fillcolor="#dcfce7"]; }
+  a -> fad; d -> fad; b -> fbc; c -> fbc;
+}

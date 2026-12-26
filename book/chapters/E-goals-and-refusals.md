@@ -99,12 +99,24 @@ ch03_never_ends.antt:7:15: NotStructural: in `search`: write the pattern's own v
 ch04_spaces.antt:7:11: Scope: `n+n` is not in scope: it was read as one name; if the `+` in it belongs to the operator in scope, write `n + n` (in `twice`)
 ```
 
+## Is the goal false?
+
+A tactic that prints values has found a way in which everything that it *read* holds and the
+goal fails. Check the values against what you know (Chapter 15):
+
+| The values are | It means | Do this |
+|---|---|---|
+| possible | the goal is false | change the statement, or add a hypothesis |
+| absurd | the tactic lacks a fact | list the lemma that excludes them |
+| not there: "it stopped" | nothing was decided | a smaller step, then a higher limit |
+
 ## Kinds of errors
 
 | Kind | Meaning | First thing to try |
 |---|---|---|
 | `Scope` | a name is unknown | the `use` line that the message prints; spaces |
 | `TypeMismatch` | a term has another type | `unfolding`, or `omega` for arithmetic |
+| `RewriteUndetermined` | an equation could be applied for ever, or in several places | take it off the list of `simp`; use it once with `rw` |
 | `MissingCases` | a clause is missing | paste the one that it prints |
 | `NotStructural` | a recursive call is not on a smaller part | recurse on something that shrinks |
 | `ConstructorOfWrongType` | a pattern does not belong to this type | is the value truncated (`∥ … ∥₁`)? |

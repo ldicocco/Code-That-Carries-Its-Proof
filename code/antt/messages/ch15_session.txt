@@ -1,0 +1,17 @@
+ch15_session.antt:11:26: NoProofFound: in `first_try`: list a lemma about the terms that it did not look into — `grind` found no proof.
+  It did not look into `sum`, `split total guests`, `replicate {0}`, so these may not break the goal: the goal fails, where it asks for `sum (split total guests) ≡ total`, at `sum (split total guests)` = `1`, `guests` = `1`, `guests - total % guests` = `1`, `total` = `0`, `total % guests` = `0`, `guests * (total / guests)` = `0`
+  (to paste this, add: from Prim.Native.Nat use ◌%◌, ◌*◌, ◌-◌, ◌/◌; from native.List use replicate)
+ch15_session.antt:9:1: note: a trial run of this declaration was refused too. (in `first_try`)
+  That run had the line `unfolding split sum native.List.replicate` under its signature.
+  antt tried what this refusal may wait on.
+  That run's refusal: `grind` found no proof.
+  It did not look into `sum (split total guests)`, `split total guests`, `replicate (total % guests) (total / guests + 1)`, so these may not break the goal: …[+410 bytes].
+ch15_session.antt:17:27: NoProofFound: in `second_try`: list a lemma about the terms that it did not look into — `grind` found no proof.
+  It did not look into `sum`, `replicate {0}`, so these may not break the goal: the goal fails, where it asks for `sum (split total guests) ≡ total`, at `sum (split total guests)` = `1`, `guests` = `1`, `guests - total % guests` = `1`, `total` = `0`, `total % guests` = `0`, `sum (replicate (total % guests) (total / guests + 1))` = `1`, `guests * (total / guests)` = `0`,
+    `sum (replicate (guests - total % guests) (total / guests))` = `0`
+  (to paste this, add: from Prim.Native.Nat use ◌%◌, ◌*◌, ◌+◌, ◌-◌, ◌/◌; from native.List use replicate)
+ch15_session.antt:15:1: note: a trial run of this declaration was refused too. (in `second_try`)
+  That run had the line `unfolding split sum native.List.replicate` under its signature.
+  antt tried what this refusal may wait on.
+  That run's refusal: `grind` found no proof.
+  It did not look into `replicate (total % guests) (total / guests + 1)`, `replicate (guests - total % guests) (total / guests)`, so these may not break the goal: …[+541 bytes].

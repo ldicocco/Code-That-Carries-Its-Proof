@@ -9,6 +9,9 @@ Terms as this book uses them, with the chapter that introduces each.
 **AnTT.** The proof assistant in which Rattle's contracts and proofs are written. It is a
 dependent type theory of the cubical kind, with a syntax that follows Agda. (Chapter 4)
 
+**Atom.** A term that a tactic treats as an unknown because it cannot look inside, such as a
+product of two variables for `omega`. (Chapter 15)
+
 **Axiom.** A statement that is taken for granted. Checkers list the axioms on which a
 theorem rests, and you should read that list. (Chapters 1 and 14)
 
@@ -18,6 +21,9 @@ is a certificate. (Chapter 1)
 **Certified.** Said of a result that comes together with evidence of its properties, or of a
 function that returns such a result. (Chapter 5)
 
+**Congruence closure.** A procedure that sorts terms into classes of equals, and merges the
+results of calls whose arguments are in the same classes. (Chapter 15)
+
 **Contract.** The statement attached to a function: what it requires of its caller and what
 it ensures. In Rattle, both are types in AnTT. (Chapter 8)
 
@@ -26,6 +32,9 @@ interval. It makes function extensionality a theorem. (Chapter 6)
 
 **De Bruijn criterion.** The design in which a proof assistant writes complete proofs that a small,
 independent program can check. (Chapter 14)
+
+**Decision procedure.** A program that answers every question of a certain form, with a proof or
+a counterexample. (Chapter 15)
 
 **Definitional equality.** Two terms are definitionally equal if the checker sees that they
 compute to the same thing. No proof is needed. Compare *propositional equality*. (Chapter 6)
@@ -64,6 +73,9 @@ itself. Lean's `Prop` allows this, and AnTT does not. (Chapter 14)
 
 **Induction hypothesis.** The statement for a smaller case, used in the proof for a larger
 one. In AnTT it is a recursive call. (Chapter 3)
+
+**Instability.** The tendency of a proof by search to fail after a change that means nothing,
+such as a new name. (Chapter 15)
 
 **Invariant.** A fact that holds of every value of a type, or before every round of a loop.
 (Chapters 9 and 11)
@@ -131,6 +143,9 @@ panic. (Chapters 3 and 8)
 
 **Transport.** Carrying a value along an equation between types or between the values that a
 type mentions. (Chapter 6)
+
+**Trigger.** The pattern that tells a solver for which terms to use a statement about "all".
+(Chapter 15)
 
 **Truncation.** The type `∥ A ∥₁`, which says that `A` has a value without telling which.
 (Chapter 3)

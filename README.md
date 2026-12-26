@@ -17,9 +17,9 @@ assumes that you have met type theory and Lean before, for example in
 [*Types, Proofs and Ownership*](https://github.com/ldicocco/types-proofs-ownership), and
 explains again what matters here.
 
-> **Work in progress.** The table below tells which chapters are written. The others are sketches: a draft of
-> the opening, a plan of the sections and the open questions. Every appendix has a first
-> version, which grows with the chapters.
+> **Work in progress.** The table below tells which chapters are written. The others are
+> sketches: a draft of the opening, a plan of the sections and the open questions. Every
+> appendix has a first version, which grows with the chapters.
 
 - **Read the whole book:** [`book/Code-That-Carries-Its-Proof.pdf`](book/Code-That-Carries-Its-Proof.pdf)
 - **Read chapter by chapter:** Markdown in [`book/chapters/`](book/chapters/), sketches in [`sketches/src/`](sketches/src/)
@@ -64,7 +64,7 @@ explains again what matters here.
 | | Chapter | Status |
 |---|---|---|
 | 14 | [Two Kernels, Two Theories](book/chapters/14-two-kernels.md) | verified |
-| 15 | [Automation](sketches/src/15-automation.md) | sketch |
+| 15 | [Automation](book/chapters/15-automation.md) | verified |
 | 16 | [One Theorem, Three Ways](sketches/src/16-one-theorem-three-ways.md) | sketch |
 | 17 | [Verifying Rust in Place](sketches/src/17-verifying-rust-in-place.md) | sketch |
 | 18 | [From MIR to Bytes](sketches/src/18-from-mir-to-bytes.md) | sketch |

@@ -264,7 +264,7 @@ class Box:
 NOISE_RE = re.compile(r"admitted \(unchanged|, 0 rejected, 0 with holes")
 # Lines that count declarations or tell what came from the cache. They differ from run to
 # run, so no snapshot has them.
-COUNTS_RE = re.compile(r"^\S+\.antt: (\d+ declaration\(s\) admitted|note: this answer rests on)")
+COUNTS_RE = re.compile(r"^\S+\.antt: (\d+ declaration\(s\) admitted|note: (this answer rests on|proofs are not computed))")
 
 
 # Everything once more from an empty cache, and then by AnTT's second kernel.

@@ -34,8 +34,10 @@ Two differences hold for the whole list.
 | a fact on the way | `let h : A = p in …` | `have h : A := p` |
 | polynomial identities | a solver in `lib/solver` | `ring` (Mathlib) |
 | evaluate a decision | `refl` on a `Dec` | `decide` |
+| machine words, by a SAT solver | | `bv_decide` |
+| what did the search use? | `antt nf FILE NAME` prints the term | `simp?`, `grind?`, `#print` |
 
-The last two rows show gaps. AnTT has no `ring`, and Lean's core has none either: the book's
+The rows for polynomials and decisions show gaps. AnTT has no `ring`, and Lean's core has none either: the book's
 Lean code avoids Mathlib, and multiplies out with `Nat.mul_add` before it calls `omega`.
 
 

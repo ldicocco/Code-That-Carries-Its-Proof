@@ -1,0 +1,1 @@
+ch15_loop.antt:8:17: RewriteUndetermined: in `settled`: `simp`: `h` has rewritten a term to one that contains that same term, and then that copy too, 3 rounds in a row. `simp` stops here by a rule of thumb, without proof that `h` would be applied for ever. Take `h` out of the list; if the proof needs it, apply it by hand
