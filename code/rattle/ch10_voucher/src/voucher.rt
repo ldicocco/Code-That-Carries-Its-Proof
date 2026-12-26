@@ -1,0 +1,45 @@
+//! Chapter 10: a voucher that has to be used exactly once.
+use std::marker::Model;
+
+// ANCHOR: type
+/// Says nothing about `Drop` or `Copy`, so it is linear.
+pub struct Voucher {
+    cents: u32,
+}
+
+impl Model for Voucher {
+    ghost Value = { ℕ };
+    ghost Voucher = { λ cents. cents };
+}
+// ANCHOR_END: type
+
+// ANCHOR: methods
+impl Voucher {
+    #[total]
+    pub fn sell(cents: u32) -> Voucher
+        ensures { result ≡ cents }
+    {
+        Voucher { cents }
+    }
+
+    /// The only way to get rid of a voucher.
+    #[total]
+    pub fn redeem(self, till: &mut u32)
+        requires { till.old + self < 2 ^ 32 }
+        ensures { till.new ≡ till.old + self }
+    {
+        let Voucher { cents } = self;
+        *till += cents;
+    }
+
+    /// Changes one voucher into two.
+    #[total]
+    pub fn split(self, first: u32) -> (Voucher, Voucher)
+        requires { first ≤ self }
+        ensures { (result.0 ≡ first) × (result.0 + result.1 ≡ self) }
+    {
+        let Voucher { cents } = self;
+        (Voucher { cents: first }, Voucher { cents: cents - first })
+    }
+}
+// ANCHOR_END: methods

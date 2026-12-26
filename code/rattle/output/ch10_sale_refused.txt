@@ -1,0 +1,11 @@
+error: a value that can't be dropped is lost here; pass it on, or give its type `Drop` by a derive or a bound
+  --> refused/ch10_sale/src/lib.rt:16:18
+   |
+16 |     sale.cents = soup?;
+   |                  ^^^^^
+note: the value is at refused/ch10_sale/src/lib.rt:15:13
+   |
+15 |     let mut sale = Sale { cents: 0 };
+   |             ^^^^
+
+found 1 error

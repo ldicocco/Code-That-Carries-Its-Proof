@@ -1,0 +1,5 @@
+Verdict: the bytes of ch10_drawer are verified.
+void: 3
+void: 2
+void: 1
+exit status 0

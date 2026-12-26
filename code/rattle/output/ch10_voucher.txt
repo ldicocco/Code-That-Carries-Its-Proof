@@ -1,0 +1,3 @@
+Verdict: the bytes of ch10_voucher are verified.
+5000
+exit status 0

@@ -1,0 +1,3 @@
+Verdict: the bytes of ch10_leak are verified.
+nothing left
+exit status 0

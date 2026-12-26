@@ -1,0 +1,4 @@
+Verdict: the bytes of ch10_sale are verified.
+true 2750
+false 2750
+exit status 0

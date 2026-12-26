@@ -30,6 +30,9 @@ function that returns such a result. (Chapter 5)
 **Congruence closure.** A procedure that sorts terms into classes of equals, and merges the
 results of calls whose arguments are in the same classes. (Chapter 15)
 
+**Contraction, weakening.** The rules of logic by which a hypothesis may be used twice, or not at all.
+An affine type system refuses the first, a linear one both. (Chapter 10)
+
 **Contract.** The statement attached to a function: what it requires of its caller and what
 it ensures. In Rattle, both are types in AnTT. (Chapters 2 and 8)
 
@@ -116,7 +119,8 @@ Everything else may contain mistakes without making a false statement provable. 
 transitive. Rust states laws in the documentation, Rattle and Lean as members that need a proof.
 (Chapter 9)
 
-**Linear.** A value that must be used exactly once. This is Rattle's default. (Chapter 10)
+**Linear.** A value that must be used exactly once. This is Rattle's default. It means "not lost
+silently", and not "always used up in the end". (Chapter 10)
 
 **Measure.** A number that gets smaller with each round of a loop or each recursive call,
 which shows that it ends. Also called a variant. (Chapter 11)

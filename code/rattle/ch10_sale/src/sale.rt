@@ -1,0 +1,45 @@
+//! Chapter 10: a sale that has to be booked or cancelled.
+use std::marker::Model;
+
+// ANCHOR: type
+/// A sale that is not finished yet. It ends in `book` or in `cancel`.
+pub struct Sale {
+    cents: u32,
+}
+
+impl Model for Sale {
+    ghost Value = { ℕ };
+    ghost Sale = { λ cents. cents };
+}
+
+impl Sale {
+    #[total]
+    pub fn begin() -> Sale
+        ensures { result ≡ 0 }
+    {
+        Sale { cents: 0 }
+    }
+
+    #[total]
+    pub fn add(&mut self, price: u32)
+        requires { self.old + price < 2 ^ 32 }
+        ensures { self.new ≡ self.old + price }
+    {
+        self.cents += price;
+    }
+
+    #[total]
+    pub fn book(self, till: &mut u32)
+        requires { till.old + self < 2 ^ 32 }
+        ensures { till.new ≡ till.old + self }
+    {
+        let Sale { cents } = self;
+        *till += cents;
+    }
+
+    #[total]
+    pub fn cancel(self) {
+        let Sale { cents: _ } = self;
+    }
+}
+// ANCHOR_END: type

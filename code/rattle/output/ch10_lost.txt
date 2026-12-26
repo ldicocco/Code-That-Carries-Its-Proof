@@ -1,0 +1,47 @@
+error: a value that can't be dropped is lost here; pass it on, or give its type `Drop` by a derive or a bound
+  --> refused/ch10_lost/src/lib.rt:13:33
+   |
+13 | pub fn forget(voucher: Voucher) {}
+   |                                 ^^
+note: the value is at refused/ch10_lost/src/lib.rt:13:15
+   |
+13 | pub fn forget(voucher: Voucher) {}
+   |               ^^^^^^^
+
+error: a value that can't be dropped is lost here; pass it on, or give its type `Drop` by a derive or a bound
+  --> refused/ch10_lost/src/lib.rt:15:34
+   |
+15 | pub fn silence(voucher: Voucher) {
+   |                                  ^
+note: the value is at refused/ch10_lost/src/lib.rt:15:16
+   |
+15 | pub fn silence(voucher: Voucher) {
+   |                ^^^^^^^
+
+error: this assignment would lose a value that can't be dropped
+  --> refused/ch10_lost/src/lib.rt:20:5
+   |
+20 |     *place = Voucher { cents: 0 };
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error: this value may have been moved
+  --> refused/ch10_lost/src/lib.rt:24:23
+   |
+24 |     (redeem(voucher), redeem(voucher))
+   |                       ^^^^^^^^^^^^^^^
+note: the move is at refused/ch10_lost/src/lib.rt:24:6
+   |
+24 |     (redeem(voucher), redeem(voucher))
+   |      ^^^^^^^^^^^^^^^
+
+error: a value that can't be dropped is lost here; pass it on, or give its type `Drop` by a derive or a bound
+  --> refused/ch10_lost/src/lib.rt:29:17
+   |
+29 |     let table = table?;
+   |                 ^^^^^^
+note: the value is at refused/ch10_lost/src/lib.rt:28:18
+   |
+28 | pub fn redeem_at(voucher: Voucher, table: Option<u8>) -> Option<(u8, u32)> {
+   |                  ^^^^^^^
+
+found 5 errors

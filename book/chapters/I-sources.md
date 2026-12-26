@@ -128,7 +128,6 @@ most likely to want:
 - Robbert Krebbers, Amin Timany and Lars Birkedal, *Interactive Proofs in Higher-Order Concurrent
   Separation Logic*, POPL 2017. The proof mode with named entries.
 - Peter O'Hearn, *Separation Logic*, Communications of the ACM, 2019.
-- Philip Wadler, *Linear Types Can Change the World!*, 1990.
 - Ralf Jung and others, *RustBelt: Securing the Foundations of the Rust Programming
   Language*, POPL 2018, <https://plv.mpi-sws.org/rustbelt/>.
 - The Iris project, <https://iris-project.org/>.
@@ -140,6 +139,15 @@ most likely to want:
   <https://github.com/rust-lang/rust/issues/129561> and
   <https://github.com/notify-rs/notify/issues/636>. Chapter 9.
 - The documentation of `slice::sort` and of `Ord` in the standard library, for the laws in prose.
+
+## Linear types
+
+- Philip Wadler, *Linear Types Can Change the World!*, 1990.
+- RFC 1066, *Safe `mem::forget`*, 2015,
+  <https://rust-lang.github.io/rfcs/1066-safe-mem-forget.html>. Why Rust decided that a leak is safe.
+- *Immobile types and guaranteed destructors*, an accepted goal of the Rust project for 2026 and 2027,
+  <https://goals.rust-lang.org/2026/move-trait.html>. Types that opt out of being moved or forgotten.
+- *The Move Book*, <https://move-book.com/reference/abilities>, for `copy`, `drop` and the hot potato.
 
 ## Tools for Rust
 

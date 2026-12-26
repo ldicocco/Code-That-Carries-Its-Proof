@@ -52,6 +52,13 @@ goal. `output/` has what the compiler printed, written by the harness.
 | `refused/ch09_early` | 9 | a value that is lent while its invariant is broken |
 | `refused/ch09_unlawful` | 9 | an order that is none, and a proof of that |
 | `refused/ch09_priced` | 9 | the generic code without the law |
+| `ch10_voucher` | 10 | a linear type that ends in a pattern, with contracts |
+| `ch10_sale` | 10 | something that was begun and has to be finished |
+| `ch10_drawer` | 10 | a vector of linear values, and an assignment that gives the old one back |
+| `ch10_leak` | 10 | verified, and the voucher is lost: what linearity does not promise |
+| `refused/ch10_lost` | 10 | five ways to lose a voucher or to use it twice |
+| `refused/ch10_sale` | 10 | a `?` that forgets an open sale |
+| `refused/ch10_generic` | 10 | a type parameter without bounds may be neither copied nor dropped |
 | `ch16_split` | 16 | the bill, split in place; its contract uses `Fair` from `code/antt/src/Ch16.antt` |
 | `ch16_bill` | 16 | a program that calls it |
 | `refused/ch16_naive` | 16 | the remainder is lost: the goal `fair` stays open |

@@ -1,0 +1,13 @@
+//! Chapter 10: what a type parameter may do.
+
+// ANCHOR: generic
+pub fn discard<T>(value: T) {}
+
+pub fn double<T>(value: T) -> (T, T) {
+    (value, value)
+}
+
+pub fn first<T, U>(pair: (T, U)) -> T {
+    pair.0
+}
+// ANCHOR_END: generic

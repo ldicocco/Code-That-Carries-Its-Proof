@@ -1,0 +1,19 @@
+//! Chapter 10: a sale that a `?` forgets.
+pub struct Sale {
+    cents: u32,
+}
+
+#[total]
+pub fn book(sale: Sale, till: &mut u32) -> Option<()> {
+    let Sale { cents } = sale;
+    *till = till.checked_add(cents)?;
+    Some(())
+}
+
+// ANCHOR: serve
+pub fn serve(till: &mut u32, soup: Option<u32>) -> Option<()> {
+    let mut sale = Sale { cents: 0 };
+    sale.cents = soup?;
+    book(sale, till)
+}
+// ANCHOR_END: serve

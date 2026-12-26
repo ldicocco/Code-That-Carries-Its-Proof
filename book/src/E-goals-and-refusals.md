@@ -6,8 +6,8 @@ context. This appendix shows how they are built, so that you find the one line t
 matters. All AnTT messages here are captured from the files in `code/antt/messages`.
 
 > [!NOTE]
-> **Draft.** The section on Rattle has captured goals from the crates of Chapters 2, 7 to 9 and 16. Those
-> about unsafe code and about what a call may do will follow with Chapters 10, 11 and 13.
+> **Draft.** The section on Rattle has captured goals from the crates of Chapters 2, 7 to 10 and 16. Those
+> about unsafe code and about what a call may do will follow with Chapters 11 and 13.
 
 ## The parts of a goal
 
@@ -183,6 +183,8 @@ Some refusals come from the front end, before there are any goals:
 |---|---|
 | "this kind of clause can't read a parameter's `new`" | a `requires` speaks about the value after the call |
 | "this impl owes `Ord`'s `total: …`; export …" | a law of the trait has no proof; the message says under which name the compiler looks for it |
+| "a value that can't be dropped is lost here" | a linear value is still there at this `?`, `return` or end of a scope; the note says where it came from (Chapter 10) |
+| "this assignment would lose a value …" | the old value of a linear type is overwritten; use `mem::replace` |
 | "`.cents` projects from a record, but this has type …" | a clause, or a derived impl, names a field of a type whose model has no such field |
 
 Three causes account for most of the goals that stay open:

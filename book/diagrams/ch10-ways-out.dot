@@ -1,0 +1,14 @@
+digraph G {
+  graph [bgcolor="white", fontname="Helvetica", fontsize=11, pad=0.2, nodesep=0.35, ranksep=0.55, rankdir=LR];
+  node  [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11,
+         color="#475569", fillcolor="#f1f5f9", penwidth=1.2, margin="0.14,0.07"];
+  edge  [color="#475569", fontname="Helvetica", fontsize=10, arrowsize=0.7];
+  a [label="begin"];
+  b [label="a sale is open", fillcolor="#fef3c7", color="#b45309"];
+  c [label="book", fillcolor="#dcfce7", color="#15803d"];
+  d [label="cancel", fillcolor="#dcfce7", color="#15803d"];
+  e [label="end of the scope,\nreturn, ?", style="rounded,filled,dashed", fillcolor="#fee2e2", color="#b91c1c"];
+  a -> b; b -> b [label="add"];
+  b -> c; b -> d;
+  b -> e [style=dashed, color="#b91c1c", label="refused"];
+}

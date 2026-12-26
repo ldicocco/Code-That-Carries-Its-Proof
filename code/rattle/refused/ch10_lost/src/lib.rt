@@ -1,0 +1,32 @@
+//! Chapter 10: five ways to lose a voucher, or to use it twice.
+pub struct Voucher {
+    cents: u32,
+}
+
+#[total]
+pub fn redeem(voucher: Voucher) -> u32 {
+    let Voucher { cents } = voucher;
+    cents
+}
+
+// ANCHOR: ways
+pub fn forget(voucher: Voucher) {}
+
+pub fn silence(voucher: Voucher) {
+    let _ = voucher;
+}
+
+pub fn overwrite(place: &mut Voucher) {
+    *place = Voucher { cents: 0 };
+}
+
+pub fn redeem_twice(voucher: Voucher) -> (u32, u32) {
+    (redeem(voucher), redeem(voucher))
+}
+
+/// The table may be unknown.
+pub fn redeem_at(voucher: Voucher, table: Option<u8>) -> Option<(u8, u32)> {
+    let table = table?;
+    Some((table, redeem(voucher)))
+}
+// ANCHOR_END: ways

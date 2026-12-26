@@ -1,0 +1,5 @@
+redeemed: 5000
+nobody booked 650 cents, so they are gone
+in the till: 2750
+panic: this value must be used
+noticed: true

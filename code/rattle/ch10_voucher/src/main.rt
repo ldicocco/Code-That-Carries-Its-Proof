@@ -1,0 +1,25 @@
+//! Chapter 10: selling and redeeming a voucher.
+mod voucher;
+
+use voucher::Voucher;
+
+// ANCHOR: evening
+/// Two guests share a voucher. The till gets all of it.
+#[total]
+pub fn evening(cents: u32, first: u32) -> u32
+    requires { first ≤ cents }
+    ensures { result ≡ cents }
+{
+    let mut till = 0;
+    let voucher = Voucher::sell(cents);
+    let (mine, yours) = voucher.split(first);
+    mine.redeem(&mut till);
+    yours.redeem(&mut till);
+    till
+}
+// ANCHOR_END: evening
+
+#[unconfined]
+fn main() {
+    println!("{}", evening(5000, 1850));
+}

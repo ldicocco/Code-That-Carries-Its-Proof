@@ -6,7 +6,7 @@ Rattle's guide and reference at the book's pin. Chapters 2 and 7 to 13 explain t
 
 > [!NOTE]
 > **Draft.** The tables follow Rattle's documentation. Those about crates, contracts and operators have
-> been tried in Chapters 2, 7 to 9 and 16. The others wait for Chapters 10, 11 and 13.
+> been tried in Chapters 2, 7 to 10 and 16. The others wait for Chapters 11 and 13.
 
 ## Two dialects
 
@@ -150,11 +150,19 @@ operator each (Chapter 8):
 | a value goes out of scope | it is dropped | an error, unless its type is `Drop` or `Copy` |
 | a type parameter `T` | may be dropped | linear, unless you write `T: Drop` |
 | the usual behavior for a type | by default | `#[derive(Drop)]` |
+| the end of a value without `Drop` | | a pattern that names every field: `let Sale { cents } = sale;` |
+| an early `return`, `?`, `break` | drops what is still there | an error if something linear is still there |
+| `*place = new` | drops the old value | an error for a linear one: `mem::replace` gives it back |
+| a `Vec` of linear values | | `destroy_empty()`, which requires that it is empty |
+| `for` over linear values | | `while let Some(x) = v.pop()`, since a `for` drops its iterator |
 | a panic | unwinds, and runs destructors | ends the process, runs nothing |
 | `mem::forget` | safe | `unsafe`, as `mem::forget_linear` |
 | generics | always specialized | may be compiled once, with sizes passed at run time |
 | `str`, `[T]`, `dyn Trait` | types without a size | not types; `&[T]`, `Box<dyn T>` are library structs |
 | `T: Trait` in two ways | newtype | a named impl, `impl Ord for P as ByX` |
+
+Safe code can still leave a linear value in a `Slot`, a static or a cycle of `Rc`s. Chapter 10 has the
+rules with examples.
 
 ## Unsafe code
 

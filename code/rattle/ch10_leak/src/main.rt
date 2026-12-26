@@ -1,0 +1,21 @@
+//! Chapter 10: verified, and the voucher is gone.
+use std::slot::{self, Slot};
+
+pub struct Voucher {
+    pub cents: u32,
+}
+
+// ANCHOR: leak
+/// Takes a voucher and does nothing with it.
+#[total]
+pub fn lose(voucher: Voucher) {
+    let mut slots: [Slot<Voucher>; 1] = slot::empty_array();
+    slots[0].put(voucher);
+}
+// ANCHOR_END: leak
+
+#[unconfined]
+fn main() {
+    lose(Voucher { cents: 5000 });
+    println!("nothing left");
+}

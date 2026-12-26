@@ -1,0 +1,31 @@
+//! Chapter 10: no way out of a sale but its end.
+mod sale;
+
+use sale::Sale;
+
+// ANCHOR: serve
+/// A dish without a price cancels the sale.
+#[total]
+pub fn serve(till: &mut u32, soup: Option<u16>, fish: Option<u16>) -> bool
+    requires { till.old < 2 ^ 31 }
+    ensures { till.new < till.old + 2 ^ 17 }
+    ensures { result ≡ false → till.new ≡ till.old }
+{
+    let mut sale = Sale::begin();
+    let (Some(soup), Some(fish)) = (soup, fish) else {
+        sale.cancel();
+        return false;
+    };
+    sale.add(u32::from(soup));
+    sale.add(u32::from(fish));
+    sale.book(till);
+    true
+}
+// ANCHOR_END: serve
+
+#[unconfined]
+fn main() {
+    let mut till = 0;
+    println!("{} {till}", serve(&mut till, Some(650), Some(2100)));
+    println!("{} {till}", serve(&mut till, Some(650), None));
+}

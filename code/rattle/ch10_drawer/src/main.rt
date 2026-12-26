@@ -1,0 +1,45 @@
+//! Chapter 10: a drawer full of things that may not be lost.
+
+// ANCHOR: type
+pub struct Voucher {
+    pub number: u16,
+}
+
+#[total]
+fn void(voucher: Voucher) -> u16 {
+    let Voucher { number } = voucher;
+    number
+}
+// ANCHOR_END: type
+
+// ANCHOR: empty
+/// Voids all vouchers. An empty drawer may go.
+#[unconfined]
+pub fn clear(mut drawer: Vec<Voucher>) {
+    while let Some(voucher) = drawer.pop() {
+        println!("void: {}", void(voucher));
+    }
+    drawer.destroy_empty();
+}
+// ANCHOR_END: empty
+
+// ANCHOR: exchange
+/// The new voucher goes into the frame, and the old one comes back.
+#[total]
+pub fn exchange(frame: &mut Voucher, new: Voucher) -> Voucher
+    ensures { (frame.new ≡ new) × (result ≡ frame.old) }
+{
+    std::mem::replace(frame, new)
+}
+// ANCHOR_END: exchange
+
+#[unconfined]
+fn main() {
+    let mut frame = Voucher { number: 1 };
+    let old = exchange(&mut frame, Voucher { number: 2 });
+    let mut drawer = Vec::new();
+    drawer.push(old);
+    drawer.push(frame);
+    drawer.push(Voucher { number: 3 });
+    clear(drawer);
+}
