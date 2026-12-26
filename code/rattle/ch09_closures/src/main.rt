@@ -1,0 +1,39 @@
+//! Chapter 9: contracts that travel through a higher-order function.
+
+// ANCHOR: checkout
+#[total]
+pub fn checkout<F: FnOnce(u32) -> u32>(bill: u32, rule: F) -> u32
+    requires { F-FnOnce.pre rule bill }
+    ensures { F-FnOnce.post rule bill result }
+{
+    rule(bill)
+}
+// ANCHOR_END: checkout
+
+// ANCHOR: callers
+#[total]
+pub fn with_voucher(bill: u32, voucher: u32) -> u32
+    requires { voucher ≤ bill }
+    ensures { result + voucher ≡ bill }
+{
+    checkout(bill, |cents: u32| -> u32
+        requires { voucher.now ≤ cents }
+        ensures { result + voucher.now ≡ cents }
+    { cents - voucher })
+}
+
+#[total]
+pub fn at_half_price(bill: u32) -> u32
+    ensures { result ≤ bill }
+{
+    checkout(bill, |cents: u32| -> u32
+        ensures { result ≡ cents / 2 }
+    { cents / 2 })
+}
+// ANCHOR_END: callers
+
+#[unconfined]
+fn main() {
+    println!("{}", with_voucher(2450, 1000));
+    println!("{}", at_half_price(2450));
+}

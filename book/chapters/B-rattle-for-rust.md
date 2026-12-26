@@ -6,7 +6,7 @@ Rattle's guide and reference at the book's pin. Chapters 2 and 7 to 13 explain t
 
 > [!NOTE]
 > **Draft.** The tables follow Rattle's documentation. Those about crates, contracts and operators have
-> been tried in Chapters 2, 7, 8 and 16. The others wait for Chapters 9 to 11 and 13.
+> been tried in Chapters 2, 7 to 9 and 16. The others wait for Chapters 10, 11 and 13.
 
 ## Two dialects
 
@@ -141,6 +141,19 @@ pub trait Till {
         ensures { result ≡ amount self.now };
 }
 ```
+
+Ghosts can stand in five places (Chapter 9):
+
+| Where | How to write it | Who gives it |
+|---|---|---|
+| a field, the type's invariant | `ghost adds_up: { total ≡ sum lines },` | whoever builds or changes the value |
+| a snapshot in a field | `issued: Seen<u32>`, in clauses `issued.1` | `Seen::of(&x)` |
+| a parameter | `ghost each: { ℕ }` before the clauses | the caller, in `proofs/Invariants.antt`: `f-ghosts = λ _. record { each = … }` |
+| a member of a trait | `ghost cents: { Self → ℕ };` | the `impl`: `ghost cents = { … };`, or `specs/Impls.antt` |
+| a law of a trait | `ghost modest: { (x : Self) → … };` | `proofs/Impls.antt`, as `impl-TRAIT-for-TYPE-modest` |
+
+A closure's clauses stand after its result type, and its body is then a block. What a function requires
+and ensures of a closure `F` is `F-FnOnce.pre f x` and `F-FnOnce.post f x result`.
 
 In `ensures`, the return value is `result`. The prefix `specs.` leads to the crate's
 definitions, `types.` to what the compiler generates for your types and constants.

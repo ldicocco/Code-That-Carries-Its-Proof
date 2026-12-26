@@ -1,0 +1,11 @@
+-- The law that `Priced` asks of `Dish`.
+from Prim.Native.Nat use ◌≤◌
+from Rattle.ch09_priced.types use Cake, Dish, Fish, Soup
+
+-- ANCHOR: modest
+pub impl-Priced-for-Dish-modest :
+    (x : Dish) → elim x [ Soup ↦ 650 | Fish ↦ 2100 | Cake ↦ 480 ] ≤ 100000
+impl-Priced-for-Dish-modest Soup = omega
+impl-Priced-for-Dish-modest Fish = omega
+impl-Priced-for-Dish-modest Cake = omega
+-- ANCHOR_END: modest

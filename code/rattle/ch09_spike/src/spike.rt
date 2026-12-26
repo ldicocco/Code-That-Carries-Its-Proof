@@ -1,0 +1,57 @@
+//! Chapter 9: a stack in an array, seen as a list.
+use std::marker::Model;
+
+// ANCHOR: type
+#[derive(Drop)]
+pub struct Spike {
+    slips: [u16; 8],
+    len: usize,
+    ghost fits: { len ≤ 8 },
+}
+
+impl Model for Spike {
+    ghost Value = { List ℕ };
+    ghost Spike = { λ slips len. take len slips };
+}
+// ANCHOR_END: type
+
+// ANCHOR: methods
+impl Spike {
+    #[total]
+    pub fn new() -> Spike
+        ensures { result ≡ [] }
+    {
+        Spike { slips: [0; 8], len: 0 }
+    }
+
+    #[total]
+    pub fn push(&mut self, table: u16)
+        requires { length self.old < 8 }
+        ensures { self.new ≡ self.old ++ [ table ] }
+    {
+        self.slips[self.len] = table;
+        self.len += 1;
+    }
+
+    #[total]
+    pub fn pop(&mut self) -> u16
+        requires { 0 < length self.old }
+        ensures { self.old ≡ self.new ++ [ result ] }
+    {
+        self.len -= 1;
+        self.slips[self.len]
+    }
+}
+// ANCHOR_END: methods
+
+// ANCHOR: same
+/// Puts a slip on the spike and takes it off again.
+#[total]
+pub fn test_the_spike(spike: &mut Spike)
+    requires { length spike.old < 8 }
+    ensures { spike.new ≡ spike.old }
+{
+    spike.push(13);
+    spike.pop();
+}
+// ANCHOR_END: same

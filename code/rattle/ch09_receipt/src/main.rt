@@ -1,0 +1,23 @@
+//! Chapter 9: a receipt whose total is always the sum of its lines.
+mod receipt;
+
+use receipt::Receipt;
+
+// ANCHOR: main
+#[total]
+fn dinner() -> u32
+    ensures { result ≡ 1730 }
+{
+    let mut receipt = Receipt::new();
+    receipt.add(1250);
+    receipt.add(480);
+    receipt.add(350);
+    receipt.cancel_last();
+    receipt.total()
+}
+// ANCHOR_END: main
+
+#[unconfined]
+fn main() {
+    println!("{}", dinner());
+}

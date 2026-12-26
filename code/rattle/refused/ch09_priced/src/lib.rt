@@ -1,0 +1,20 @@
+//! Chapter 9: a trait that says too little.
+
+// ANCHOR: trait
+pub trait Priced {
+    /// What it costs, in cents.
+    ghost cents: { Self → ℕ };
+
+    fn price(&self) -> u32
+        ensures { result ≡ cents self.now };
+}
+// ANCHOR_END: trait
+
+// ANCHOR: generic
+#[total]
+pub fn price_of_two<A: Priced, B: Priced>(a: &A, b: &B) -> u32
+    ensures { result ≡ A-Priced.cents a.now + B-Priced.cents b.now }
+{
+    a.price() + b.price()
+}
+// ANCHOR_END: generic

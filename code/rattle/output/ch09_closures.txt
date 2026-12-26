@@ -1,0 +1,4 @@
+Verdict: the bytes of ch09_closures are verified.
+1450
+1225
+exit status 0

@@ -1,0 +1,26 @@
+//! Chapter 9: changes that forget the other half.
+ghost { from book.Ch04 use sum };
+
+#[derive(Drop)]
+pub struct Receipt {
+    lines: Vec<u32>,
+    total: u32,
+    ghost adds_up: { total ≡ sum lines },
+}
+
+#[total]
+fn print(receipt: &Receipt) -> usize {
+    receipt.lines.len()
+}
+
+// ANCHOR: half
+#[total]
+pub fn add(receipt: &mut Receipt, price: u32) {
+    receipt.lines.push(price);
+}
+
+#[total]
+pub fn give_away(receipt: &mut Receipt) {
+    receipt.total = 0;
+}
+// ANCHOR_END: half

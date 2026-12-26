@@ -1,0 +1,4 @@
+Verdict: the bytes of ch09_priced are verified.
+2750
+480
+exit status 0

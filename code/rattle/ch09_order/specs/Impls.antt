@@ -1,0 +1,14 @@
+-- The functions that the comparisons of `Booking` compute.
+use Rattle.core.specs.Traits.Cmp as cmp
+from Rattle.ch09_order.types use Booking
+from std.Bool use Bool
+from std.Option use Option, some
+
+abbrev pub impl-Ord-for-Booking-cmp : Booking → Booking → cmp.Ordering
+impl-Ord-for-Booking-cmp x y = cmp.nat_cmp x.minute y.minute
+
+abbrev pub impl-PartialEq-for-Booking-eq : Booking → Booking → Bool
+impl-PartialEq-for-Booking-eq x y = cmp.is_eq (impl-Ord-for-Booking-cmp x y)
+
+abbrev pub impl-PartialOrd-for-Booking-partial_cmp : Booking → Booking → Option cmp.Ordering
+impl-PartialOrd-for-Booking-partial_cmp x y = some (impl-Ord-for-Booking-cmp x y)

@@ -39,6 +39,9 @@ and nobody has checked them. (Chapters 1 and 2)
 **Cubical type theory.** A type theory in which an equation is a path, a function from an
 interval. It makes function extensionality a theorem. (Chapter 6)
 
+**Data refinement.** Replacing an abstract type by a representation: an abstraction function, an invariant,
+and a proof for each operation. (Chapter 9)
+
 **De Bruijn criterion.** The design in which a proof assistant writes complete proofs that a small,
 independent program can check. (Chapter 14)
 
@@ -78,7 +81,7 @@ in the presence of any other memory. (Chapter 12)
 propositions, so it decides what a theorem is about, and it is trusted. (Chapters 2 and 18)
 
 **Ghost.** Something that exists only in proofs and not when the program runs: a ghost field,
-a ghost argument. (Chapter 9)
+a ghost parameter, a ghost member of a trait. (Chapter 9)
 
 **Goal.** A statement that remains to be proved, together with what is known. (Chapters 2 and 4)
 
@@ -108,6 +111,10 @@ such as a new name. (Chapter 15)
 
 **Kernel.** The small part of a proof assistant that decides whether a term has a type.
 Everything else may contain mistakes without making a false statement provable. (Chapter 14)
+
+**Law.** A proposition that every implementation of a trait has to satisfy, such as that an order is
+transitive. Rust states laws in the documentation, Rattle and Lean as members that need a proof.
+(Chapter 9)
 
 **Linear.** A value that must be used exactly once. This is Rattle's default. (Chapter 10)
 
@@ -182,6 +189,9 @@ write. (Chapter 12)
 
 **SMT solver.** An automatic prover for formulas with arithmetic, equality and arrays. Verus
 and Creusot use one. (Chapter 17)
+
+**Snapshot.** A ghost copy of a value at one moment, so that a later statement can mention it. In Rattle
+`Seen<T>`. (Chapter 9)
 
 **Stuck.** Said of a computation that cannot go on because it waits for the value of a variable.
 (Chapter 6)

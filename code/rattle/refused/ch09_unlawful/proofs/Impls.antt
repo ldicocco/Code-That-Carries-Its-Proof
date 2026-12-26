@@ -1,0 +1,26 @@
+-- The laws of the comparisons of `Wine`. Four are missing, and there is no proof of them.
+use Rattle.core.specs.Traits.Cmp as cmp
+from Prim.Native.Nat use ℕ
+from Rattle.ch09_unlawful.crate.impls use
+    impl-Ord-for-Wine-cmp, impl-PartialEq-for-Wine-eq, impl-PartialOrd-for-Wine-partial_cmp
+from Rattle.ch09_unlawful.types use Wine
+from std.Option use Option, none, some
+from std.Path use refl, ◌≡◌
+
+pub impl-Ord-for-Wine-matches_partial_cmp :
+    (x y : Wine)
+    → impl-PartialOrd-for-Wine-partial_cmp x y ≡ some (impl-Ord-for-Wine-cmp x y)
+impl-Ord-for-Wine-matches_partial_cmp _ _ = refl
+
+pub impl-Ord-for-Wine-matches_eq :
+    (x y : Wine)
+    → impl-PartialEq-for-Wine-eq x y ≡ cmp.is_eq (impl-Ord-for-Wine-cmp x y)
+impl-Ord-for-Wine-matches_eq _ _ = refl
+
+-- ANCHOR: broken
+-- The third law of an order, applied to 30, nothing and 10.
+not_an_order : cmp.IsTotalOrder impl-Ord-for-Wine-cmp → ⊥
+not_an_order laws =
+    let wine : Option ℕ → Wine = λ price. record { price = price } in
+    absurd (grind (laws.congr (wine (some 30)) (wine none) (wine (some 10)) refl))
+-- ANCHOR_END: broken

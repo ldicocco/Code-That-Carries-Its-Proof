@@ -1,0 +1,4 @@
+Verdict: the bytes of ch09_spike are verified.
+4
+9 17
+exit status 0

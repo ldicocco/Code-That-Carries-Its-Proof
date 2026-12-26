@@ -1,0 +1,19 @@
+-- The functions that the comparisons of `Wine` compute.
+use Rattle.core.specs.Traits.Cmp as cmp
+from Prim.Native.Nat use ℕ
+from Rattle.ch09_unlawful.types use Wine
+from std.Bool use Bool
+from std.Option use Option, none, some
+
+abbrev pub by_price : Option ℕ → Option ℕ → cmp.Ordering
+by_price (some a) (some b) = cmp.nat_cmp a b
+by_price _ _ = cmp.Equal
+
+abbrev pub impl-Ord-for-Wine-cmp : Wine → Wine → cmp.Ordering
+impl-Ord-for-Wine-cmp x y = by_price x.price y.price
+
+abbrev pub impl-PartialEq-for-Wine-eq : Wine → Wine → Bool
+impl-PartialEq-for-Wine-eq x y = cmp.is_eq (impl-Ord-for-Wine-cmp x y)
+
+abbrev pub impl-PartialOrd-for-Wine-partial_cmp : Wine → Wine → Option cmp.Ordering
+impl-PartialOrd-for-Wine-partial_cmp x y = some (impl-Ord-for-Wine-cmp x y)

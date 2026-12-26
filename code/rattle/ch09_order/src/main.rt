@@ -1,0 +1,58 @@
+//! Chapter 9: an order by hand, and its laws.
+use std::cmp::Ordering;
+
+// ANCHOR: type
+/// A table that is taken. Two of them are equal if they begin at the same time.
+#[derive(Clone, Copy)]
+pub struct Booking {
+    pub minute: u16,
+    pub table: u8,
+}
+
+impl PartialEq for Booking {
+    #[total]
+    fn eq(&self, other: &Self) -> bool {
+        self.minute == other.minute
+    }
+}
+
+impl Eq for Booking {}
+
+impl PartialOrd for Booking {
+    #[total]
+    fn partial_cmp(&self, other: &Self) -> Option<Ordering> {
+        Some(self.cmp(other))
+    }
+}
+
+impl Ord for Booking {
+    #[total]
+    fn cmp(&self, other: &Self) -> Ordering {
+        self.minute.cmp(&other.minute)
+    }
+}
+// ANCHOR_END: type
+
+// ANCHOR: later
+#[total]
+pub fn later(a: Booking, b: Booking) -> Booking
+    ensures { a.minute ≤ result.minute × b.minute ≤ result.minute }
+{
+    if a < b { b } else { a }
+}
+// ANCHOR_END: later
+
+#[unconfined]
+fn main() {
+    let mut evening = vec![
+        Booking { minute: 1230, table: 4 },
+        Booking { minute: 1140, table: 2 },
+        Booking { minute: 1230, table: 1 },
+        Booking { minute: 1080, table: 7 },
+    ];
+    evening.sort();
+    println!("last: table {}", later(evening[0], evening[3]).table);
+    for booking in &evening {
+        println!("{:02}:{:02} table {}", booking.minute / 60, booking.minute % 60, booking.table);
+    }
+}

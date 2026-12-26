@@ -1,0 +1,5 @@
+Verdict: the bytes of ch09_ghosts are verified.
+to pay: 0, left on the voucher: 2550
+to pay: 0, left on the voucher: 100
+size of a voucher: 4
+exit status 0

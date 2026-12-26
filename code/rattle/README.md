@@ -42,6 +42,16 @@ goal. `output/` has what the compiler printed, written by the harness.
 | `refused/ch08_silent` | 8 | the caller again, and a contract that says too little |
 | `refused/ch08_forever` | 8 | the same functions with `#[total]` |
 | `refused/ch08_drafts` | 8 | the wrong bodies against the last contract |
+| `ch09_receipt` | 9 | an invariant that connects two fields, kept over two statements |
+| `ch09_spike` | 9 | a stack in an array: invariant and model together |
+| `ch09_ghosts` | 9 | a snapshot in a field, and a ghost parameter |
+| `ch09_order` | 9 | an order by hand, with its laws in `proofs/Impls.antt` |
+| `ch09_priced` | 9 | a trait with a specification and a law, and generic code that uses them |
+| `ch09_closures` | 9 | the contract of a closure, passed on by a higher-order function |
+| `refused/ch09_half` | 9 | two changes that forget the other field |
+| `refused/ch09_early` | 9 | a value that is lent while its invariant is broken |
+| `refused/ch09_unlawful` | 9 | an order that is none, and a proof of that |
+| `refused/ch09_priced` | 9 | the generic code without the law |
 | `ch16_split` | 16 | the bill, split in place; its contract uses `Fair` from `code/antt/src/Ch16.antt` |
 | `ch16_bill` | 16 | a program that calls it |
 | `refused/ch16_naive` | 16 | the remainder is lost: the goal `fair` stays open |

@@ -1,0 +1,6 @@
+load("@rattle//bazel:rules.bzl", "rattle_binary")
+
+rattle_binary(
+    name = "ch09_spike",
+    deps = ["@rattle//library/std"],
+)

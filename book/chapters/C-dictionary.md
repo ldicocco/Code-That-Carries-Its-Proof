@@ -106,8 +106,19 @@ How the verifiers of Chapter 17 and Rattle write the same things about a paramet
 | the mathematical model | `x` itself, by its type's `Model` | `x@`, by `View` | `x@`, by `View` | `x.val` |
 | equality of | models | values, or models with `@` | values, or models with `@` | values |
 | a loop | in `proofs/Invariants.antt` | `invariant`, `decreases` | `#[invariant]`, `#[variant]` | `loop.spec_decr_nat` |
+| a type's invariant | a `ghost` field | a function marked as the type's invariant | `impl Invariant` | a hypothesis, or a structure |
 | a lemma | a term in AnTT | `proof fn` | `#[logic] fn` | `theorem` |
 | an old state, for the proof | a ghost | `let ghost` | `snapshot!` | not needed |
+
+## Orders and their laws
+
+| | AnTT, in Rattle's `core` | Lean 4 | Rust |
+|---|---|---|---|
+| the result of a comparison | `Less`, `Equal`, `Greater` | `.lt`, `.eq`, `.gt` | `Less`, `Equal`, `Greater` |
+| the comparison | `cmp` in `Ord-Members` | `compare`, in `Ord` | `cmp`, in `Ord` |
+| its laws | `cmp.IsTotalOrder` | `Std.TransOrd`, `Std.LawfulEqOrd` | text in the documentation of `Ord` |
+| laws for a key | `laws.total_on` | `compareOn` and its instances | |
+| one key and then another | `cmp.and_then`, `laws.then_total` | `compareLex` | `Ordering::then` |
 
 ## Separation logic
 

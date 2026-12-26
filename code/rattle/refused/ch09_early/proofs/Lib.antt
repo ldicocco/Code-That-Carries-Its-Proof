@@ -1,0 +1,17 @@
+from RattleGenerated.Prelude use ThisTarget
+mod proofs ⦃this_target : ThisTarget⦄ where
+from book.Ch04 use sum, sum_append
+from Prim.Native.Nat use ℕ
+from Rattle.core.specs.Lemmas.Auto use with_elements
+from std.List use [], ◌∷◌
+from std.Path use refl, ◌≡◌
+
+pub sum_nil : sum [] ≡ 0
+unfolding sum
+sum_nil = refl
+
+pub sum_one : (price : ℕ) → sum [ price ] ≡ price
+unfolding sum
+sum_one price = omega
+
+pub ruleset default_tactic = (with_elements, sum_append, sum_nil, sum_one)

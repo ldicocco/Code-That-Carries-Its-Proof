@@ -1,0 +1,37 @@
+-- The laws of the comparisons of `Booking`.
+use Rattle.core.specs.Traits.Cmp as cmp
+use Rattle.core.specs.Lemmas.Traits.Cmp as laws
+use Rattle.core.specs.Lemmas.Traits.PartialCmp as partial_laws
+from Rattle.ch09_order.crate.impls use
+    impl-Ord-for-Booking-cmp, impl-PartialEq-for-Booking-eq, impl-PartialOrd-for-Booking-partial_cmp
+from Rattle.ch09_order.types use Booking
+from std.Option use some
+from std.Path use refl, ◌≡◌
+
+-- ANCHOR: total
+pub impl-Ord-for-Booking-total : cmp.IsTotalOrder impl-Ord-for-Booking-cmp
+impl-Ord-for-Booking-total = laws.total_on (λ booking. booking.minute) laws.nat_total
+-- ANCHOR_END: total
+
+-- ANCHOR: rest
+pub impl-Ord-for-Booking-matches_partial_cmp :
+    (x y : Booking)
+    → impl-PartialOrd-for-Booking-partial_cmp x y ≡ some (impl-Ord-for-Booking-cmp x y)
+impl-Ord-for-Booking-matches_partial_cmp _ _ = refl
+
+pub impl-Ord-for-Booking-matches_eq :
+    (x y : Booking)
+    → impl-PartialEq-for-Booking-eq x y ≡ cmp.is_eq (impl-Ord-for-Booking-cmp x y)
+impl-Ord-for-Booking-matches_eq _ _ = refl
+
+pub impl-PartialEq-for-Booking-laws :
+    cmp.IsPartialEquivalence impl-PartialEq-for-Booking-eq
+impl-PartialEq-for-Booking-laws = partial_laws.of_ties impl-Ord-for-Booking-total
+
+pub impl-Eq-for-Booking-laws : cmp.IsEquivalence impl-PartialEq-for-Booking-eq
+impl-Eq-for-Booking-laws = laws.ties impl-Ord-for-Booking-total
+
+pub impl-PartialOrd-for-Booking-laws :
+    cmp.IsPartialOrder impl-PartialEq-for-Booking-eq impl-PartialOrd-for-Booking-partial_cmp
+impl-PartialOrd-for-Booking-laws = partial_laws.of_total impl-Ord-for-Booking-total
+-- ANCHOR_END: rest

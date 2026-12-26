@@ -1,0 +1,7 @@
+from RattleGenerated.Prelude use ThisTarget
+mod invariants ⦃this_target : ThisTarget⦄ where
+
+from Rattle.ch09_ghosts.crate.given use set_menu-given
+
+abbrev pub set_menu {𝓁} : set_menu-given {𝓁}
+set_menu = record { share-ghosts = λ _. record { each = 2450 } }

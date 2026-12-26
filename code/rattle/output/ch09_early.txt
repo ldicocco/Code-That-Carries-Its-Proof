@@ -1,0 +1,26 @@
+error: `add` has goals that its tactic doesn't prove
+  --> refused/ch09_early/src/lib.rt:18:1
+   |
+18 | pub fn add(receipt: &mut Receipt, price: u32)
+   | ^
+      this-call : ThisCall
+      args : { receipt : MutValue Receipt-Value; price : ℕ; }
+      requires : ⟦sum receipt.old.lines + price < 2 ^ 32⟧ where receipt = args.receipt, price = args.price
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      ranges : { receipt-invariant : Receipt-invariant-as-written args.receipt.old; receipt-lines-facts : vec-Vec-facts ℕ alloc-Global-Value target (λ item. item < (2 ^ 32)) (λ item. NoFact) args.receipt.old.lines; receipt-total : args.receipt.old.total < (2 ^ 32); price : args.price < (2 ^ 32); }
+      borrow-push : { new : vec-Vec-Value ℕ alloc-Global-Value; }
+      push : { result : ⊤; ensures : { value : ⟦self.new ≡ self.old ++ [ value ]⟧ where self = { old = args.receipt.old.lines; new = borrow-push.new; }, value = args.price; }; }
+      ranges-returned-receipt-lines : { receipt-lines-facts; }
+    goal invariant_of-receipt, line 22 : Receipt-invariant-as-written { lines = borrow-push.new; total = args.receipt.old.total; }
+      -- the invariant of `Receipt` is ⟦adds_up : total ≡ sum lines⟧
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.ch09_early.crate.needs use add-invariant_of-receipt-goal
+      pub add-invariant_of-receipt {𝓁} : add-invariant_of-receipt-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      add-invariant_of-receipt known = grind_qf
+
+found 1 error

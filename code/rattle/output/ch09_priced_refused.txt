@@ -1,0 +1,23 @@
+error: `price_of_two` has goals that its tactic doesn't prove
+  --> refused/ch09_priced/src/lib.rt:15:1
+   |
+15 | pub fn price_of_two<A: Priced, B: Priced>(a: &A, b: &B) -> u32
+   | ^
+      this-call : ThisCall
+      args : { a : RefValue generics.A.Value; b : RefValue generics.B.Value; }
+      price : { result : ℕ; ensures : { value : ⟦result ≡ cents self.now⟧ where self = args.a, result = price.result; }; range : price.result < (2 ^ 32); }
+      price-2 : { result : ℕ; ensures : { value : ⟦result ≡ cents self.now⟧ where self = args.b, result = price-2.result; }; range : price-2.result < (2 ^ 32); }
+    goal overflow_add-result, line 18 : (price.result + price-2.result) < (2 ^ 32)
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- The hypotheses hold, and the goal fails, where it asks for `Prim.Native.Nat.◌<◌ (Prim.Native.Nat.◌+◌ known.price.result known.price-2.result) (Prim.Native.Nat.◌^◌ 2 32)`
+      -- at `known.price.result` = `4294967295`, `known.price-2.result` = `1`, `generics.A-Priced.cents known.args.a.now` = `4294967295`, `generics.B-Priced.cents known.args.b.now` = `1`
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.ch09_priced.crate.needs use price_of_two-overflow_add-result-goal
+      pub price_of_two-overflow_add-result {𝓁} : price_of_two-overflow_add-result-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      price_of_two-overflow_add-result generics known = grind_qf
+
+found 1 error

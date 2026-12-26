@@ -111,8 +111,7 @@ library_contracts() {
             "${options[@]}" $(with --interface rti "${below[@]}") \
             ${constants:+$(with --codegen-interface rtc "${below[@]}")} \
             $(with --contracts contracts "${below[@]}") \
-            $(antt_files "$library/$name/specs") $(antt_files "$library/$name/lemmas" Lemmas/) \
-            $(antt_files "$library/$name/proofs" ../proofs/ | grep ' \.\./proofs/Impls[./]') \
+            $(read_by_contracts "$library/$name") $(antt_files "$library/$name/lemmas" Lemmas/) \
             --untracked --output "$cache/library/$name.contracts"
 }
 
@@ -170,6 +169,12 @@ prove_library() {
     exec 9>&-
 }
 
+# What a crate's contracts read: its specs, and the proofs of the laws that its impls owe.
+read_by_contracts() {
+    antt_files "$1/specs"
+    antt_files "$1/proofs" ../proofs/ | grep -E ' \.\./proofs/Impls[./]'
+}
+
 # rule CRATE: sets the crate's name, the crates of the library that it reaches, and those of the book
 # that it names, from its BUILD.bazel. Every crate has `core`, as with Rattle's rules.
 rule() {
@@ -189,7 +194,7 @@ theorem() {
     rule "$crate"
     shift 2
     # If other crates have read its contracts, its theorem has to be about the same ones.
-    specs=$(antt_files "$crate/specs" | sed 's/^--antt/--spec/')
+    specs=$(read_by_contracts "$crate" | sed 's/^--antt/--spec/')
     [ ! -e "$work/$name.contracts" ] || specs="--contracts $work/$name.contracts"
     "$rattle" theorem --crate-name "$name" --output "$work/$name.theorem" --threads "$threads" \
         $(logic_words book_logic) --checked-logic "$cache/book_logic" \
@@ -208,7 +213,7 @@ publish() {
         "$rattle" contracts --crate-name "$name" --output "$work/$name.contracts" --threads "$threads" \
             $(logic_words book_logic) --checked-logic "$cache/book_logic" \
             $(with --interface rti "${named[@]}") $(with --contracts contracts "${reached[@]}") \
-            $(antt_files "$1/specs") --untracked "$root" 2>&1
+            $(read_by_contracts "$1") --untracked "$root" 2>&1
 }
 
 prove() {

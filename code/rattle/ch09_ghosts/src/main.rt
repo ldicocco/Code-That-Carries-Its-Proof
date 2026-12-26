@@ -1,0 +1,70 @@
+//! Chapter 9: values that exist only in the proof.
+use std::cell::Seen;
+
+// ANCHOR: voucher
+#[derive(Drop)]
+pub struct Voucher {
+    issued: Seen<u32>,
+    left: u32,
+    ghost within: { left ≤ issued.1 × issued.1 < 2 ^ 32 },
+}
+
+impl Voucher {
+    #[total]
+    pub fn new(cents: u32) -> Voucher
+        ensures { (result.left ≡ cents) × (result.issued.1 ≡ cents) }
+    {
+        Voucher { issued: Seen::of(&cents), left: cents }
+    }
+
+    /// Pays as much of the bill as it can and returns the rest.
+    #[total]
+    pub fn pay(&mut self, bill: u32) -> u32
+        ensures paid { self.new.left + bill ≡ self.old.left + result }
+        ensures same { self.new.issued ≡ self.old.issued }
+    {
+        let paid = if bill < self.left { bill } else { self.left };
+        self.left -= paid;
+        bill - paid
+    }
+
+    /// Puts back what was paid with it.
+    #[total]
+    pub fn give_back(&mut self, cents: u32)
+        requires { self.old.left + cents ≤ self.old.issued.1 }
+        ensures { self.new.left ≡ self.old.left + cents }
+    {
+        self.left += cents;
+    }
+}
+// ANCHOR_END: voucher
+
+// ANCHOR: each
+#[total]
+pub fn share(total: u32, guests: u32) -> u32
+    ghost each: { ℕ }
+    requires some { 0 < guests }
+    requires even { total ≡ guests * each }
+    ensures { result ≡ each }
+{
+    total / guests
+}
+
+#[total]
+pub fn set_menu(guests: u32) -> u32
+    requires { 0 < guests × guests ≤ 100 }
+    ensures { result ≡ 2450 }
+{
+    share(guests * 2450, guests)
+}
+// ANCHOR_END: each
+
+#[unconfined]
+fn main() {
+    let mut voucher = Voucher::new(5000);
+    let rest = voucher.pay(set_menu(4));
+    println!("to pay: {rest}, left on the voucher: {}", voucher.left);
+    let rest = voucher.pay(set_menu(4));
+    println!("to pay: {rest}, left on the voucher: {}", voucher.left);
+    println!("size of a voucher: {}", size_of::<Voucher>());
+}

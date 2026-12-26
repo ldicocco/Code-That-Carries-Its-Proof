@@ -1,0 +1,23 @@
+from RattleGenerated.Prelude use ThisTarget
+mod proofs ⦃this_target : ThisTarget⦄ where
+from native.List use length, lengths, take
+from Prim.Native.Nat use ℕ
+from Rattle.ch09_spike.crate.needs use spike-test_the_spike-returns-goal
+from Rattle.core.specs.Lemmas.Lists use before_pushed
+pub from Rattle.core.specs.Lemmas.Auto use with_elements as default_tactic
+from std.List use List, [], ◌++◌, ◌∷◌
+from std.Path use ap, refl, sym, ◌∙◌, ◌≡◌
+
+-- ANCHOR: proof
+-- Two lists that are equal with one more element each were equal before.
+without_last : (xs ys : List ℕ) (x y : ℕ) → xs ++ [ x ] ≡ ys ++ [ y ] → xs ≡ ys
+without_last xs ys x y same =
+    let long : length xs ≡ length ys = grind (ap length same, lengths) in
+    sym (before_pushed xs [ x ] (length xs) refl)
+    ∙ ap (take (length xs)) same
+    ∙ before_pushed ys [ y ] (length xs) long
+
+pub spike-test_the_spike-returns {𝓁} : spike-test_the_spike-returns-goal {𝓁}
+spike-test_the_spike-returns known =
+    sym (without_last _ _ _ _ (sym known.push.ensures.value ∙ known.pop.ensures.value))
+-- ANCHOR_END: proof

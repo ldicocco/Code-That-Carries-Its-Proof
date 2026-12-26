@@ -113,7 +113,8 @@ most likely to want:
 
 - C. A. R. Hoare, *An Axiomatic Basis for Computer Programming*, 1969.
 - C. A. R. Hoare, *Proof of Correctness of Data Representations*, Acta Informatica 1, 1972,
-  <https://doi.org/10.1007/BF00289507>. Models of data types, called abstraction functions.
+  <https://doi.org/10.1007/BF00289507>. Models of data types, called abstraction functions, and
+  invariants of representations. Chapters 7 and 9.
 - Martín Abadi and Leslie Lamport, *The Existence of Refinement Mappings*, Theoretical Computer Science
   82(2), 1991, and LICS 1988 before. Prophecy variables. The sentence in Chapter 7 is from Lamport's
   remarks on his papers, <https://lamport.azurewebsites.net/pubs/pubs.html>.
@@ -131,6 +132,14 @@ most likely to want:
 - Ralf Jung and others, *RustBelt: Securing the Foundations of the Rust Programming
   Language*, POPL 2018, <https://plv.mpi-sws.org/rustbelt/>.
 - The Iris project, <https://iris-project.org/>.
+
+## Orders in Rust
+
+- *Announcing Rust 1.81.0*, 5 September 2024, <https://blog.rust-lang.org/2024/09/05/Rust-1.81.0/>.
+  New sorting algorithms, which may panic if an `Ord` is not an order. What this was like for projects:
+  <https://github.com/rust-lang/rust/issues/129561> and
+  <https://github.com/notify-rs/notify/issues/636>. Chapter 9.
+- The documentation of `slice::sort` and of `Ord` in the standard library, for the laws in prose.
 
 ## Tools for Rust
 

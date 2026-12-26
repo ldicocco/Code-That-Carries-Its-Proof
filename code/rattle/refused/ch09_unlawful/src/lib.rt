@@ -1,0 +1,33 @@
+//! Chapter 9: an order that has no proof.
+use std::cmp::Ordering;
+
+// ANCHOR: type
+/// A wine, and its price if somebody has entered it.
+pub struct Wine {
+    pub price: Option<u32>,
+}
+
+impl PartialEq for Wine {
+    fn eq(&self, other: &Self) -> bool {
+        self.cmp(other) == Ordering::Equal
+    }
+}
+
+impl Eq for Wine {}
+
+impl PartialOrd for Wine {
+    fn partial_cmp(&self, other: &Self) -> Option<Ordering> {
+        Some(self.cmp(other))
+    }
+}
+
+impl Ord for Wine {
+    /// Without two prices there is nothing to compare.
+    fn cmp(&self, other: &Self) -> Ordering {
+        match (&self.price, &other.price) {
+            (Some(a), Some(b)) => a.cmp(b),
+            _ => Ordering::Equal,
+        }
+    }
+}
+// ANCHOR_END: type

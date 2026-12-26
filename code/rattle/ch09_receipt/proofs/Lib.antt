@@ -1,0 +1,32 @@
+from RattleGenerated.Prelude use ThisTarget
+mod proofs ⦃this_target : ThisTarget⦄ where
+from book.Ch04 use sum, sum_append
+from native.List use get_elem?, length, take
+from Prim.Native.Nat use ℕ, ◌+◌, ◌-◌
+from Rattle.core.specs.Lemmas.Auto use with_elements
+from Rattle.core.specs.Lemmas.Unsafe.Elements use with_last
+from std.List use List, [], ◌∷◌
+from std.Option use some
+from std.Path use ap, refl, ◌∙◌, ◌≡◌
+
+-- ANCHOR: lemmas
+pub sum_nil : sum [] ≡ 0
+unfolding sum
+sum_nil = refl
+
+pub sum_one : (price : ℕ) → sum [ price ] ≡ price
+unfolding sum
+sum_one price = omega
+
+-- Without its last line, a list adds up to that much less.
+pub sum_last : (lines : List ℕ) (price : ℕ)
+    → get_elem? lines (length lines - 1) ≡ some price
+    → sum lines ≡ sum (take (length lines - 1) lines) + price
+sum_last lines price found =
+    let front = take (length lines - 1) lines in
+    ap sum (with_last lines (length lines - 1) omega found)
+    ∙ sum_append front [ price ]
+    ∙ ap (λ n. sum front + n) (sum_one price)
+
+pub ruleset default_tactic = (with_elements, sum_append, sum_nil, sum_one, sum_last)
+-- ANCHOR_END: lemmas

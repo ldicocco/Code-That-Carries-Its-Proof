@@ -6,8 +6,8 @@ context. This appendix shows how they are built, so that you find the one line t
 matters. All AnTT messages here are captured from the files in `code/antt/messages`.
 
 > [!NOTE]
-> **Draft.** The section on Rattle has captured goals from the crates of Chapters 2, 7, 8 and 16. Those
-> about unsafe code and about what a call may do will follow with Chapters 9 to 11 and 13.
+> **Draft.** The section on Rattle has captured goals from the crates of Chapters 2, 7 to 9 and 16. Those
+> about unsafe code and about what a call may do will follow with Chapters 10, 11 and 13.
 
 ## The parts of a goal
 
@@ -150,6 +150,7 @@ known at that place in the program. The names are made from the code:
 | `loop-i-preserved` | that one round preserves it |
 | `loop-i-smaller` | that one round makes the measure smaller |
 | `overflow_shl-x` | that a shift is less than the width |
+| `invariant_of-x` | that the changed value `x` meets the invariant of its type; the line below the goal quotes it |
 | `prove` | the fact in a `prove!` |
 | `…-allowed` | that a call that may panic or not end is allowed here: `panic!abort-allowed` for a `panic!` |
 
@@ -221,6 +222,7 @@ Above the goal, some names come back again and again. They tell where a fact com
 | `f` | the result of a call to `f`, and what `f` ensures |
 | `borrow-f` | what was lent to `f`, with the value `new` that it will have when the borrow ends |
 | `end-x` | what became known when `x` was given back |
+| `invariant_of-x` | among the facts: the invariant of a value whose fields are used |
 | `fields_of-x` | the fields of a value whose type has a model, and the equation `is` between them and the model |
 
 This is Chapter 7's function that overwrites a share instead of adding to it. `end-value` shows what the
@@ -232,11 +234,12 @@ end-value : last.result.new ≡ args.tip
 end-shares : args.shares.new ≡ borrow-last.new
 ```
 
-Two refusals come from the front end, before there are any goals:
+Some refusals come from the front end, before there are any goals:
 
 | Message | What it means |
 |---|---|
 | "this kind of clause can't read a parameter's `new`" | a `requires` speaks about the value after the call |
+| "this impl owes `Ord`'s `total: …`; export …" | a law of the trait has no proof; the message says under which name the compiler looks for it |
 | "`.cents` projects from a record, but this has type …" | a clause, or a derived impl, names a field of a type whose model has no such field |
 
 Three causes account for most of the goals that stay open:

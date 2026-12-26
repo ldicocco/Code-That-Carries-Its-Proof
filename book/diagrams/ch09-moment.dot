@@ -1,0 +1,11 @@
+digraph G {
+  graph [bgcolor="white", fontname="Helvetica", fontsize=11, pad=0.2, nodesep=0.35, ranksep=0.7, rankdir=LR];
+  node  [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11,
+         color="#475569", fillcolor="#f1f5f9", penwidth=1.2, margin="0.14,0.07"];
+  edge  [color="#475569", fontname="Helvetica", fontsize=10, arrowsize=0.7];
+  a [label="lines  12.50\ntotal   12.50", fillcolor="#dcfce7", color="#15803d"];
+  b [label="lines  12.50, 4.80\ntotal   12.50", fillcolor="#fee2e2", color="#b91c1c"];
+  c [label="lines  12.50, 4.80\ntotal   17.30", fillcolor="#dcfce7", color="#15803d"];
+  a -> b [label="push"];
+  b -> c [label="total +="];
+}

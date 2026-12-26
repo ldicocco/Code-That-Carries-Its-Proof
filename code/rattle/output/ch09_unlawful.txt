@@ -1,0 +1,25 @@
+error: this impl owes `PartialEq`'s `laws: Rattle.core.specs.cmp.IsPartialEquivalence eq`; export `impl-PartialEq-for-Wine-laws` from specs/Impls.antt, or from proofs/Impls.antt if it is only a proof. If a method's proof needs a contract on a helper or a closure, rename a .rs file to .rt
+  --> refused/ch09_unlawful/src/lib.rt:10:1
+   |
+10 | impl PartialEq for Wine {
+   | ^
+
+error: this impl owes `Eq`'s `laws: Rattle.core.specs.cmp.IsEquivalence Self-PartialEq.eq`; export `impl-Eq-for-Wine-laws` from specs/Impls.antt, or from proofs/Impls.antt if it is only a proof
+  --> refused/ch09_unlawful/src/lib.rt:16:1
+   |
+16 | impl Eq for Wine {}
+   | ^
+
+error: this impl owes `PartialOrd`'s `laws: Rattle.core.specs.cmp.IsPartialOrder Self-PartialEq.eq partial_cmp`; export `impl-PartialOrd-for-Wine-laws` from specs/Impls.antt, or from proofs/Impls.antt if it is only a proof
+  --> refused/ch09_unlawful/src/lib.rt:18:1
+   |
+18 | impl PartialOrd for Wine {
+   | ^
+
+error: this impl owes `Ord`'s `total: Rattle.core.specs.cmp.IsTotalOrder cmp`; export `impl-Ord-for-Wine-total` from specs/Impls.antt, or from proofs/Impls.antt if it is only a proof
+  --> refused/ch09_unlawful/src/lib.rt:24:1
+   |
+24 | impl Ord for Wine {
+   | ^
+
+found 4 errors

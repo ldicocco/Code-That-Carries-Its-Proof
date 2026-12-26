@@ -1,0 +1,60 @@
+//! Chapter 9: a trait that says what its methods mean.
+
+// ANCHOR: trait
+pub trait Priced {
+    /// What it costs, in cents.
+    ghost cents: { Self → ℕ };
+    /// Nothing here costs more than 1,000 euros.
+    ghost modest: { (x : Self) → cents x ≤ 100000 };
+
+    fn price(&self) -> u32
+        ensures { result ≡ cents self.now };
+}
+// ANCHOR_END: trait
+
+// ANCHOR: generic
+#[total]
+pub fn price_of_two<A: Priced, B: Priced>(a: &A, b: &B) -> u32
+    ensures { result ≡ A-Priced.cents a.now + B-Priced.cents b.now }
+{
+    a.price() + b.price()
+}
+
+#[total]
+pub fn cheaper<'a, T: Priced>(a: &'a T, b: &'a T) -> &'a T
+    ensures { T-Priced.cents result.now ≤ T-Priced.cents a.now }
+    ensures { T-Priced.cents result.now ≤ T-Priced.cents b.now }
+{
+    if a.price() <= b.price() { a } else { b }
+}
+// ANCHOR_END: generic
+
+// ANCHOR: impl
+#[derive(Clone, Copy)]
+pub enum Dish {
+    Soup,
+    Fish,
+    Cake,
+}
+
+impl Priced for Dish {
+    ghost cents = {
+        λ dish. elim dish [ types.Soup ↦ 650 | types.Fish ↦ 2100 | types.Cake ↦ 480 ]
+    };
+
+    #[total]
+    fn price(&self) -> u32 {
+        match self {
+            Dish::Soup => 650,
+            Dish::Fish => 2100,
+            Dish::Cake => 480,
+        }
+    }
+}
+// ANCHOR_END: impl
+
+#[unconfined]
+fn main() {
+    println!("{}", price_of_two(&Dish::Soup, &Dish::Fish));
+    println!("{}", cheaper(&Dish::Fish, &Dish::Cake).price());
+}

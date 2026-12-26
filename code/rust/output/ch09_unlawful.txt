@@ -1,0 +1,3 @@
+[Some(30), None, Some(20), None, Some(10)]
+panic: user-provided comparison function does not correctly implement a total order
+200 wines, in order: false

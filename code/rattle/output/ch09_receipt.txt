@@ -1,0 +1,3 @@
+Verdict: the bytes of ch09_receipt are verified.
+1730
+exit status 0

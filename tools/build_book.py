@@ -309,7 +309,7 @@ def check_file(md: Path, entries: list[Entry]) -> list[str]:
         p = (md.parent / ref).resolve()
         if not p.exists():
             dot = DIAGRAMS / (p.stem + ".dot")
-            if p.suffix == ".svg" and dot.exists():
+            if p.suffix == ".svg" and p.parent == IMAGES and dot.exists():
                 continue  # rendered at build time
             errors.append(f"{md.name}: image not found: {ref}")
     if md.parent == SRC and re.match(r"^(\d\d|[A-Z])-", md.name) and not md.name.startswith("00-"):

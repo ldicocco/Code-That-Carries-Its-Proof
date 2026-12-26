@@ -1,0 +1,15 @@
+//! Chapter 9: slips on a spike, a stack in an array.
+mod spike;
+
+use spike::{Spike, test_the_spike};
+
+#[unconfined]
+fn main() {
+    let mut spike = Spike::new();
+    spike.push(17);
+    spike.push(4);
+    println!("{}", spike.pop());
+    spike.push(9);
+    test_the_spike(&mut spike);
+    println!("{} {}", spike.pop(), spike.pop());
+}

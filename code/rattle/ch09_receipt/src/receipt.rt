@@ -1,0 +1,56 @@
+//! Chapter 9: the receipt.
+use std::marker::Model;
+
+ghost { from book.Ch04 use sum };
+
+// ANCHOR: type
+#[derive(Drop)]
+pub struct Receipt {
+    lines: Vec<u32>,
+    total: u32,
+    ghost adds_up: { total ≡ sum lines },
+}
+// ANCHOR_END: type
+
+// ANCHOR: model
+impl Model for Receipt {
+    ghost Value = { List ℕ };
+    ghost Receipt = { λ lines total. lines };
+}
+// ANCHOR_END: model
+
+// ANCHOR: methods
+impl Receipt {
+    #[total]
+    pub fn new() -> Receipt
+        ensures { result ≡ [] }
+    {
+        Receipt { lines: Vec::new(), total: 0 }
+    }
+
+    #[total]
+    pub fn add(&mut self, price: u32)
+        requires { sum self.old + price < 2 ^ 32 }
+        ensures { self.new ≡ self.old ++ [ price ] }
+    {
+        self.lines.push(price);
+        self.total += price;
+    }
+
+    #[total]
+    pub fn cancel_last(&mut self)
+        ensures { self.new ≡ take (length self.old - 1) self.old }
+    {
+        if let Some(price) = self.lines.pop() {
+            self.total -= price;
+        }
+    }
+
+    #[total]
+    pub fn total(&self) -> u32
+        ensures { result ≡ sum self.now }
+    {
+        self.total
+    }
+}
+// ANCHOR_END: methods
