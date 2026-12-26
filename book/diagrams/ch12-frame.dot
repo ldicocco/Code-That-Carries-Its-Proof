@@ -1,0 +1,14 @@
+digraph G {
+  graph [bgcolor="white", fontname="Helvetica", fontsize=11, pad=0.2, nodesep=0.35, ranksep=0.7, rankdir=LR];
+  node  [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11,
+         color="#475569", fillcolor="#f1f5f9", penwidth=1.2, margin="0.16,0.09"];
+  edge  [color="#475569", fontname="Helvetica", fontsize=10, arrowsize=0.7];
+  p  [label="P\nwhat the program uses", fillcolor="#dcfce7", color="#15803d"];
+  q  [label="Q\nwhat it leaves behind", fillcolor="#dcfce7", color="#15803d"];
+  r  [label="R\neverything else,\nwhatever it is"];
+  r2 [label="R\nthe same, and nobody\nhad to say so"];
+  {rank=same; p; r;}
+  {rank=same; q; r2;}
+  p -> q [label="  the program runs  ", color="#15803d"];
+  r -> r2 [label="  carried past  ", style=dashed];
+}

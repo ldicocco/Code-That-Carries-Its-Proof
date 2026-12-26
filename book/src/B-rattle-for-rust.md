@@ -94,6 +94,18 @@ When you *want* wrapping, say so: `wrapping_add` and its relatives have no oblig
 | `str`, `[T]`, `dyn Trait` | types without a size | not types; `&[T]`, `Box<dyn T>` are library structs |
 | `T: Trait` in two ways | newtype | a named impl, `impl Ord for P as ByX` |
 
+## Unsafe code
+
+| | Rust | Rattle |
+|---|---|---|
+| an `unsafe` block | trusted, with a `SAFETY:` comment | proved by hand, in separation logic |
+| what a function needs of memory | text under `# Safety` | `requires* { .. }`, an assertion about what the caller hands over |
+| what a type with a raw pointer owns | known to its author | `unsafe impl Owns`, with the value that contracts see and the assertion behind it |
+| one block instead of a function | | a label, `'read: { .. }`, and its contract in `proofs/Invariants.antt` |
+| where the proof is | | `f-by_hand` in `proofs/` |
+
+Chapter 12 explains the logic and reads one of these proofs.
+
 ## Common goals and what they ask
 
 | Goal's name | It asks |

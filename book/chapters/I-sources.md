@@ -112,7 +112,13 @@ most likely to want:
 - C. A. R. Hoare, *An Axiomatic Basis for Computer Programming*, 1969.
 - Edsger W. Dijkstra, *Guarded Commands, Nondeterminacy and Formal Derivation of Programs*,
   1975. Weakest preconditions.
-- John C. Reynolds, *Separation Logic: A Logic for Shared Mutable Data Structures*, 2002.
+- Peter O'Hearn, John Reynolds and Hongseok Yang, *Local Reasoning about Programs that Alter Data
+  Structures*, CSL 2001, <https://doi.org/10.1007/3-540-44802-0_1>. The frame rule.
+- John C. Reynolds, *Separation Logic: A Logic for Shared Mutable Data Structures*, LICS 2002.
+- John Boyland, *Checking Interference with Fractional Permissions*, SAS 2003,
+  <https://doi.org/10.1007/3-540-44898-5_4>. Reading with a share, writing with the whole.
+- Robbert Krebbers, Amin Timany and Lars Birkedal, *Interactive Proofs in Higher-Order Concurrent
+  Separation Logic*, POPL 2017. The proof mode with named entries.
 - Peter O'Hearn, *Separation Logic*, Communications of the ACM, 2019.
 - Philip Wadler, *Linear Types Can Change the World!*, 1990.
 - Ralf Jung and others, *RustBelt: Securing the Foundations of the Rust Programming

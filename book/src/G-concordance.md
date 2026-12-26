@@ -20,7 +20,7 @@ where the long version is.
 | 9 Invariants, Ghosts and Laws | 14, 25, 30 | dictionaries, typestate, refinement types |
 | 10 Linear by Default | 6, 21 to 25 | structural rules, linear logic, the affine calculus and its safety proof |
 | 11 Loops and Termination | 31 | well-founded recursion |
-| 12 Unsafe Code and Separation Logic | 26 to 29, 32 | a calculus of borrows, NLL and Polonius, RustBelt |
+| 12 Unsafe Code and Separation Logic | 32; 26 to 29 | a first separation logic with its laws, `split_at_mut`, RustBelt, Miri; a calculus of borrows |
 | 13 Concurrency, Effects and IO | 20 Monads and Effects | effects as types |
 | 14 Two Kernels, Two Theories | 5, 10, 12, 30 | classical axioms, proof irrelevance, impredicativity, universes |
 | 15 Automation | Appendix D | the tactics of Mathlib |

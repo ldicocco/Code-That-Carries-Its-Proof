@@ -108,6 +108,19 @@ How the verifiers of Chapter 17 and Rattle write the same things about a paramet
 | a lemma | a term in AnTT | `proof fn` | `#[logic] fn` | `theorem` |
 | an old state, for the proof | a ghost | `let ghost` | `snapshot!` | not needed |
 
+## Separation logic
+
+| Read | Chapter 12, in Lean | Rattle |
+|---|---|---|
+| I own a share of the place, and it holds `v` | `points q p v` | `points c q p v` |
+| I own the place, whatever it holds | | `room c p` |
+| and, separately | `P ∗ Q` | `P ∗ Q`; in a formula `⋆` |
+| can be traded for | `P ⊢ₛ Q` | `P ⊢ Q`, which may forget a part |
+| a fact, which owns nothing | `fact φ` | `observed λ _. φ` for facts about last values; a plain clause |
+| one trade after the other, one on each side | | `a ⨾ b`, `mono a b` |
+| step over a load, a store | `loading`, `storing` | `loading`, `storing` |
+| change what is held | `trading` | `have [ ins ] [ outs ]`, `update` |
+
 ## Numbers
 
 | | AnTT, native | AnTT, unary | Lean 4 |

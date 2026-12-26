@@ -117,6 +117,9 @@ opaque unless they are marked. (Chapters 4 and 6)
 **Path.** What an equation is in AnTT: a function on a line with two ends, whose values at the ends
 are the two sides. (Chapter 6)
 
+**Points-to.** The assertion that somebody owns a place, and what the place holds, written `p ↦ v`.
+(Chapter 12)
+
 **Postcondition, precondition.** What a function ensures, and what it requires. (Chapter 8)
 
 **Proof-carrying code.** Necula's idea that a program comes with a proof that the consumer
@@ -149,6 +152,9 @@ and 9)
 **Separation logic.** A logic for programs with pointers in which a statement also says which
 memory it speaks about. (Chapter 12)
 
+**Share.** A part of a place that somebody owns. Any share is enough to read, and only the whole to
+write. (Chapter 12)
+
 **Small scope hypothesis.** The experience that most mistakes show in a small example. (Chapter 17)
 
 **SMT solver.** An automatic prover for formulas with arithmetic, equality and arrays. Verus
@@ -170,6 +176,9 @@ type mentions. (Chapter 6)
 
 **Trigger.** The pattern that tells a solver for which terms to use a statement about "all".
 (Chapter 15)
+
+**Triple.** A precondition, a program and a postcondition, and the claim that the program leads from
+one to the other. (Chapter 12)
 
 **Truncation.** The type `∥ A ∥₁`, which says that `A` has a value without telling which.
 (Chapter 3)

@@ -56,7 +56,7 @@ explains again what matters here.
 |---|---|---|
 | 10 | [Linear by Default](sketches/src/10-linear-by-default.md) | sketch |
 | 11 | [Loops, Measures and Termination](sketches/src/11-loops-and-termination.md) | sketch |
-| 12 | [Unsafe Code and Separation Logic](sketches/src/12-unsafe-and-separation-logic.md) | sketch |
+| 12 | [Unsafe Code and Separation Logic](book/chapters/12-unsafe-and-separation-logic.md) | verified |
 | 13 | [Concurrency, Effects and IO](sketches/src/13-concurrency-effects-io.md) | sketch |
 
 **Part IV — The Proof Machinery, Against Lean 4**
