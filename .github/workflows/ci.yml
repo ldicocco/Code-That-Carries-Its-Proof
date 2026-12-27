@@ -10,6 +10,10 @@ on:
         description: Build AnTT from source and check its proofs (about 20 minutes)
         type: boolean
         default: false
+      verifiers:
+        description: Build Kani, Verus, Creusot and Aeneas and run the examples for them
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -82,3 +86,25 @@ jobs:
         run: docker build --target workbench -t rattle-book/workbench docker
       - name: Check the proofs and the refusals
         run: python3 tools/run_examples.py --kind antt antt-message
+
+  verifiers:
+    name: Verifiers on x86-64
+    if: github.event_name == 'workflow_dispatch' && inputs.verifiers
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v5
+      # The image takes 20 GB, and GitHub promises 14. Nothing here uses these tools.
+      - name: Make room for the image
+        run: |
+          df -h /
+          sudo rm -rf /usr/local/lib/android /usr/share/dotnet /usr/share/swift \
+            /usr/local/.ghcup /opt/ghc /opt/hostedtoolcache/CodeQL
+          df -h /
+      - name: Build the verifiers image
+        run: docker build --target verifiers -t rattle-book/verifiers docker
+      - name: Check what the four tools accept and refuse
+        run: python3 tools/run_examples.py --kind verifier
+      - name: Show how much room is left
+        if: always()
+        run: df -h /
