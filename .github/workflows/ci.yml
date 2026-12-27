@@ -11,7 +11,7 @@ on:
         type: boolean
         default: false
       verifiers:
-        description: Build Kani, Verus, Creusot and Aeneas and run the examples for them
+        description: Build Kani, Verus, Creusot and Aeneas and run the examples for them (about 20 minutes)
         type: boolean
         default: false
 
@@ -87,24 +87,16 @@ jobs:
       - name: Check the proofs and the refusals
         run: python3 tools/run_examples.py --kind antt antt-message
 
+  # Creusot and Aeneas's library are compiled, so this job runs on request, too. Kani may answer
+  # with another counterexample here than on arm64, where the outputs were recorded.
   verifiers:
     name: Verifiers on x86-64
     if: github.event_name == 'workflow_dispatch' && inputs.verifiers
     runs-on: ubuntu-latest
-    timeout-minutes: 240
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v5
-      # The image takes 20 GB, and GitHub promises 14. Nothing here uses these tools.
-      - name: Make room for the image
-        run: |
-          df -h /
-          sudo rm -rf /usr/local/lib/android /usr/share/dotnet /usr/share/swift \
-            /usr/local/.ghcup /opt/ghc /opt/hostedtoolcache/CodeQL
-          df -h /
       - name: Build the verifiers image
         run: docker build --target verifiers -t rattle-book/verifiers docker
       - name: Check what the four tools accept and refuse
         run: python3 tools/run_examples.py --kind verifier
-      - name: Show how much room is left
-        if: always()
-        run: df -h /

@@ -117,7 +117,10 @@ or it shows that there are none, and in the first case you can look at them. Thi
 Two people split 4,294,967,281 cents, which is an odd number. The counterexample comes as a unit
 test that you can paste into your crate and step through with a debugger. It is hardly the example
 that a colleague would have chosen, who would have said "one cent for two". The solver looks for
-*a* value, and has no idea of a nice one.
+*a* value, and has no idea of a nice one. It may still find one by chance. The output above is
+from a computer with an arm64 processor. On one with an x86-64 processor, the same version of Kani
+refused the function for the same reason, and its example was one cent for three guests. If you
+compare such an output in a test, compare the verdict and not the values.
 
 ### The bound
 

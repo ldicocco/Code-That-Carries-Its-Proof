@@ -25,8 +25,9 @@ antt-message    code/antt/messages/src/chNN_*.antt, files whose messages the boo
 verifier        the cases of code/verifiers/, which code/verifiers/check.sh runs in the image
                 `verifiers`: Kani, Verus, Creusot and Aeneas. Each must accept or refuse as
                 the table VERIFIED says, with the texts that it names, and what it prints is
-                compared with code/verifiers/output/NAME.txt. Without the image, these cases
-                are skipped, and the report says so.
+                compared with code/verifiers/output/NAME.txt. The values of Kani's
+                counterexamples are compared on arm64 only, where they were recorded. Without
+                the image, these cases are skipped, and the report says so.
 
 rattle          the cases of code/rattle/, which code/rattle/check.sh runs in the container that
                 docker/rattle.sh starts from the bootstrap of the compiler: a crate's proofs,
@@ -378,10 +379,22 @@ VERIFIED = {
     "ch17_aeneas_no_limit": Case("aeneas refused/NoLimit.lean", False, ("unsolved goals",)),
 }
 VERIFIERS_IMAGE = "rattle-book/verifiers"
+# One value of a counterexample as Kani prints it, as a comment and then as its bytes. The solver
+# may find other values on another processor, and they are as good as the recorded ones.
+KANI_VALUE_RE = re.compile(r"^ *// .+\n *vec!\[\d+(?:, \d+)*\],$", re.M)
+RECORDED_ON = "arm64"
 
 
-def check_case(kind: str, name: str, case: Case, box: Box, folder: Path, bless: bool) -> Result:
-    """Runs one case with a script of the folder, which has to end as the case says."""
+def differs_in_values_only(recorded: str, text: str) -> bool:
+    """Are these two outputs of Kani the same, except for the values of the counterexample?"""
+    return recorded != text and (KANI_VALUE_RE.sub("a value", recorded)
+                                 == KANI_VALUE_RE.sub("a value", text))
+
+
+def check_case(kind: str, name: str, case: Case, box: Box, folder: Path, bless: bool,
+               any_values: bool = False) -> Result:
+    """Runs one case with a script of the folder, which has to end as the case says. With
+    `any_values`, a counterexample may have other values than the recorded one."""
     start = time.time()
     words = case.command.split()
     script = [f"./{words[0]}", *words[1:]] if words[0].endswith(".sh") else ["./check.sh", *words]
@@ -392,7 +405,12 @@ def check_case(kind: str, name: str, case: Case, box: Box, folder: Path, bless: 
                       f"expected {'success' if case.accepted else 'a refusal'}"
                       f"{' with ' if case.texts else ''}{', '.join(case.texts)}, "
                       f"got exit status {res.returncode}:\n{res.stdout[-3000:]}")
-    result = compare(kind, name, folder / "output" / f"{name}.txt", res.stdout, bless)
+    snapshot = folder / "output" / f"{name}.txt"
+    if (any_values and snapshot.exists()
+            and differs_in_values_only(snapshot.read_text(), res.stdout)):
+        result = Result(kind, name, True, f"other values than on {RECORDED_ON}")
+    else:
+        result = compare(kind, name, snapshot, res.stdout, bless)
     result.seconds = time.time() - start
     return result
 
@@ -401,15 +419,18 @@ def run_verifiers(only: str | None, bless: bool) -> Iterator[Result]:
     cases = {name: case for name, case in VERIFIED.items() if selected(name, only)}
     if not cases:
         return
-    if subprocess.run(["docker", "image", "inspect", VERIFIERS_IMAGE], capture_output=True).returncode:
+    image = subprocess.run(["docker", "image", "inspect", "--format", "{{.Architecture}}",
+                            VERIFIERS_IMAGE], capture_output=True, text=True)
+    if image.returncode:
         print(f"skip verifier      {len(cases)} cases: there is no image {VERIFIERS_IMAGE} "
               "(docker/README.md)", flush=True)
         return
+    any_values = image.stdout.strip() != RECORDED_ON
     box = Box(VERIFIERS_IMAGE)
     try:
         with ThreadPoolExecutor(3) as pool:
-            yield from pool.map(
-                lambda name: check_case("verifier", name, cases[name], box, VERIFIERS, bless), cases)
+            yield from pool.map(lambda name: check_case("verifier", name, cases[name], box,
+                                                        VERIFIERS, bless, any_values), cases)
     finally:
         box.close()
 

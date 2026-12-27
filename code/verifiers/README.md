@@ -21,4 +21,5 @@
 - `creusot/why3find.json` is the configuration that `cargo creusot new` writes, without CVC4, for
   which there is no program for arm64 Linux.
 - Witnesses of Kani and the messages of a refusal belong to these versions. With others, expect
-  other numbers.
+  other numbers. The witnesses were recorded on arm64, and on x86-64 the same Kani finds another
+  one for `naive_into`. There, the harness compares everything except these values.
