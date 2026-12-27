@@ -1,0 +1,16 @@
+//! Chapter 13: a program that never ends, and what it promises.
+
+use std::io;
+
+// ANCHOR: board
+/// The price of the day, over the door. It is written again and again.
+#[never_panics]
+pub fn board() -> !
+    requires io { io.old ≡ [] }
+    always io { specs.io.Own specs.OnlyPrints io.log }
+{
+    loop {
+        let _ = io::write(1, b"480\n");
+    }
+}
+// ANCHOR_END: board

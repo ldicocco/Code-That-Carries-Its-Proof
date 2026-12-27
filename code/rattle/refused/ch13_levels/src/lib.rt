@@ -1,0 +1,33 @@
+//! Chapter 13: locks in the wrong order, and one that is never given back.
+
+use std::sync::{Leveled, Mutex};
+
+// ANCHOR: back
+/// The way back. It starts with the drawer that it takes from.
+pub fn to_the_bar(bar: &Mutex<u32, Leveled>, hall: &Mutex<u32, Leveled>)
+    requires { (bar.now ≡ specs.at_level 1) × (hall.now ≡ specs.at_level 0) }
+    total_if { 2 < this-call.lock_limit }
+{
+    let mut from = hall.lock();
+    let mut to = bar.lock();
+    if *from >= 5000 && *to <= 100_000 {
+        *from -= 5000;
+        *to += 5000;
+    }
+    to.unlock();
+    from.unlock();
+}
+// ANCHOR_END: back
+
+// ANCHOR: forgotten
+/// Leaves early, and the drawer stays locked.
+pub fn look(bar: &Mutex<u32, Leveled>) -> bool
+    requires { bar.now ≡ specs.at_level 1 }
+    total_if { 2 < this-call.lock_limit }
+{
+    let drawer = bar.lock();
+    let is_empty = *drawer == 0;
+    std::mem::forget(drawer);
+    is_empty
+}
+// ANCHOR_END: forgotten

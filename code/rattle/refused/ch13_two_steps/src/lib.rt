@@ -1,0 +1,44 @@
+//! Chapter 13: an update that is lost, although every access is under the lock.
+ghost { from Rattle.core.specs.Threads.Algebra.Halves use count };
+
+use std::algebra::Half;
+use std::cell::HasKey;
+use std::sync::KeyedMutex;
+
+/// What stands under the lock: the number of guests, and the counterparts of two slips.
+#[derive(Drop)]
+pub struct Evening {
+    guests: u32,
+    left: Half,
+    right: Half,
+    ghost adds_up: { guests ≡ count left + count right },
+    ghost not_too_many: { (count left ≤ 50) × (count right ≤ 50) },
+}
+
+/// Which slips they belong to never changes.
+impl HasKey for Evening {
+    ghost Key = { ℕ × ℕ };
+    ghost key = { λ evening. (evening.left.name, evening.right.name) };
+}
+
+// ANCHOR: steps
+pub fn enter_left(evening: &KeyedMutex<Evening>, slip: &mut Half)
+    requires { slip.old.name ≡ evening.now.first.left.name }
+    requires { count slip.old < 50 }
+{
+    let guests = evening.with(|evening| -> u32
+        ensures { evening.new ≡ evening.old }
+        ensures { result ≤ 100 }
+    { evening.guests });
+
+    evening.with(move |evening|
+        requires { (slip.old.name ≡ evening.old.left.name) × (count slip.old < 50) }
+        requires { guests ≤ 100 }
+        ensures { evening.new.left.name ≡ evening.old.left.name }
+        ensures { evening.new.right ≡ evening.old.right }
+    {
+        slip.advance(&mut evening.left);
+        evening.guests = guests + 1;
+    });
+}
+// ANCHOR_END: steps

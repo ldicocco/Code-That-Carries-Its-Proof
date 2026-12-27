@@ -1,0 +1,32 @@
+from RattleGenerated.Prelude use ThisTarget
+mod proofs ⦃this_target : ThisTarget⦄ where
+from Prim.Native.Nat use ℕ
+use Rattle.ch13_board.crate.needs as needs
+from Rattle.ch13_board.specs use OnlyPrints
+from Rattle.std.specs.Lemmas.Io use all_and_one_more, is_a_write
+from Rattle.std.specs.System.Io use Exchange, Writes, is_transfer
+from RattleLanguage.Options use all
+from RattleStatements.Proofs.OwnCalls use own_steps
+from std.List use List
+from std.Path use ap, refl, subst, sym, ◌∙◌, ◌≡◌
+
+-- ANCHOR: one_more
+one_more : {before after : List Exchange} {bytes : List ℕ}
+    → OnlyPrints before
+    → Writes 1 bytes before after
+    → OnlyPrints after
+one_more {before} so_far it =
+    ap (all (is_transfer "write" 1)) (sym it.is_next)
+    ∙ all_and_one_more (is_transfer "write" 1) before it.call (is_a_write it)
+    ∙ so_far
+-- ANCHOR_END: one_more
+
+-- ANCHOR: board
+pub board {𝓁} : needs.board-needs {𝓁}
+board = record {
+  loop-init = λ known. subst OnlyPrints (sym known.requires.io) refl;
+  write-requires = λ _. record { plain = tt; io = omega };
+  write-always = λ known. own_steps λ _. one_more known.loop.invariant;
+  loop-preserved = λ known. one_more known.loop.invariant known.write.ensures.io.0;
+}
+-- ANCHOR_END: board

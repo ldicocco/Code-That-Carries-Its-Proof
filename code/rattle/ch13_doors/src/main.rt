@@ -1,0 +1,144 @@
+//! Chapter 13: two doors, two threads, one number of guests.
+ghost { from Rattle.core.specs.Threads.Algebra.Halves use count };
+
+use std::algebra::Half;
+use std::cell::HasKey;
+use std::sync::KeyedMutex;
+use std::thread;
+
+// ANCHOR: evening
+/// What stands under the lock: the number of guests, and the counterparts of two slips.
+#[derive(Drop)]
+struct Evening {
+    guests: u32,
+    left: Half,
+    right: Half,
+    ghost adds_up: { guests ≡ count left + count right },
+    ghost not_too_many: { (count left ≤ 50) × (count right ≤ 50) },
+}
+// ANCHOR_END: evening
+
+// ANCHOR: key
+/// Which slips they belong to never changes.
+impl HasKey for Evening {
+    ghost Key = { ℕ × ℕ };
+    ghost key = { λ evening. (evening.left.name, evening.right.name) };
+}
+// ANCHOR_END: key
+
+// ANCHOR: enter
+fn enter_left(evening: &KeyedMutex<Evening>, slip: &mut Half)
+    requires { slip.old.name ≡ evening.now.first.left.name }
+    requires { count slip.old < 50 }
+    ensures { slip.new.name ≡ slip.old.name }
+    ensures { count slip.new ≡ count slip.old + 1 }
+{
+    evening.with(move |evening|
+        requires { (slip.old.name ≡ evening.old.left.name) × (count slip.old < 50) }
+        ensures { evening.new.left.name ≡ evening.old.left.name }
+        ensures { evening.new.right ≡ evening.old.right }
+        ensures { slip.new.name ≡ slip.old.name }
+        ensures { count slip.new ≡ count slip.old + 1 }
+    {
+        slip.advance(&mut evening.left);
+        evening.guests += 1;
+    });
+}
+// ANCHOR_END: enter
+
+// ANCHOR: left_door
+/// One thread lets fifty guests in, and gives its slip back.
+fn left_door(evening: &KeyedMutex<Evening>, mut slip: Half) -> Half
+    requires { (slip.name ≡ evening.now.first.left.name) × (count slip ≡ 0) }
+    ensures { (result.name ≡ slip.name) × (count result ≡ 50) }
+{
+    let mut done: u32 = 0;
+    while done < 50 {
+        enter_left(evening, &mut slip);
+        done += 1;
+    }
+    slip
+}
+// ANCHOR_END: left_door
+
+fn enter_right(evening: &KeyedMutex<Evening>, slip: &mut Half)
+    requires { slip.old.name ≡ evening.now.first.right.name }
+    requires { count slip.old < 50 }
+    ensures { slip.new.name ≡ slip.old.name }
+    ensures { count slip.new ≡ count slip.old + 1 }
+{
+    evening.with(move |evening|
+        requires { (slip.old.name ≡ evening.old.right.name) × (count slip.old < 50) }
+        ensures { evening.new.right.name ≡ evening.old.right.name }
+        ensures { evening.new.left ≡ evening.old.left }
+        ensures { slip.new.name ≡ slip.old.name }
+        ensures { count slip.new ≡ count slip.old + 1 }
+    {
+        slip.advance(&mut evening.right);
+        evening.guests += 1;
+    });
+}
+
+// ANCHOR: right_door
+/// One thread lets fifty guests in, and gives its slip back.
+fn right_door(evening: &KeyedMutex<Evening>, mut slip: Half) -> Half
+    requires { (slip.name ≡ evening.now.first.right.name) × (count slip ≡ 0) }
+    ensures { (result.name ≡ slip.name) × (count result ≡ 50) }
+{
+    let mut done: u32 = 0;
+    while done < 50 {
+        enter_right(evening, &mut slip);
+        done += 1;
+    }
+    slip
+}
+// ANCHOR_END: right_door
+
+// ANCHOR: total
+/// Comparing a slip with its counterpart changes neither.
+fn total(evening: &KeyedMutex<Evening>, left: &mut Half, right: &mut Half) -> u32
+    requires { left.old.name ≡ evening.now.first.left.name }
+    requires { right.old.name ≡ evening.now.first.right.name }
+    ensures { result ≡ count left.old + count right.old }
+{
+    evening.with(move |evening| -> u32
+        requires { left.old.name ≡ evening.old.left.name }
+        requires { right.old.name ≡ evening.old.right.name }
+        ensures { evening.new.left.name ≡ evening.old.left.name }
+        ensures { evening.new.right.name ≡ evening.old.right.name }
+        ensures { result ≡ count left.old + count right.old }
+    {
+        left.update(&mut evening.left);
+        right.update(&mut evening.right);
+        evening.guests
+    })
+}
+// ANCHOR_END: total
+
+// ANCHOR: join
+fn count_guests() -> u32
+    ensures { result ≡ 100 }
+{
+    let (left, inside_left) = Half::pair();
+    let (right, inside_right) = Half::pair();
+    let evening = Evening { guests: 0, left: inside_left, right: inside_right };
+    let evening = KeyedMutex::new(evening);
+
+    let (mut left, mut right) = thread::join(
+        || -> Half
+            requires { (left.name ≡ evening.now.first.left.name) × (count left ≡ 0) }
+            ensures { (result.name ≡ left.name) × (count result ≡ 50) }
+        { left_door(&evening, left) },
+        || -> Half
+            requires { (right.name ≡ evening.now.first.right.name) × (count right ≡ 0) }
+            ensures { (result.name ≡ right.name) × (count result ≡ 50) }
+        { right_door(&evening, right) },
+    );
+    total(&evening, &mut left, &mut right)
+}
+// ANCHOR_END: join
+
+#[unconfined]
+fn main() {
+    println!("{} guests", count_guests());
+}

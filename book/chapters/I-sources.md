@@ -146,6 +146,22 @@ most likely to want:
   Fixing: How Far Are We?*, November 2025, <https://arxiv.org/abs/2511.06552>. A preprint. The numbers in
   Chapter 11 are those of the best model in it, GPT-4o.
 
+## Threads
+
+- E. G. Coffman, M. J. Elphick and A. Shoshani, *System Deadlocks*, ACM Computing Surveys 3(2), 1971,
+  <https://doi.org/10.1145/356586.356588>. The circle of waiting threads, and an order of the resources as
+  the way to exclude it.
+- C. A. R. Hoare, *Monitors: An Operating System Structuring Concept*, Communications of the ACM 17(10),
+  1974, <https://doi.org/10.1145/355620.361161>. A lock that guards an invariant.
+- Susan Owicki and David Gries, *Verifying Properties of Parallel Programs: An Axiomatic Approach*,
+  Communications of the ACM 19(5), 1976, <https://doi.org/10.1145/360051.360224>. Variables that exist
+  only for the proof, the ancestors of Chapter 13's slips.
+- Leslie Lamport, *Proving the Correctness of Multiprocess Programs*, IEEE Transactions on Software
+  Engineering 3(2), 1977, <https://doi.org/10.1109/TSE.1977.229904>. Safety and liveness.
+- Rattle's programs `counter`, `cancel` and `cat`, in the repository under `rattle/tests/programs`.
+- `cap-std`, <https://github.com/cap-std/cap-std>, a standard library for Rust in which files and
+  the network are reached only through a value that one was given.
+
 ## Orders in Rust
 
 - *Announcing Rust 1.81.0*, 5 September 2024, <https://blog.rust-lang.org/2024/09/05/Rust-1.81.0/>.

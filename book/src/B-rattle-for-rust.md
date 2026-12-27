@@ -6,7 +6,7 @@ Rattle's guide and reference at the book's pin. Chapters 2 and 7 to 13 explain t
 
 > [!NOTE]
 > **Draft.** The tables follow Rattle's documentation. Those about crates, contracts and operators have
-> been tried in Chapters 2, 7 to 11 and 16. The others wait for Chapter 13.
+> been tried in Chapters 2, 7 to 13 and 16.
 
 ## Two dialects
 
@@ -185,6 +185,43 @@ function:
 
 If the file is missing, the compiler prints the record that it expects. Chapter 11 shows how to find
 the sentence.
+
+## Threads and locks
+
+| Type or function | What it is for |
+|---|---|
+| `Mutex<T>` | a lock around a value; the ghost invariant of `T` holds whenever nobody has the lock |
+| `let x = &mut *guard;` | one borrow for a whole change, so that the invariant is asked for once, at its end |
+| `thread::join(f, g)` | two closures on two threads; it returns when both have ended, and their clauses are its result |
+| `Half::pair()` | a ghost number in two parts, the slip and its counterpart, which only change together |
+| `HasKey`, with `ghost Key` and `ghost key` | the part of a value under a lock that never changes |
+| `KeyedMutex<T>`, `lock.with(closure)` | a lock whose key is known to all; in clauses `lock.now.first` |
+| `Mutex<T, Leveled>`, `Mutex::with_level` | a lock with a level, given as a ghost in `proofs/Invariants.antt` |
+| `total_if { n < this-call.lock_limit }` | ends, if a lock below level `n` may still be taken |
+| `guard.unlock()` | gives a lock with a level back; forgetting the guard is refused |
+
+`main` with `#[total]` is proved to be free of deadlock, if every thread gets its turn. Chapter 13 has a
+program for each line.
+
+## Effects and system calls
+
+| Clause or attribute | Meaning |
+|---|---|
+| none | confined: no input or output of its own |
+| `#[unconfined]` | anything; `println!` and every caller of it need this |
+| `spec { λ run. limited_to (λ _ _. no_effects) this-clauses run }` | only computes; one `λ` after `run` for each parameter |
+| `… (λ _. all_but system_calls) …` | anything except system calls of its own |
+| `requires io { P }` | the calls so far, `io.old`, fulfill `P` |
+| `ensures io { P }` | the calls at the end fulfill `P` |
+| `always io { P }` | the calls so far, `io.log`, fulfill `P` after each call; also for a function that never returns |
+| `specs/Allows.antt` | limits for a whole module |
+
+The names come from `Rattle.std.specs.System.Io`. In `specs/`, a statement about system calls is a
+function from `List Exchange` to types:
+
+```antt
+{{#include ../../code/rattle/ch13_print/specs/Lib.antt:5:7}}
+```
 
 ## Unsafe code
 

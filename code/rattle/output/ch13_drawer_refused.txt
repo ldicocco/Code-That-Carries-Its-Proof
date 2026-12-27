@@ -1,0 +1,29 @@
+error: `sell` has goals that its tactic doesn't prove
+  --> refused/ch13_drawer/src/lib.rt:14:1
+   |
+14 | pub fn sell(drawer: &Mutex<Drawer>, cents: u32) {
+   | ^
+      this-call : ThisCall
+      args : { drawer : RefValue (sync-mutex-Mutex-Value Drawer-Value sync-mutex-Unleveled-Value); cents : ℕ; }
+      ranges : { cents : args.cents < (2 ^ 32); }
+      lock-drawer : { result : sync-mutex-MutexGuard-Value Drawer-Value; ensures : { value : ⟦result.debt.is_owed ≡ false⟧ where result = lock-drawer.result; }; }
+      deref-drawer : { result : RefValue Drawer-Value; ensures : { value : ⟦deref_gives self.now result.now⟧ where self = { now = lock-drawer.result; }, result = deref-drawer.result; }; range-invariant : Drawer-invariant-as-written deref-drawer.result.now; range-cash : deref-drawer.result.now.cash < (2 ^ 32); range-booked : deref-drawer.result.now.booked < (2 ^ 32); }
+      if-cash-le1000000 : { is : deref-drawer.result.now.cash ≤ 1000000; }
+      if-cents-le1000000 : { is : args.cents ≤ 1000000; }
+      borrow-deref_mut : { new : sync-mutex-MutexGuard-Value Drawer-Value; }
+      deref_mut-drawer : { result : MutValue Drawer-Value; ensures : ⟦value : deref_mut_gives self.old result.old; writes_back self.old result.new self.new⟧ where self = { old = lock-drawer.result; new = borrow-deref_mut.new; }, result = deref_mut-drawer.result; range-invariant; range-cash; range-booked; }
+    goal invariant_of-drawer, line 17 : Drawer-invariant-as-written { cash = deref_mut-drawer.result.old.cash + args.cents; booked = deref_mut-drawer.result.old.booked; }
+      -- the invariant of `Drawer` is ⟦balanced : cash ≡ booked⟧
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- The hypotheses hold, and the goal fails, where it asks for `std.Path.◌≡◌ (Prim.Native.Nat.◌+◌ known.deref_mut-drawer.result.old.cash known.args.cents) known.deref_mut-drawer.result.old.booked`
+      -- at `known.args.cents` = `1`, `known.deref_mut-drawer.result.old.cash` = `0`, `known.deref_mut-drawer.result.old.booked` = `0`, `known.lock-drawer.result.debt.is_owed` = `std.Bool.false`, `known.deref-drawer.result.now.cash` = `0`, `known.deref-drawer.result.now.booked` = `0`
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.ch13_drawer.crate.needs use sell-invariant_of-drawer-goal
+      pub sell-invariant_of-drawer {𝓁} : sell-invariant_of-drawer-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      sell-invariant_of-drawer known = grind_qf
+
+found 1 error

@@ -1,0 +1,57 @@
+error: `to_the_bar` has goals that its tactic doesn't prove
+ --> refused/ch13_levels/src/lib.rt:7:1
+  |
+7 | pub fn to_the_bar(bar: &Mutex<u32, Leveled>, hall: &Mutex<u32, Leveled>)
+  | ^
+      this-call : ThisCall
+      args : { bar : RefValue (sync-mutex-Mutex-Value ℕ sync-mutex-Leveled-Value); hall : RefValue (sync-mutex-Mutex-Value ℕ sync-mutex-Leveled-Value); }
+      requires : ⟦(bar.now ≡ specs.at_level 1) × (hall.now ≡ specs.at_level 0)⟧ where bar = args.bar, hall = args.hall
+      lock-from : { result : sync-mutex-MutexGuard-Value ℕ; lock_limit : ℕ; ensures : { value : sync-mutex-impl-Mutex-T-Leveled-lock-ensures-as-written ℕ { } (with_lock_limit this-call lock-from.lock_limit) args.hall lock-from.result; }; }
+    goal lock-to-ends, line 12 : ((⟦2 < this-call.lock_limit⟧) ⊎ (IsOwing ((sync-mutex-impl-Mutex-T-Leveled-lock-debt ℕ lock-from.result) ∷ []))) → (sync-mutex-impl-Mutex-T-Leveled-lock-total_if-as-written ℕ (while_holding this-call ((sync-mutex-impl-Mutex-T-Leveled-lock-debt ℕ lock-from.result) ∷ [])) args.bar)
+      -- to rule out deadlock, a thread takes locks in order of falling level
+      -- so what this takes needs a known level, below that of any lock that is still held: `lock-from`
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- The hypotheses hold, and the goal fails, where it asks for
+      -- `Prim.Native.Nat.◌<◌ 2 (RattleChecker.Proofs.Locking.Guards.while_holding {𝓁} known.this-call (RattleTyping.Proofs.Citations.cons {𝓁, 0} (Rattle.std.contracts.sync-mutex-impl-Mutex-T-Leveled-lock-debt {𝓁} Prim.Native.Nat.ℕ known.lock-from.result) (RattleTyping.Proofs.Citations.empty_list {𝓁, 0} {A = RattleDescriptions.Locking.Debt}))).lock_limit`
+      -- at `(RattleChecker.Proofs.Locking.Guards.while_holding {𝓁} known.this-call (RattleTyping.Proofs.Citations.cons {𝓁, 0} (Rattle.std.contracts.sync-mutex-impl-Mutex-T-Leveled-lock-debt {𝓁} Prim.Native.Nat.ℕ known.lock-from.result) (RattleTyping.Proofs.Citations.empty_list {𝓁, 0} {A = RattleDe…`
+      -- = `1`, `known.this-call.lock_limit` = `2`, `known.lock-from.result.debt.is_owed` = `std.Bool.true`, `known.lock-from.result.debt.level` = `0`, `known.args.bar.now` = `std.Option.some 1`, `known.args.hall.now` = `std.Option.some 0`, `RattleLanguage.Options.is_some known.args.hall.now` = `std.Bool.true`, `Rattle.os.specs.Lock.Promising.level_or_zero known.args.hall.now`
+      -- = `0`
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.ch13_levels.crate.needs use to_the_bar-lock-to-ends-goal
+      pub to_the_bar-lock-to-ends {𝓁} : to_the_bar-lock-to-ends-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      to_the_bar-lock-to-ends known = grind_qf
+
+error: `look` has goals that its tactic doesn't prove
+  --> refused/ch13_levels/src/lib.rt:24:1
+   |
+24 | pub fn look(bar: &Mutex<u32, Leveled>) -> bool
+   | ^
+      this-call : ThisCall
+      args : { bar : RefValue (sync-mutex-Mutex-Value ℕ sync-mutex-Leveled-Value); }
+      requires : ⟦bar.now ≡ specs.at_level 1⟧ where bar = args.bar
+      lock-drawer : { result : sync-mutex-MutexGuard-Value ℕ; lock_limit : ℕ; ensures : { value : sync-mutex-impl-Mutex-T-Leveled-lock-ensures-as-written ℕ { } (with_lock_limit this-call lock-drawer.lock_limit) args.bar lock-drawer.result; }; }
+      deref-drawer : { result : RefValue ℕ; ensures : { value : ⟦deref_gives self.now result.now⟧ where self = { now = lock-drawer.result; }, result = deref-drawer.result; }; range : deref-drawer.result.now < (2 ^ 32); }
+      is_empty : { result : Bool; is : is_empty.result ≡ eqb deref-drawer.result.now 0; }
+      forget : { result : ⊤; }
+    goal lock-drawer-owes_nothing, line 31 : IsUnowed (sync-mutex-impl-Mutex-T-Leveled-lock-debt ℕ lock-drawer.result)
+      -- the guard goes to another function, line 30, which can't pay the lock's debt
+      -- if the lock has a level, call `unlock()` on the guard, or let it go out of scope
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- The hypotheses hold, and the goal fails, where it asks for `RattleChecker.Goals.Accounts.IsUnowed {𝓁} (Rattle.std.contracts.sync-mutex-impl-Mutex-T-Leveled-lock-debt {𝓁} Prim.Native.Nat.ℕ known.lock-drawer.result)`
+      -- at `known.lock-drawer.result.debt.is_owed` = `std.Bool.true`, `known.args.bar.now` = `std.Option.some 1`, `known.is_empty.result` = `std.Bool.true`, `Prim.Native.Nat.compare known.deref-drawer.result.now 0` = `Prim.Native.Nat.eq`, `native.Bool.eqb known.deref-drawer.result.now 0` = `std.Bool.true`, `RattleLanguage.Options.is_some known.args.bar.now` = `std.Bool.true`,
+      -- `known.lock-drawer.result.debt.level` = `1`, `Rattle.os.specs.Lock.Promising.level_or_zero known.args.bar.now`
+      -- = `1`, `known.deref-drawer.result.now` = `0`, `known.lock-drawer.result.value` = `0`
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.ch13_levels.crate.needs use look-lock-drawer-owes_nothing-goal
+      pub look-lock-drawer-owes_nothing {𝓁} : look-lock-drawer-owes_nothing-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      look-lock-drawer-owes_nothing known = grind_qf
+
+found 2 errors

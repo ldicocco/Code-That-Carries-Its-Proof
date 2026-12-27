@@ -1,0 +1,35 @@
+//! Chapter 13: a lock around a value that has an invariant.
+
+use std::sync::Mutex;
+
+// ANCHOR: type
+/// The cash in a drawer, and what the books say about it.
+#[derive(Drop)]
+pub struct Drawer {
+    cash: u32,
+    booked: u32,
+    ghost balanced: { cash ≡ booked },
+}
+// ANCHOR_END: type
+
+// ANCHOR: use
+pub fn sell(drawer: &Mutex<Drawer>, cents: u32) -> bool {
+    let mut guard = drawer.lock();
+    let drawer = &mut *guard;
+    match drawer.cash.checked_add(cents) {
+        None => false,
+        Some(cash) => {
+            drawer.cash = cash;
+            drawer.booked = cash;
+            true
+        }
+    }
+}
+
+pub fn is_balanced(drawer: &Mutex<Drawer>) -> bool
+    ensures { result ≡ true }
+{
+    let drawer = drawer.lock();
+    drawer.cash == drawer.booked
+}
+// ANCHOR_END: use

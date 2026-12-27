@@ -44,6 +44,7 @@ where the long version is.
 | induction as recursion | 10 | 3 |
 | proof irrelevance | 10 | 14 |
 | semantic types and `unsafe` | 32 | 12 |
+| an effect as a part of the type | 20 | 13 |
 
 ## Terms that differ
 

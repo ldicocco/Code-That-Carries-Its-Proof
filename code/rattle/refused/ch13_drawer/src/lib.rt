@@ -1,0 +1,21 @@
+//! Chapter 13: between two borrows, everybody may look.
+
+use std::sync::Mutex;
+
+/// The cash in a drawer, and what the books say about it.
+#[derive(Drop)]
+pub struct Drawer {
+    cash: u32,
+    booked: u32,
+    ghost balanced: { cash ≡ booked },
+}
+
+// ANCHOR: twice
+pub fn sell(drawer: &Mutex<Drawer>, cents: u32) {
+    let mut drawer = drawer.lock();
+    if drawer.cash <= 1_000_000 && cents <= 1_000_000 {
+        drawer.cash += cents;
+        drawer.booked += cents;
+    }
+}
+// ANCHOR_END: twice

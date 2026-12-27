@@ -1,0 +1,3 @@
+Verdict: the bytes of ch13_doors are verified.
+100 guests
+exit status 0

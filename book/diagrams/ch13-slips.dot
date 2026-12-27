@@ -1,0 +1,11 @@
+digraph G {
+  graph [bgcolor="white", fontname="Helvetica", fontsize=11, pad=0.2, nodesep=0.45, ranksep=0.7, rankdir=LR];
+  node  [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11,
+         color="#475569", fillcolor="#f1f5f9", penwidth=1.2, margin="0.14,0.07"];
+  edge  [color="#475569", fontname="Helvetica", fontsize=10, arrowsize=0.7];
+  l [label="left thread\nits slip: 31", fillcolor="#dcfce7", color="#15803d"];
+  k [label="under the lock\ncounterpart: 31  |  counterpart: 17\nguests: 48", fillcolor="#fef3c7", color="#b45309"];
+  r [label="right thread\nits slip: 17", fillcolor="#dcfce7", color="#15803d"];
+  l -> k [dir=both, label="always\nthe same"];
+  k -> r [dir=both, label="always\nthe same"];
+}

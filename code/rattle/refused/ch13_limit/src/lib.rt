@@ -1,0 +1,9 @@
+//! Chapter 13: a function that claims to do nothing but compute, and needs memory.
+
+// ANCHOR: limit
+pub fn copy(prices: &[u32]) -> Vec<u32>
+    spec { λ run. limited_to (λ _ _. no_effects) this-clauses run }
+{
+    prices.to_vec()
+}
+// ANCHOR_END: limit

@@ -1,0 +1,58 @@
+//! Chapter 13: two locks, two threads, and nobody waits forever.
+
+#![total]
+
+use std::sync::{Leveled, Mutex};
+use std::thread;
+
+// ANCHOR: note
+/// Takes a note out of the bar's drawer and puts it into the one in the hall.
+fn to_the_hall(bar: &Mutex<u32, Leveled>, hall: &Mutex<u32, Leveled>)
+    requires { (bar.now ≡ specs.at_level 1) × (hall.now ≡ specs.at_level 0) }
+    total_if { 2 < this-call.lock_limit }
+{
+    let mut from = bar.lock();
+    let mut to = hall.lock();
+    if *from >= 5000 && *to <= 100_000 {
+        *from -= 5000;
+        *to += 5000;
+    }
+    to.unlock();
+    from.unlock();
+}
+// ANCHOR_END: note
+
+// ANCHOR: back
+/// The way back. It takes the locks in the same order.
+fn to_the_bar(bar: &Mutex<u32, Leveled>, hall: &Mutex<u32, Leveled>)
+    requires { (bar.now ≡ specs.at_level 1) × (hall.now ≡ specs.at_level 0) }
+    total_if { 2 < this-call.lock_limit }
+{
+    let mut to = bar.lock();
+    let mut from = hall.lock();
+    if *from >= 5000 && *to <= 100_000 {
+        *from -= 5000;
+        *to += 5000;
+    }
+    from.unlock();
+    to.unlock();
+}
+// ANCHOR_END: back
+
+// ANCHOR: main
+fn main() -> u8 {
+    let bar = Mutex::with_level(20_000);
+    let hall = Mutex::with_level(10_000);
+    thread::join(
+        ||
+            requires { (bar.now ≡ specs.at_level 1) × (hall.now ≡ specs.at_level 0) }
+            total_if { 2 < this-call.lock_limit }
+        { to_the_hall(&bar, &hall) },
+        ||
+            requires { (bar.now ≡ specs.at_level 1) × (hall.now ≡ specs.at_level 0) }
+            total_if { 2 < this-call.lock_limit }
+        { to_the_bar(&bar, &hall) },
+    );
+    7
+}
+// ANCHOR_END: main

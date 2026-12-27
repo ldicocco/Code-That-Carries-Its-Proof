@@ -1,0 +1,31 @@
+error: `enter_left-closure-2-FnOnce-call_once` has goals that its tactic doesn't prove
+  --> refused/ch13_two_steps/src/lib.rt:34:18
+   |
+34 |     evening.with(move |evening|
+   |                  ^
+      this-call : ThisCall
+      args : { self : enter_left-closure-2-Value (MutValue (algebra-Element-Value algebra-Halves-Value)) ℕ; parameter-1 : TupleOf (cons (MutValue Evening-Value) nil); }
+      requires : ⟦(slip.old.name ≡ evening.old.left.name) × (count slip.old < 50); guests ≤ 100⟧ where self = args.self, arguments = args.parameter-1
+      ranges : { self-guests : args.self.guests < (2 ^ 32); parameter-1-field-0-invariant : Evening-invariant-as-written args.parameter-1.old; parameter-1-field-0-guests : args.parameter-1.old.guests < (2 ^ 32); }
+      borrow-advance : { new : algebra-Element-Value algebra-Halves-Value; }
+      borrow-advance-2 : { new : algebra-Element-Value algebra-Halves-Value; }
+      advance : { result : ⊤; ensures : { value : ⟦specs.halves.Updates (λ count. count + 1) self.old other.old self.new other.new⟧ where self = { old = args.self.slip.old; new = borrow-advance-2.new; }, other = { old = args.parameter-1.old.left; new = borrow-advance.new; }; }; }
+    goal invariant_of-evening, line 34 : Evening-invariant-as-written { guests = args.self.guests + 1; left = borrow-advance.new; right = args.parameter-1.old.right; }
+      -- the invariant of `Evening` is ⟦adds_up : guests ≡ count left + count right; not_too_many : (count left ≤ 50) × (count right ≤ 50)⟧
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- The hypotheses hold, and the goal fails, where it asks for `std.Path.◌≡◌ (Prim.Native.Nat.◌+◌ known.args.self.guests 1) (Prim.Native.Nat.◌+◌ (Rattle.core.specs.Threads.Algebra.Halves.count known.borrow-advance.new) (Rattle.core.specs.Threads.Algebra.Halves.count known.args.parameter-1.old.right))`
+      -- at `Prim.Native.Nat.◌-◌ (RattleOwnership.Model.number_of known.args.parameter-1.old.right.part) 1` = `0`
+      -- `Prim.Native.Nat.◌-◌ (RattleOwnership.Model.number_of known.borrow-advance.new.part) 1` = `1`, `RattleOwnership.Model.number_of known.args.parameter-1.old.right.part` = `0`
+      -- `RattleOwnership.Model.number_of known.borrow-advance.new.part` = `2`, `known.args.self.guests` = `1`, `known.borrow-advance.new.part` = `RattleOwnership.Model.number 2`
+      -- `known.args.parameter-1.old.right.part` = `RattleOwnership.Model.number 0`, `known.args.parameter-1.old.left.part` = `RattleOwnership.Model.number 0`, `known.args.self.slip.old.part` = `RattleOwnership.Model.number 1`, `RattleOwnership.Model.number_of known.args.self.slip.old.part`
+      -- = `1`, `known.borrow-advance-2.new.part` = `RattleOwnership.Model.number 2`, `RattleOwnership.Model.number_of known.borrow-advance-2.new.part` = `2`, and 5 more terms
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.ch13_two_steps.crate.needs use enter_left-closure-2-FnOnce-call_once-invariant_of-evening-goal
+      pub enter_left-closure-2-FnOnce-call_once-invariant_of-evening {𝓁} : enter_left-closure-2-FnOnce-call_once-invariant_of-evening-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      enter_left-closure-2-FnOnce-call_once-invariant_of-evening known = grind_qf
+
+found 1 error

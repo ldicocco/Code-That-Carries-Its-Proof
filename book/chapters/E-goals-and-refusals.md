@@ -6,8 +6,7 @@ context. This appendix shows how they are built, so that you find the one line t
 matters. All AnTT messages here are captured from the files in `code/antt/messages`.
 
 > [!NOTE]
-> **Draft.** The section on Rattle has captured goals from the crates of Chapters 2, 7 to 11 and 16. Those
-> about what a call may do will follow with Chapter 13.
+> **Draft.** The section on Rattle has captured goals from the crates of Chapters 2, 7 to 13 and 16.
 
 ## The parts of a goal
 
@@ -154,7 +153,7 @@ known at that place in the program. The names are made from the code:
 | `overflow_shl-x` | that a shift is less than the width |
 | `invariant_of-x` | that the changed value `x` meets the invariant of its type; the line below the goal quotes it |
 | `prove` | the fact in a `prove!` |
-| `…-allowed` | that a call that may panic or not end is allowed here: `panic!abort-allowed` for a `panic!` |
+| `…-allowed` | that a call that may panic, not end or ask the system is allowed here: `panic!abort-allowed` for a `panic!` |
 
 An open goal comes with everything that is known there, one named entry on a line. The goal itself is
 the last line that counts. This is what the compiler prints about Chapter 16's function when the limit
@@ -245,6 +244,9 @@ Some refusals come from the front end, before there are any goals:
 | "a value that can't be dropped is lost here" | a linear value is still there at this `?`, `return` or end of a scope; the note says where it came from (Chapter 10) |
 | "this assignment would lose a value …" | the old value of a linear type is overwritten; use `mem::replace` |
 | "`f` is recursive and has to end, so it needs a size" | a `#[total]` function calls itself; write `f-size` in `proofs/Invariants.antt` (Chapter 11) |
+| "the function around this uses `…`, which may do any IO" | a confined function calls an unconfined one; pass the result out, or mark both (Chapter 13) |
+| "to rule out deadlock, a thread takes locks in order of falling level" | the lock that is taken has no level below those that are held (Chapter 13) |
+| "the guard goes to another function, line 30, which can't pay the lock's debt" | a lock with a level has to be given back by `unlock` or at the end of a scope |
 | "`.cents` projects from a record, but this has type …" | a clause, or a derived impl, names a field of a type whose model has no such field |
 
 Three causes account for most of the goals that stay open:

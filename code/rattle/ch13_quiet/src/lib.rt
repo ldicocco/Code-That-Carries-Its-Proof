@@ -1,0 +1,18 @@
+//! Chapter 13: functions that say what they do not do.
+
+// ANCHOR: limit
+pub fn total(price: u32, tip: u32) -> u32
+    requires { price + tip < 2 ^ 32 }
+    ensures { result ≡ price + tip }
+    spec { λ run. limited_to (λ _ _ _. no_effects) this-clauses run }
+{
+    price + tip
+}
+
+/// It needs memory, and may fail to get it. It never asks the system for anything else.
+pub fn copy(prices: &[u32]) -> Vec<u32>
+    spec { λ run. limited_to (λ _ _. all_but system_calls) this-clauses run }
+{
+    prices.to_vec()
+}
+// ANCHOR_END: limit

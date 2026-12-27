@@ -1,0 +1,12 @@
+from RattleGenerated.Prelude use ThisTarget
+mod invariants ⦃this_target : ThisTarget⦄ where
+from Rattle.ch13_levels.crate.given use main-given
+from Rattle.ch13_levels.specs use at_level
+
+-- ANCHOR: levels
+abbrev pub main {𝓁} : main-given {𝓁}
+main = record {
+  with_level-bar-ghosts = record { level = at_level 1 };
+  with_level-hall-ghosts = record { level = at_level 0 };
+}
+-- ANCHOR_END: levels

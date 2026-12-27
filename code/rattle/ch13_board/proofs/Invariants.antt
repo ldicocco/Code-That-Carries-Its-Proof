@@ -1,0 +1,9 @@
+from RattleGenerated.Prelude use ThisTarget
+mod invariants ⦃this_target : ThisTarget⦄ where
+from Rattle.ch13_board.crate.given use board-given
+from Rattle.ch13_board.specs use OnlyPrints
+
+-- ANCHOR: loop
+abbrev pub board {𝓁} : board-given {𝓁, _}
+board = record { loop = λ now. OnlyPrints now.io.now }
+-- ANCHOR_END: loop

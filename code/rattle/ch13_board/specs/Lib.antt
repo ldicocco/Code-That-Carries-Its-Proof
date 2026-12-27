@@ -1,0 +1,12 @@
+pub use Rattle.std.specs.System.Io as io
+from Rattle.std.specs.System.Io use Exchange, is_transfer
+from RattleLanguage.Options use all
+from std.Bool use true
+from std.List use List
+from std.Path use ◌≡◌
+
+-- ANCHOR: only
+-- Each call so far has been a write to standard output.
+abbrev pub OnlyPrints : List Exchange → Type 0
+OnlyPrints calls = all (is_transfer "write" 1) calls ≡ true
+-- ANCHOR_END: only

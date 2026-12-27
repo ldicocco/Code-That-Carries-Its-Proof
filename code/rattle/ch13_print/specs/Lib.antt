@@ -1,0 +1,7 @@
+from RattleDenotation.Platform use Exchange
+pub use Rattle.std.specs.System.Io as io
+from std.List use List, [], ◌∷◌
+
+-- One call, on standard output, with the four bytes of "480" and the end of the line.
+abbrev pub PrintsPrice : List Exchange → Type 0
+PrintsPrice calls = io.Writes 1 [ 52, 56, 48, 10 ] [] calls

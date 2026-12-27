@@ -1,0 +1,3 @@
+Verdict: the bytes of ch13_print are verified.
+480
+exit status 0

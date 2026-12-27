@@ -1,0 +1,8 @@
+error: the function around this uses `std::fmt::printing::output::impl-Arguments::begin`, which may do any IO
+ --> refused/ch13_quiet/src/lib.rt:8:5
+  |
+8 |     println!("somebody ate for {}", price);
+  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    mark the function `#[unconfined]`
+
+found 1 error

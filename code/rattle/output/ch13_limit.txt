@@ -1,0 +1,21 @@
+error: `copy` has goals that its tactic doesn't prove
+ --> refused/ch13_limit/src/lib.rt:4:1
+  |
+4 | pub fn copy(prices: &[u32]) -> Vec<u32>
+  | ^
+      this-call : ThisCall
+      args : { prices : slice-RefSlice-Value ℕ; }
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      ranges : { prices-length : (2 * (length args.prices.now)) < (address_space target); prices-items : EachItem ℕ (λ item. item < (2 ^ 32)) args.prices.now; }
+    goal to_vec-allowed, line 7 : DoesNoMore (slice-impl-ToVec-for-a-T-to_vec-allows ℕ (clone-impl-Clone-for-T-members ℕ) this-call args.prices) (copy-allows this-call args.prices)
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.ch13_limit.crate.needs use copy-to_vec-allowed-goal
+      pub copy-to_vec-allowed {𝓁} : copy-to_vec-allowed-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      copy-to_vec-allowed known = grind_qf
+
+found 1 error

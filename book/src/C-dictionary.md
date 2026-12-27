@@ -145,6 +145,18 @@ How the verifiers of Chapter 17 and Rattle write the same things about a paramet
 | step over a load, a store | `loading`, `storing` | `loading`, `storing` |
 | change what is held | `trading` | `have [ ins ] [ outs ]`, `update` |
 
+## Threads and effects
+
+| Read | Rattle | Lean 4 |
+|---|---|---|
+| does no input or output | no mark | a type without `IO` |
+| may do some | `#[unconfined]`, or a clause with `io` | `IO α` |
+| what it has done so far | `io.log`, a list of system calls | nothing in the type `IO α` says it |
+| at every moment | `always io { … }` | a theorem about every run of a model |
+| a lock | `Mutex<T>` | `Std.Mutex α` |
+| what a lock guards | the ghost invariant of `T` | an invariant of the model |
+| all schedules | the clauses of `thread::join` | an induction over the list of steps |
+
 ## Numbers
 
 | | AnTT, native | AnTT, unary | Lean 4 |

@@ -1,0 +1,51 @@
+error: `two_guests` has goals that its tactic doesn't prove
+ --> refused/ch13_gap/src/lib.rt:7:1
+  |
+7 | pub fn two_guests() -> u32
+  | ^
+    -- the contract of `two_guests-closure-1-FnOnce-call_once`, from its body:
+      this-call : ThisCall
+      args : { self : two_guests-closure-1-Value (RefValue (sync-mutex-Mutex-Value ℕ sync-mutex-Unleveled-Value)); parameter-1 : ⊤; }
+      requires : ⟦pre self arguments⟧ where self = args.self, arguments = args.parameter-1
+      lock : { result : sync-mutex-MutexGuard-Value ℕ; ensures : { value : ⟦result.debt.is_owed ≡ false⟧ where result = lock.result; }; }
+      borrow-deref_mut : { new : sync-mutex-MutexGuard-Value ℕ; }
+      deref_mut-lock : { result : MutValue ℕ; ensures : ⟦value : deref_mut_gives self.old result.old; writes_back self.old result.new self.new⟧ where self = { old = lock.result; new = borrow-deref_mut.new; }, result = deref_mut-lock.result; range : deref_mut-lock.result.old < (2 ^ 32); }
+    requires overflow_add-lock, line 11 : (deref_mut-lock.result.old + 1) < (2 ^ 32)
+      end-value : deref_mut-lock.result.new ≡ deref_mut-lock.result.old + 1
+      drop-value : ⟦dropped self⟧ where self = borrow-deref_mut.new
+    returns, line 11 : { }
+    -- the contract of `two_guests-closure-2-FnOnce-call_once`, from its body:
+      this-call : ThisCall
+      args : { self : two_guests-closure-2-Value (RefValue (sync-mutex-Mutex-Value ℕ sync-mutex-Unleveled-Value)); parameter-1 : ⊤; }
+      requires : ⟦pre self arguments⟧ where self = args.self, arguments = args.parameter-1
+      lock : { result : sync-mutex-MutexGuard-Value ℕ; ensures : { value : ⟦result.debt.is_owed ≡ false⟧ where result = lock.result; }; }
+      borrow-deref_mut : { new : sync-mutex-MutexGuard-Value ℕ; }
+      deref_mut-lock : { result : MutValue ℕ; ensures : ⟦value : deref_mut_gives self.old result.old; writes_back self.old result.new self.new⟧ where self = { old = lock.result; new = borrow-deref_mut.new; }, result = deref_mut-lock.result; range : deref_mut-lock.result.old < (2 ^ 32); }
+    requires overflow_add-lock, line 11 : (deref_mut-lock.result.old + 1) < (2 ^ 32)
+      end-value : deref_mut-lock.result.new ≡ deref_mut-lock.result.old + 1
+      drop-value : ⟦dropped self⟧ where self = borrow-deref_mut.new
+    returns, line 11 : { }
+    -- the goals of `two_guests`:
+      this-call : ThisCall
+      new-guests : { result : sync-mutex-Mutex-Value ℕ sync-mutex-Unleveled-Value; }
+    goal join-requires, line 11 : ⟦First-FnOnce.pre first tt × Second-FnOnce.pre second tt⟧ where first = { guests = { now = new-guests.result; }; }, second = { guests = { now = new-guests.result; }; }
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- The hypotheses hold, and the goal fails, where it asks for `Prim.Native.Nat.◌<◌ (Prim.Native.Nat.◌+◌ before.deref_mut-lock.result.old 1) (Prim.Native.Nat.◌^◌ 2 32)`
+      -- at `before.deref_mut-lock.result.old` = `4294967295`, `before.lock.result.debt.is_owed` = `std.Bool.false`, `before.lock.result.value` = `4294967295`
+      join : { result : TupleOf (cons ⊤ (cons ⊤ nil)); ensures : { value : ⟦First-FnOnce.post first tt result.0 × Second-FnOnce.post second tt result.1⟧ where first = { guests = { now = new-guests.result; }; }, second = { guests = { now = new-guests.result; }; }, result = join.result; }; }
+      into_inner : { result : ℕ; range : into_inner.result < (2 ^ 32); }
+    goal returns, line 12 : ⟦result ≡ 2⟧ where result = into_inner.result
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- The hypotheses hold, and the goal fails, where it asks for `Rattle.ch13_gap.contracts.two_guests-ensures-as-written {𝓁} record {} known.this-call known.into_inner.result`
+      -- at `known.into_inner.result` = `3`, `known.join.ensures.value.0.lower.deref_mut-lock.result.new` = `1`, `known.join.ensures.value.1.lower.deref_mut-lock.result.new` = `1`, `known.join.ensures.value.0.lower.lock.result.debt.is_owed` = `std.Bool.false`, `known.join.ensures.value.1.lower.lock.result.debt.is_owed` = `std.Bool.false`, `known.join.ensures.value.0.lower.deref_mut-lock.result.old` =
+      -- `0`, `known.join.ensures.value.1.lower.deref_mut-lock.result.old` = `0`, `known.join.ensures.value.0.lower.lock.result.value` = `0`, `known.join.ensures.value.1.lower.lock.result.value` = `0`
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.ch13_gap.crate.needs use two_guests-join-requires-goal
+      pub two_guests-join-requires {𝓁} : two_guests-join-requires-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      two_guests-join-requires known = grind_qf
+
+found 1 error

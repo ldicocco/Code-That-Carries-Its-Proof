@@ -1,0 +1,29 @@
+from RattleGenerated.Prelude use ThisTarget
+mod invariants ⦃this_target : ThisTarget⦄ where
+
+from Prim.Native.Nat use ◌≤◌
+use Rattle.ch13_doors.crate.given as given
+from Rattle.core.specs.Threads.Algebra.Halves use count
+from std.Path use ◌≡◌
+
+-- ANCHOR: loops
+abbrev pub left_door {𝓁} : given.left_door-given {𝓁, _}
+left_door = record {
+  loop-done = λ now.
+      (now.slip.name ≡ now.args.slip.name) × (count now.slip ≡ now.done) × (now.done ≤ 50);
+}
+-- ANCHOR_END: loops
+
+abbrev pub right_door {𝓁} : given.right_door-given {𝓁, _}
+right_door = record {
+  loop-done = λ now.
+      (now.slip.name ≡ now.args.slip.name) × (count now.slip ≡ now.done) × (now.done ≤ 50);
+}
+
+-- ANCHOR: compare
+abbrev pub total-closure-1-FnOnce-call_once {𝓁} : given.total-closure-1-FnOnce-call_once-given {𝓁}
+total-closure-1-FnOnce-call_once = record {
+  update-ghosts = record { change = λ n. n };
+  update-2-ghosts = record { change = λ n. n };
+}
+-- ANCHOR_END: compare

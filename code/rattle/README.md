@@ -69,6 +69,18 @@ goal. `output/` has what the compiler printed, written by the harness.
 | `refused/ch11_recursion` | 11 | a function that calls itself, without a size |
 | `refused/ch11_collatz` | 11 | a loop for which nobody has a measure |
 | `refused/ch11_search` | 11 | three mistakes in a binary search |
+| `ch13_drawer` | 13 | a lock around a value that has an invariant |
+| `ch13_doors` | 13 | two doors, two threads, one number of guests |
+| `ch13_levels` | 13 | two locks, two threads, and nobody waits forever; the exit status is 7 |
+| `ch13_quiet` | 13 | functions that say what they do not do |
+| `ch13_print` | 13 | a program that says what it prints |
+| `ch13_board` | 13 | a program that never ends, and what it promises |
+| `refused/ch13_drawer` | 13 | between two borrows, everybody may look |
+| `refused/ch13_gap` | 13 | what one knows about a number behind a lock |
+| `refused/ch13_two_steps` | 13 | an update that is lost, although every access is under the lock |
+| `refused/ch13_levels` | 13 | locks in the wrong order, and one that is never given back |
+| `refused/ch13_quiet` | 13 | a function that prints and does not say so |
+| `refused/ch13_limit` | 13 | a function that claims to do nothing but compute, and needs memory |
 | `ch16_split` | 16 | the bill, split in place; its contract uses `Fair` from `code/antt/src/Ch16.antt` |
 | `ch16_bill` | 16 | a program that calls it |
 | `refused/ch16_naive` | 16 | the remainder is lost: the goal `fair` stays open |

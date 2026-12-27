@@ -1,0 +1,6 @@
+from Prim.Native.Nat use ℕ
+pub from Rattle.std.specs.Concurrency.Mutex use MaybeLevel
+from std.Option use some
+
+abbrev pub at_level : ℕ → MaybeLevel
+at_level n = some n

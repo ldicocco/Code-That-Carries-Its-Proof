@@ -1,0 +1,2 @@
+The theorem of ch13_board is checked.
+The types of its code are checked.

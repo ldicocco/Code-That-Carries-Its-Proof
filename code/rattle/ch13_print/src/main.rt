@@ -1,0 +1,13 @@
+//! Chapter 13: a program that says what it prints.
+
+use std::io;
+
+// ANCHOR: main
+#[never_panics]
+fn main() -> u8
+    always io { specs.io.Own specs.PrintsPrice io.log }
+{
+    let _ = io::write(1, b"480\n");
+    0
+}
+// ANCHOR_END: main

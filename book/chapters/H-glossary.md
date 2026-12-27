@@ -27,6 +27,9 @@ is a certificate. (Chapter 1)
 **Certified.** Said of a result that comes together with evidence of its properties, or of a
 function that returns such a result. (Chapter 5)
 
+**Confined.** Said of a function that does no input or output of its own. In Rattle this is the case
+unless it is marked. (Chapter 13)
+
 **Congruence closure.** A procedure that sorts terms into classes of equals, and merges the
 results of calls whose arguments are in the same classes. (Chapter 15)
 
@@ -47,6 +50,8 @@ and a proof for each operation. (Chapter 9)
 
 **De Bruijn criterion.** The design in which a proof assistant writes complete proofs that a small,
 independent program can check. (Chapter 14)
+
+**Deadlock.** A circle of threads, each of which waits for a lock that the next one holds. (Chapter 13)
 
 **Decision procedure.** A program that answers every question of a certain form, with a proof or
 a counterexample. (Chapter 15)
@@ -72,6 +77,8 @@ kernel checks. It fills in implicit arguments and runs tactics. (Chapter 14)
 **Extraction.** Turning a program in one language into a model in another, about which
 theorems are proved. Aeneas extracts Lean from Rust. (Chapter 17)
 
+**Fairness.** The assumption that every thread that could run gets its turn at some time. (Chapter 13)
+
 **Family.** A function from values to types, such as `Vect A`, which takes a length to the type
 of the lists of that length. A predicate is a family too. (Chapter 5)
 
@@ -88,6 +95,9 @@ ends by giving up. (Chapter 11)
 
 **Ghost.** Something that exists only in proofs and not when the program runs: a ghost field,
 a ghost parameter, a ghost member of a trait. (Chapter 9)
+
+**Ghost share.** A ghost that is owned in parts, such as a slip and its counterpart, so that a thread can
+know something about data that others change. (Chapter 13)
 
 **Goal.** A statement that remains to be proved, together with what is known. (Chapters 2 and 4)
 
@@ -112,8 +122,8 @@ one. In AnTT it is a recursive call. (Chapter 3)
 **Instability.** The tendency of a proof by search to fail after a change that means nothing,
 such as a new name. (Chapter 15)
 
-**Invariant.** A fact that holds of every value of a type, or before every round of a loop.
-(Chapters 9 and 11)
+**Invariant.** A fact that holds of every value of a type, before every round of a loop, or whenever a
+lock is free. (Chapters 9, 11 and 13)
 
 **Kernel.** The small part of a proof assistant that decides whether a term has a type.
 Everything else may contain mistakes without making a false statement provable. (Chapter 14)
@@ -122,8 +132,17 @@ Everything else may contain mistakes without making a false statement provable. 
 transitive. Rust states laws in the documentation, Rattle and Lean as members that need a proof.
 (Chapter 9)
 
+**Level.** A number for a lock. If every thread takes its locks in falling order, no deadlock is possible.
+(Chapter 13)
+
 **Linear.** A value that must be used exactly once. This is Rattle's default. It means "not lost
 silently", and not "always used up in the end". (Chapter 10)
+
+**Liveness property.** That something happens at some time, such as that a program ends. Compare *safety
+property*. (Chapter 13)
+
+**Lost update.** A change that disappears because another thread has read the value before and writes it
+after. It needs no data race. (Chapter 13)
 
 **Measure.** A natural number that gets smaller with each round of a loop or each recursive call,
 which shows that it ends. Also called a variant, and in Rattle a size if it belongs to a function.
@@ -186,6 +205,11 @@ and 9)
 
 **Safety.** The property of a program that it has no undefined behavior, whatever its input. It says
 nothing about whether the results are right. (Chapter 2)
+
+**Safety property.** That something never happens, such as a wrong output. In Rattle, `always` states one.
+(Chapter 13)
+
+**Schedule.** The order in which the steps of several threads take place. (Chapter 13)
 
 **Separation logic.** A logic for programs with pointers in which a statement also says which
 memory it speaks about. (Chapter 12)

@@ -1,0 +1,11 @@
+//! Chapter 13: functions that do more than they say.
+
+// ANCHOR: loud
+pub fn total(price: u32, tip: u32) -> u32
+    requires { price + tip < 2 ^ 32 }
+    ensures { result ≡ price + tip }
+{
+    println!("somebody ate for {}", price);
+    price + tip
+}
+// ANCHOR_END: loud
