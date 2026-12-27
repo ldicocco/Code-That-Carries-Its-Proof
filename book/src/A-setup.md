@@ -1,15 +1,14 @@
-<!-- draft: rattle 3237c14 -->
+<!-- verified: rattle 3237c14 -->
 # Setting Up
 
 The book's code needs four toolchains: AnTT, Lean, Rust and Rattle. The first three run
-natively on almost any machine. Chapter 17 adds four verifiers for Rust. Rattle is a compiler for
+natively on almost any machine. Chapters 17 and 22 add verifiers for Rust. Rattle is a compiler for
 x86-64 Linux that has to be built from source. This appendix gives you Docker images, so that you can
 run everything on any computer that has Docker, including a Mac with Apple silicon.
 
-> [!NOTE]
-> **Draft.** This has been run on a Mac with an Apple M4 Pro, and all times are from that machine. Two
-> things are still missing: the second check of the AnTT proofs with an x86-64 image, which is described
-> below, and a run of everything on an x86-64 computer.
+All of it has been run on one machine, a Mac with an Apple M4 Pro, and all times are from there. What is
+compiled for x86-64 ran on it under Rosetta. On computers with an x86-64 processor only the Rust and the Lean
+examples have run so far, on GitHub's machines after every change.
 
 ## What you need for which chapter
 
@@ -18,7 +17,7 @@ run everything on any computer that has Docker, including a Mac with Apple silic
 | Rust examples | Rust 1.100 | anywhere |
 | Lean files | Lean 4.34.1, no Mathlib | anywhere |
 | AnTT proofs | the `workbench` image, or AnTT built from source | natively on arm64 and x86-64 |
-| Kani, Verus, Creusot and Aeneas | the `verifiers` image, for Chapter 17 only | natively on arm64 and x86-64 |
+| Kani, Verus, Creusot and Aeneas | the `verifiers` image, for Chapter 17 and one example of Chapter 22 | natively on arm64 and x86-64 |
 | Rattle crates | the compiler, bootstrapped once with `docker/bootstrap.sh` | x86-64 Linux; on Apple silicon under Rosetta |
 
 If you only want to read and to try the proofs, build `workbench` and skip the rest of
@@ -68,8 +67,10 @@ docker build --platform linux/amd64 --target workbench -t rattle-book/workbench:
 python3 tools/run_examples.py --kind antt antt-message --platform linux/amd64
 ```
 
-Building that image compiles AnTT with an emulated compiler. Expect it to take several
-times as long as the native build.
+The compiler is emulated here too, but under Rosetta that cost nothing that we could notice: AnTT took 12
+minutes again. With this image all proofs of the book were accepted, by both kernels, and each file that must
+be refused was refused with the same message as in the native one. It is still the same Mac below, and
+Rosetta between the program and the processor.
 
 ### Rattle's demo compiler
 
@@ -83,7 +84,7 @@ RATTLE=/path/to/rattle code/x86-demo/run.sh
 
 ## The `verifiers` image
 
-Chapter 17 runs one function through Kani, Verus, Creusot and Aeneas. Each of them brings its own
+Chapter 17 runs one function through Kani, Verus, Creusot and Aeneas, and Chapter 22 uses Kani once more. Each of them brings its own
 version of Rust, Creusot brings OCaml and four solvers, and Aeneas its own Lean with a part of
 Mathlib. In an image of their own they get in nobody's way:
 
@@ -103,6 +104,7 @@ runs the tool, and leaves out what differs from run to run:
 docker run --rm -it -v "$PWD:/book" rattle-book/verifiers
 cd /book/code/verifiers
 ./check.sh kani split_into_is_fair
+./check.sh kani after discount           # Chapter 22
 ./check.sh verus split.rs
 ./check.sh creusot src/lib.rs
 ./check.sh aeneas SplitFair.lean
@@ -169,15 +171,20 @@ a second. By hand you use the script that the harness uses:
 ```sh
 docker exec -it rattle-book-rattle bash
 cd /book/code/rattle
-./check.sh verify ch02_max               # prove a program, make a verdict for its bytes, run it
-./check.sh prove ch16_split              # only the crate's theorem, and the types of its code
+./check.sh verify ch02_max               # prove a program, certify its bytes, run it
+./check.sh prove ch16_split              # only the theorem and types of this crate
 ./check.sh goals ch16_split              # every goal, before any proof
-./check.sh left ch16_split               # what the default tactic leaves, with what is known
+./check.sh left ch16_split               # what the default tactic leaves open
 ./check.sh run ch16_bill                 # compile without proofs, and run
+./check.sh verify ch21_day               # this program reads the crate's input.txt
 ```
 
 `prove` takes the contracts of the crates below for granted. `verify` also needs their theorems, joins
 all of them, and refuses if one is missing.
+
+Two more scripts lie beside it. `gate.sh` is the gate of Chapter 20, which compares a delivery with a
+statement that it must not change. `mutants.sh ch21_till` puts the ten mistakes of Chapter 21 into the till,
+one after the other, and says which of them the proof notices.
 
 To try something of your own, copy a crate, for example `ch02_max`, to a folder beside it, and change
 the name in its `BUILD.bazel`. A binary has its root in `src/main.rt` or `src/main.rs`, and a library in
@@ -207,8 +214,8 @@ seven programs were accepted and the seven wrong ones refused, as with the scrip
 the code of the library's functions, as hints for the optimizer, and our script leaves them out. Both
 versions have their verdict.
 
-The crates of Chapter 16 use the book's AnTT library, which is not declared for Bazel. For them
-`check.sh` is the only way here.
+The crates that split a sum fairly, in Chapters 9, 11, 16, 20 and 21, use the book's AnTT library, which is
+not declared for Bazel. For them `check.sh` is the only way here.
 
 ## Without Docker
 
@@ -227,8 +234,8 @@ maintain it. Several forks do. Those that we found on 26 December 2026 include O
 (`openrattleorg/rattle`), which describes itself as the most actively maintained one, and
 `xymoxy/rattle`, a port to Apple silicon with binaries to download, which says of itself
 that its ARM64 machine code "is tested, not proved". None of them is affiliated with
-Anthropic. The book uses the original at a fixed commit, so that what it says can be
-checked. If you use a fork, expect messages and library names to differ.
+Anthropic. The book uses the original at commit `3237c14`, so that what it says can be
+checked. `docker/Dockerfile` has the whole number, and the version of everything else. If you use a fork, expect messages and library names to differ.
 
 A binary that somebody else built is a program that you run on trust. Prefer to build from
 source, or run it in a container that has no access to your files.

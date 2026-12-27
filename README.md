@@ -81,7 +81,7 @@ explains again what matters here.
 
 | | Chapter | Status |
 |---|---|---|
-| A | [Setting Up](book/chapters/A-setup.md) | draft |
+| A | [Setting Up](book/chapters/A-setup.md) | verified |
 | B | [Rattle for Rust Programmers](book/chapters/B-rattle-for-rust.md) | verified |
 | C | [An AnTT, Lean and Rust Dictionary](book/chapters/C-dictionary.md) | verified |
 | D | [Tactics Side by Side](book/chapters/D-tactics.md) | verified |
