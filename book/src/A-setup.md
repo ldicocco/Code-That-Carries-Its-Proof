@@ -8,9 +8,8 @@ run everything on any computer that has Docker, including a Mac with Apple silic
 
 All of it has been run on one machine, a Mac with an Apple M4 Pro, and the times are from there
 unless we say otherwise. What is compiled for x86-64 ran on it under Rosetta. GitHub's machines have
-x86-64 processors. The Rust and the Lean examples run there after every change, and the AnTT proofs
-have run there once, on 27 December 2026. Rattle and the verifiers have not been tried on such a
-computer yet.
+x86-64 processors. The Rust and the Lean examples run there after every change. The AnTT proofs and
+the verifiers ran there on 27 December 2026. Rattle has not been tried on such a computer yet.
 
 ## What you need for which chapter
 
@@ -103,6 +102,12 @@ python3 tools/run_examples.py --kind verifier
 Creusot has no binaries and is compiled, together with its solvers, and so is Aeneas's library. On
 the M4 Pro with four of its processors that took 37 minutes, and 3 GB of memory are enough. The
 image occupies 20 GB. If you are here for the rest of the book, you can do without it.
+
+On GitHub's x86-64 machine the image took 18 minutes, and at commit `3b14fa1` of this book's
+repository all 15 cases were accepted or refused as they should be. One output is not the same
+there: Kani finds another counterexample for `naive_into`, as Chapter 17 says. The harness accepts
+other values on x86-64 and compares the rest. In a copy of the repository on GitHub you can repeat
+this as well, with the option of the workflow `CI` that builds the four tools.
 
 By hand you use the script that the harness uses. It copies the example to a temporary folder,
 runs the tool, and leaves out what differs from run to run:
