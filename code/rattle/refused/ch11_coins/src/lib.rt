@@ -1,0 +1,57 @@
+//! Chapter 11: one loop, and four invariants or measures that do not fit.
+
+#[total]
+pub fn too_weak(cents: u32) -> (u32, u32)
+    ensures all { result.0 * 200 + result.1 ≡ cents }
+    ensures rest { result.1 < 200 }
+{
+    let mut coins = 0;
+    let mut left = cents;
+    while left >= 200 {
+        left -= 200;
+        coins += 1;
+    }
+    (coins, left)
+}
+
+#[total]
+pub fn not_kept(cents: u32) -> (u32, u32)
+    ensures all { result.0 * 200 + result.1 ≡ cents }
+    ensures rest { result.1 < 200 }
+{
+    let mut coins = 0;
+    let mut left = cents;
+    while left >= 200 {
+        left -= 200;
+        coins += 1;
+    }
+    (coins, left)
+}
+
+#[total]
+pub fn not_at_first(cents: u32) -> (u32, u32)
+    ensures all { result.0 * 200 + result.1 ≡ cents }
+    ensures rest { result.1 < 200 }
+{
+    let mut coins = 0;
+    let mut left = cents;
+    while left >= 200 {
+        left -= 200;
+        coins += 1;
+    }
+    (coins, left)
+}
+
+#[total]
+pub fn not_smaller(cents: u32) -> (u32, u32)
+    ensures all { result.0 * 200 + result.1 ≡ cents }
+    ensures rest { result.1 < 200 }
+{
+    let mut coins = 0;
+    let mut left = cents;
+    while left >= 200 {
+        left -= 200;
+        coins += 1;
+    }
+    (coins, left)
+}

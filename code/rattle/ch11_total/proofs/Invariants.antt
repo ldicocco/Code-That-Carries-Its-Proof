@@ -1,0 +1,23 @@
+from RattleGenerated.Prelude use ThisTarget
+mod invariants ⦃this_target : ThisTarget⦄ where
+
+from book.Ch04 use sum
+from native.List use drop, length
+from Prim.Native.Nat use ◌+◌, ◌-◌
+from Rattle.ch11_total.crate.given use total-given, total_for-given
+from std.Path use ◌≡◌
+
+-- ANCHOR: while
+abbrev pub total {𝓁} : total-given {𝓁, _}
+total = record {
+  loop-i = λ now. now.total + sum (drop now.i now.prices.now) ≡ sum now.prices.now;
+  loop-i-measure = λ now. length now.prices - now.i;
+}
+-- ANCHOR_END: while
+
+-- ANCHOR: for
+abbrev pub total_for {𝓁} : total_for-given {𝓁, _}
+total_for = record {
+  loop-price = λ now. now.total + sum now.price-iterator ≡ sum now.prices.now;
+}
+-- ANCHOR_END: for

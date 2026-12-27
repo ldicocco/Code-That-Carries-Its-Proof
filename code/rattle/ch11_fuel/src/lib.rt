@@ -1,0 +1,17 @@
+//! Chapter 11: a loop that ends because it may give up.
+
+// ANCHOR: fuel
+#[total]
+pub fn steps(mut n: u64, mut fuel: u32) -> Option<u32> {
+    let mut steps = 0;
+    while fuel > 0 {
+        if n == 1 {
+            return Some(steps);
+        }
+        n = if n % 2 == 0 { n / 2 } else { n.wrapping_mul(3).wrapping_add(1) };
+        steps += 1;
+        fuel -= 1;
+    }
+    None
+}
+// ANCHOR_END: fuel

@@ -111,6 +111,10 @@ most likely to want:
 
 ## Logic of programs
 
+- Alan Turing, *Checking a Large Routine*, 1949, for the quantity that decreases. Quoted in Krzysztof Apt
+  and Ernst-Rüdiger Olderog, *Fifty Years of Hoare's Logic*, 2019, <https://arxiv.org/abs/1904.03917>.
+- Robert W. Floyd, *Assigning Meanings to Programs*, 1967. Invariants at the edges of a flowchart, and
+  proofs of termination.
 - C. A. R. Hoare, *An Axiomatic Basis for Computer Programming*, 1969.
 - C. A. R. Hoare, *Proof of Correctness of Data Representations*, Acta Informatica 1, 1972,
   <https://doi.org/10.1007/BF00289507>. Models of data types, called abstraction functions, and
@@ -131,6 +135,16 @@ most likely to want:
 - Ralf Jung and others, *RustBelt: Securing the Foundations of the Rust Programming
   Language*, POPL 2018, <https://plv.mpi-sws.org/rustbelt/>.
 - The Iris project, <https://iris-project.org/>.
+
+## Loops
+
+- Joshua Bloch, *Extra, Extra: Nearly All Binary Searches and Mergesorts are Broken*, 2 June 2006,
+  <https://research.google/blog/extra-extra-read-all-about-it-nearly-all-binary-searches-and-mergesorts-are-broken/>.
+- David Barina, *Improved verification limit for the convergence of the Collatz conjecture*, The Journal
+  of Supercomputing, 2025, <https://doi.org/10.1007/s11227-025-07337-0>.
+- Mostafijur Rahman Akhond, Saikat Chakraborty and Gias Uddin, *LLM For Loop Invariant Generation and
+  Fixing: How Far Are We?*, November 2025, <https://arxiv.org/abs/2511.06552>. A preprint. The numbers in
+  Chapter 11 are those of the best model in it, GPT-4o.
 
 ## Orders in Rust
 

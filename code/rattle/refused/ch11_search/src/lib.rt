@@ -1,0 +1,63 @@
+//! Chapter 11: the search with two mistakes.
+ghost { from Rattle.core.specs.Sequences.Slice use HasAt };
+
+#[total]
+pub fn stands_still(prices: &[u32], price: u32) -> Option<usize>
+    requires sorted {
+        (i j x y : ℕ) → HasAt prices.now i x → HasAt prices.now j y → i ≤ j → x ≤ y
+    }
+    ensures found { (i : ℕ) → result ≡ Some i → HasAt prices.now i price }
+    ensures absent { result ≡ None → (i : ℕ) → HasAt prices.now i price → ⊥ }
+{
+    let mut low = 0;
+    let mut high = prices.len();
+    while low < high {
+        let middle = low + (high - low) / 2;
+        let here = prices[middle];
+        if here == price {
+            return Some(middle);
+        }
+        if here < price {
+            low = middle;
+        } else {
+            high = middle;
+        }
+    }
+    None
+}
+
+#[total]
+pub fn one_too_far(prices: &[u32], price: u32) -> Option<usize>
+    requires sorted {
+        (i j x y : ℕ) → HasAt prices.now i x → HasAt prices.now j y → i ≤ j → x ≤ y
+    }
+    ensures found { (i : ℕ) → result ≡ Some i → HasAt prices.now i price }
+    ensures absent { result ≡ None → (i : ℕ) → HasAt prices.now i price → ⊥ }
+{
+    let mut low = 0;
+    let mut high = prices.len();
+    while low < high {
+        let middle = low + (high - low) / 2;
+        let here = prices[middle];
+        if here == price {
+            return Some(middle);
+        }
+        if here < price {
+            low = middle + 1;
+        } else {
+            high = middle - 1;
+        }
+    }
+    None
+}
+
+// ANCHOR: middle
+/// With numbers of 32 bits, as in the textbooks.
+#[total]
+pub fn middle(low: u32, high: u32) -> u32
+    requires { low ≤ high }
+    ensures { low ≤ result × result ≤ high }
+{
+    (low + high) / 2
+}
+// ANCHOR_END: middle

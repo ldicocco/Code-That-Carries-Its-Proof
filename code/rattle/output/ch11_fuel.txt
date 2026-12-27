@@ -1,0 +1,2 @@
+The theorem of ch11_fuel is checked.
+The types of its code are checked.

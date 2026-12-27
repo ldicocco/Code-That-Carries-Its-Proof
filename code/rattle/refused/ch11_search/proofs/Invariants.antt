@@ -1,0 +1,25 @@
+from RattleGenerated.Prelude use ThisTarget
+mod invariants ⦃this_target : ThisTarget⦄ where
+
+from native.List use length
+from Prim.Native.Nat use ℕ, ◌-◌, ◌<◌, ◌≤◌
+from Rattle.ch11_search.crate.given use one_too_far-given, stands_still-given
+from Rattle.core.specs.Sequences.Slice use HasAt
+
+abbrev pub stands_still {𝓁} : stands_still-given {𝓁, _}
+stands_still = record {
+  loop-low = λ now.
+      now.high ≤ length now.prices.now
+      × ((i x : ℕ) → HasAt now.prices.now i x → i < now.low → x < now.price)
+      × ((i x : ℕ) → HasAt now.prices.now i x → now.high ≤ i → now.price < x);
+  loop-low-measure = λ now. now.high - now.low;
+}
+
+abbrev pub one_too_far {𝓁} : one_too_far-given {𝓁, _}
+one_too_far = record {
+  loop-low = λ now.
+      now.high ≤ length now.prices.now
+      × ((i x : ℕ) → HasAt now.prices.now i x → i < now.low → x < now.price)
+      × ((i x : ℕ) → HasAt now.prices.now i x → now.high ≤ i → now.price < x);
+  loop-low-measure = λ now. now.high - now.low;
+}

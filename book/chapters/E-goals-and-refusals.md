@@ -6,8 +6,8 @@ context. This appendix shows how they are built, so that you find the one line t
 matters. All AnTT messages here are captured from the files in `code/antt/messages`.
 
 > [!NOTE]
-> **Draft.** The section on Rattle has captured goals from the crates of Chapters 2, 7 to 10 and 16. Those
-> about unsafe code and about what a call may do will follow with Chapters 11 and 13.
+> **Draft.** The section on Rattle has captured goals from the crates of Chapters 2, 7 to 11 and 16. Those
+> about what a call may do will follow with Chapter 13.
 
 ## The parts of a goal
 
@@ -149,6 +149,8 @@ known at that place in the program. The names are made from the code:
 | `loop-i-init` | that the invariant holds before the loop over `i` |
 | `loop-i-preserved` | that one round preserves it |
 | `loop-i-smaller` | that one round makes the measure smaller |
+| `loop-i-finite` | that the iterator of a `for` ends; the library knows this for a slice |
+| `f-smaller` | that the size is smaller when `f` calls itself |
 | `overflow_shl-x` | that a shift is less than the width |
 | `invariant_of-x` | that the changed value `x` meets the invariant of its type; the line below the goal quotes it |
 | `prove` | the fact in a `prove!` |
@@ -242,13 +244,21 @@ Some refusals come from the front end, before there are any goals:
 | "this impl owes `Ord`'s `total: …`; export …" | a law of the trait has no proof; the message says under which name the compiler looks for it |
 | "a value that can't be dropped is lost here" | a linear value is still there at this `?`, `return` or end of a scope; the note says where it came from (Chapter 10) |
 | "this assignment would lose a value …" | the old value of a linear type is overwritten; use `mem::replace` |
+| "`f` is recursive and has to end, so it needs a size" | a `#[total]` function calls itself; write `f-size` in `proofs/Invariants.antt` (Chapter 11) |
 | "`.cents` projects from a record, but this has type …" | a clause, or a derived impl, names a field of a type whose model has no such field |
 
 Three causes account for most of the goals that stay open:
 
 1. **A specification that is closed.** A plain `pub f` in `specs/` is opaque to proofs. Mark
    a shorthand `abbrev pub`, or prove a lemma about it.
-2. **A loop that says too little.** After a loop, only its invariant is known.
+2. **A loop that says too little.** After a loop, only its invariant is known. The message helps here:
+
+   ```text
+   -- at `known.args.cents` = `1`, `known.loop-left.coins` = `0`, `known.loop-left.left` = `0`
+   ```
+
+   If the tactic finds numbers for which the goal is false, and you know that the program never gets to
+   such a state, then the reason why it does not is what the invariant forgot to say.
 3. **A callee that says too little.** A call is known only by its contract. If `count()` says
    nothing about its result, nothing follows. Chapter 8 has the smallest example, `ch08_silent`.
 

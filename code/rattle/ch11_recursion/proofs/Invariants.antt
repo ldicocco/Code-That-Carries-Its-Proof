@@ -1,0 +1,18 @@
+from RattleGenerated.Prelude use ThisTarget
+mod invariants ⦃this_target : ThisTarget⦄ where
+
+from Prim.Native.Nat use ℕ, ◌+◌, ◌<◌
+from Rattle.ch11_recursion.crate.given use gcd_loop-given
+
+-- ANCHOR: size
+abbrev pub gcd-size : ℕ → ℕ → ℕ
+gcd-size a b = b
+-- ANCHOR_END: size
+
+-- ANCHOR: measure
+abbrev pub gcd_loop {𝓁} : gcd_loop-given {𝓁, _}
+gcd_loop = record {
+  loop-b = λ now. 0 < now.args.a → 0 < now.a + now.b;
+  loop-b-measure = λ now. now.b;
+}
+-- ANCHOR_END: measure

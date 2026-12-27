@@ -59,6 +59,16 @@ goal. `output/` has what the compiler printed, written by the harness.
 | `refused/ch10_lost` | 10 | five ways to lose a voucher or to use it twice |
 | `refused/ch10_sale` | 10 | a `?` that forgets an open sale |
 | `refused/ch10_generic` | 10 | a type parameter without bounds may be neither copied nor dropped |
+| `ch11_coins` | 11 | an invariant and a measure |
+| `ch11_total` | 11 | the sum of a list, with `while` and with `for` |
+| `ch11_recursion` | 11 | a function that calls itself, and the same as a loop |
+| `ch11_fuel` | 11 | a loop that ends because it may give up |
+| `ch11_search` | 11 | binary search |
+| `ch11_hangs` | 11 | proved, and for some prices it never comes back |
+| `refused/ch11_coins` | 11 | four wrong invariants and measures, one for each question of a loop |
+| `refused/ch11_recursion` | 11 | a function that calls itself, without a size |
+| `refused/ch11_collatz` | 11 | a loop for which nobody has a measure |
+| `refused/ch11_search` | 11 | three mistakes in a binary search |
 | `ch16_split` | 16 | the bill, split in place; its contract uses `Fair` from `code/antt/src/Ch16.antt` |
 | `ch16_bill` | 16 | a program that calls it |
 | `refused/ch16_naive` | 16 | the remainder is lost: the goal `fair` stays open |

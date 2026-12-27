@@ -1,0 +1,44 @@
+error: `collatz` has goals that proofs/ doesn't answer
+ --> refused/ch11_collatz/src/lib.rt:5:1
+  |
+5 | pub fn collatz(mut n: u64) {
+  | ^
+    given loop-n : collatz-loop-n → Type κ
+    given loop-n-measure : collatz-loop-n-measure → ℕ
+      -- collatz-loop-n is { this-call : ThisCall; args : { n : ℕ; }; n : ℕ; n-initial : ℕ; }
+      -- collatz-loop-n-measure is { args : { n : ℕ; }; n : ℕ; }
+      this-call : ThisCall
+      args : { n : ℕ; }
+      ranges : { n : args.n < (2 ^ 64); }
+    goal loop-n-init, line 6 : collatz.loop-n { this-call = this-call; args = args; n = args.n; n-initial = args.n; }
+      loop-n : { n : ℕ; invariant : collatz.loop-n { this-call = this-call; args = args; n = loop-n.n; n-initial = args.n; }; }
+      ranges-loop-n : { n : loop-n.n < (2 ^ 64); }
+      loop-n-test : { is : 1 < loop-n.n; }
+      if-n-eq0 : { value : ℕ; branch :
+      | inl way
+        if-n-eq0 : { is : loop-n.n % 2 ≡ 0; }
+        value-is : if-n-eq0.value ≡ loop-n.n / 2
+      | inr way
+        if-n-eq0 : { is : ¬ (loop-n.n % 2 ≡ 0); }
+        wrapping_mul : { result : ℕ; ensures : ⟦value : $at usize_bits λ bits. result ≡ (self * other) % 2 ^ bits; low_bits : result % 2 ^ $least ≡ (self * other) % 2 ^ $least⟧ where self = loop-n.n, other = 3, result = wrapping_mul.result; range : wrapping_mul.result < (2 ^ 64); }
+        wrapping_add-n : { result : ℕ; ensures : ⟦value : $at usize_bits λ bits. result ≡ (self + other) % 2 ^ bits; low_bits : result % 2 ^ $least ≡ (self + other) % 2 ^ $least; exact : self ≤ result → result ≡ self + other; at_most : result ≤ self + other⟧ where self = wrapping_mul.result, other = 1, result = wrapping_add-n.result; range : wrapping_add-n.result < (2 ^ 64); }
+        value-is : if-n-eq0.value ≡ wrapping_add-n.result
+      }
+      ranges-if-n-eq0 : { value : if-n-eq0.value < (2 ^ 64); }
+    goal loop-n-preserved, line 6 : collatz.loop-n { this-call = this-call; args = args; n = if-n-eq0.value; n-initial = args.n; }
+    goal loop-n-smaller, line 6 : (collatz.loop-n-measure { args = { n = args.n; }; n = if-n-eq0.value; }) < (collatz.loop-n-measure { args = { n = args.n; }; n = loop-n.n; })
+    give those in proofs/Invariants.antt, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod invariants ⦃this_target : ThisTarget⦄ where
+      from Rattle.ch11_collatz.crate.given use collatz-given
+      abbrev pub collatz {𝓁} : collatz-given {𝓁, _}
+      collatz = record { loop-n = ..; loop-n-measure = ..; }
+    answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.ch11_collatz.crate.needs use collatz-loop-n-init-goal
+      pub collatz-loop-n-init {𝓁} : collatz-loop-n-init-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      collatz-loop-n-init known = grind_qf
+
+found 1 error

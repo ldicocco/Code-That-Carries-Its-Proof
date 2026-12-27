@@ -6,7 +6,7 @@ Rattle's guide and reference at the book's pin. Chapters 2 and 7 to 13 explain t
 
 > [!NOTE]
 > **Draft.** The tables follow Rattle's documentation. Those about crates, contracts and operators have
-> been tried in Chapters 2, 7 to 10 and 16. The others wait for Chapters 11 and 13.
+> been tried in Chapters 2, 7 to 11 and 16. The others wait for Chapter 13.
 
 ## Two dialects
 
@@ -203,6 +203,32 @@ goal overflow_shl-result, line 31 : args.table < 32
 
 Safe code can still leave a linear value in a `Slot`, a static or a cycle of `Rc`s. Chapter 10 has the
 rules with examples.
+
+## Loops and recursion
+
+What the compiler wants to know about a loop stands in `proofs/Invariants.antt`, in one record for each
+function:
+
+```antt
+abbrev pub coins {𝓁} : coins-given {𝓁, _}
+coins = record {
+  loop-left = λ now. now.coins * 200 + now.left ≡ now.cents;
+  loop-left-measure = λ now. now.left;
+}
+```
+
+| You write | It is |
+|---|---|
+| `loop-x` | the invariant; `x` is the first variable in the loop's test, or the variable of a `for` |
+| `loop-x-measure` | a natural number that every turn makes smaller; needed with `#[total]`, and never for a `for` |
+| `now.x` | the variable `x` when the program arrives at the loop |
+| `now.xs.now` | what the reference `xs` points to at that moment; in a measure just `now.xs` |
+| `now.args.x` | the parameter `x` as it was at the call |
+| `now.x-iterator` | in a `for x in …`, the elements that are still to come |
+| `f-size a b = …` | the measure of a function `f` that calls itself; its contract is the invariant |
+
+If the file is missing, the compiler prints the record that it expects. Chapter 11 shows how to find
+the sentence.
 
 ## Unsafe code
 

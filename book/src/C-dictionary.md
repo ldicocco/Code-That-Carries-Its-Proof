@@ -120,6 +120,18 @@ How the verifiers of Chapter 17 and Rattle write the same things about a paramet
 | laws for a key | `laws.total_on` | `compareOn` and its instances | |
 | one key and then another | `cmp.and_then`, `laws.then_total` | `compareLex` | `Ordering::then` |
 
+## Loops
+
+| Read | Rattle | Lean 4 |
+|---|---|---|
+| a loop | `while`, `for` | a function whose arguments are the variables that change |
+| its invariant | `loop-x = λ now. …` | a theorem about every value of these arguments |
+| its measure | `loop-x-measure = λ now. …` | `termination_by …` |
+| the measure gets smaller | the goal `loop-x-smaller` | `decreasing_by …` |
+| the measure of a function `f` | `f-size` | `termination_by …` |
+| induction along the calls of `f` | the contract of `f` at the inner call | `fun_induction f a b` |
+| a loop in a `do` block | | `mvcgen`, and `⇓⟨place, x⟩ => ⌜…⌝` for its invariant |
+
 ## Separation logic
 
 | Read | Chapter 12, in Lean | Rattle |

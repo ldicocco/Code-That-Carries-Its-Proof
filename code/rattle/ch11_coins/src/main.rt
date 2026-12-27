@@ -1,0 +1,22 @@
+//! Chapter 11: an amount in two-euro coins, by taking them away one at a time.
+
+// ANCHOR: coins
+#[total]
+pub fn coins(cents: u32) -> (u32, u32)
+    ensures all { result.0 * 200 + result.1 ≡ cents }
+    ensures rest { result.1 < 200 }
+{
+    let mut coins = 0;
+    let mut left = cents;
+    while left >= 200 {
+        left -= 200;
+        coins += 1;
+    }
+    (coins, left)
+}
+// ANCHOR_END: coins
+
+#[unconfined]
+fn main() {
+    println!("{:?}", coins(1730));
+}

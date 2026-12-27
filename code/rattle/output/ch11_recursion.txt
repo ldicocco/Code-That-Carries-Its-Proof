@@ -1,0 +1,3 @@
+Verdict: the bytes of ch11_recursion are verified.
+10 10
+exit status 0

@@ -1,0 +1,14 @@
+digraph G {
+  graph [bgcolor="white", fontname="Helvetica", fontsize=11, pad=0.2, nodesep=0.45, ranksep=0.6, rankdir=LR];
+  node  [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11,
+         color="#475569", fillcolor="#f1f5f9", penwidth=1.2, margin="0.14,0.07"];
+  edge  [color="#475569", fontname="Helvetica", fontsize=10, arrowsize=0.7];
+  s [label="what the caller\npromised"];
+  i [label="invariant:\ncoins * 200 + left ≡ cents", fillcolor="#fef3c7", color="#b45309"];
+  t [label="one turn:\nleft -= 200, coins += 1"];
+  e [label="what the function\npromises", fillcolor="#dcfce7", color="#15803d"];
+  s -> i [label="1. true\nat the start"];
+  i -> t [label="left ≥ 200"];
+  t -> i [label="2. true again,\n4. measure smaller"];
+  i -> e [label="3. left < 200,\nand it is enough"];
+}

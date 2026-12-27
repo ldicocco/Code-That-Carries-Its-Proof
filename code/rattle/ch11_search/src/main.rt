@@ -1,0 +1,35 @@
+//! Chapter 11: looking for a price in a sorted list.
+ghost { from Rattle.core.specs.Sequences.Slice use HasAt };
+
+// ANCHOR: search
+#[total]
+pub fn find(prices: &[u32], price: u32) -> Option<usize>
+    requires sorted {
+        (i j x y : ℕ) → HasAt prices.now i x → HasAt prices.now j y → i ≤ j → x ≤ y
+    }
+    ensures found { (i : ℕ) → result ≡ Some i → HasAt prices.now i price }
+    ensures absent { result ≡ None → (i : ℕ) → HasAt prices.now i price → ⊥ }
+{
+    let mut low = 0;
+    let mut high = prices.len();
+    while low < high {
+        let middle = low + (high - low) / 2;
+        let here = prices[middle];
+        if here == price {
+            return Some(middle);
+        }
+        if here < price {
+            low = middle + 1;
+        } else {
+            high = middle;
+        }
+    }
+    None
+}
+// ANCHOR_END: search
+
+#[unconfined]
+fn main() {
+    let prices = [350, 480, 650, 1250, 2100];
+    println!("{:?} {:?}", find(&prices, 1250), find(&prices, 1000));
+}

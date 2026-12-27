@@ -1,0 +1,39 @@
+from RattleGenerated.Prelude use ThisTarget
+mod invariants ⦃this_target : ThisTarget⦄ where
+
+from Prim.Native.Nat use ◌*◌, ◌+◌, ◌<◌, ◌≤◌
+from Rattle.ch11_coins.crate.given use
+    not_at_first-given, not_kept-given, not_smaller-given, too_weak-given
+from std.Path use ◌≡◌
+
+-- ANCHOR: weak
+abbrev pub too_weak {𝓁} : too_weak-given {𝓁, _}
+too_weak = record {
+  loop-left = λ now. now.coins * 200 + now.left ≤ now.cents;
+  loop-left-measure = λ now. now.left;
+}
+-- ANCHOR_END: weak
+
+-- ANCHOR: kept
+abbrev pub not_kept {𝓁} : not_kept-given {𝓁, _}
+not_kept = record {
+  loop-left = λ now. now.coins + now.left ≡ now.cents;
+  loop-left-measure = λ now. now.left;
+}
+-- ANCHOR_END: kept
+
+-- ANCHOR: first
+abbrev pub not_at_first {𝓁} : not_at_first-given {𝓁, _}
+not_at_first = record {
+  loop-left = λ now. (now.coins * 200 + now.left ≡ now.cents) × (0 < now.coins);
+  loop-left-measure = λ now. now.left;
+}
+-- ANCHOR_END: first
+
+-- ANCHOR: smaller
+abbrev pub not_smaller {𝓁} : not_smaller-given {𝓁, _}
+not_smaller = record {
+  loop-left = λ now. now.coins * 200 + now.left ≡ now.cents;
+  loop-left-measure = λ now. now.coins;
+}
+-- ANCHOR_END: smaller

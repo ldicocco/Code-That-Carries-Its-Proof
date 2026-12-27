@@ -83,6 +83,9 @@ in the presence of any other memory. (Chapter 12)
 **Front end.** The part of a compiler that reads the source text. In Rattle it also turns clauses into
 propositions, so it decides what a theorem is about, and it is trusted. (Chapters 2 and 18)
 
+**Fuel.** An argument that gets smaller with every turn and has no other purpose, so that a loop
+ends by giving up. (Chapter 11)
+
 **Ghost.** Something that exists only in proofs and not when the program runs: a ghost field,
 a ghost parameter, a ghost member of a trait. (Chapter 9)
 
@@ -122,8 +125,9 @@ transitive. Rust states laws in the documentation, Rattle and Lean as members th
 **Linear.** A value that must be used exactly once. This is Rattle's default. It means "not lost
 silently", and not "always used up in the end". (Chapter 10)
 
-**Measure.** A number that gets smaller with each round of a loop or each recursive call,
-which shows that it ends. Also called a variant. (Chapter 11)
+**Measure.** A natural number that gets smaller with each round of a loop or each recursive call,
+which shows that it ends. Also called a variant, and in Rattle a size if it belongs to a function.
+(Chapter 11)
 
 **Mere proposition.** A type with at most one value. (Chapters 3 and 14)
 

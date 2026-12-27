@@ -1,0 +1,15 @@
+error: `gcd` is recursive and has to end, so it needs a size
+ --> refused/ch11_recursion/src/lib.rt:4:1
+  |
+4 | pub fn gcd(a: u32, b: u32) -> u32 {
+  | ^
+    it may call itself
+    a size is a ℕ, from its generics and arguments, that falls at each such call
+    define it in proofs/Invariants.antt, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod invariants ⦃this_target : ThisTarget⦄ where
+      use Rattle.ch11_recursion.crate.given as given
+      abbrev pub gcd-size {𝓁} : given.gcd-size-type {𝓁}
+      gcd-size a b = ..
+
+found 1 error

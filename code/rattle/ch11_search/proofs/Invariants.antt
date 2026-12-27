@@ -1,0 +1,18 @@
+from RattleGenerated.Prelude use ThisTarget
+mod invariants ⦃this_target : ThisTarget⦄ where
+
+from native.List use length
+from Prim.Native.Nat use ℕ, ◌-◌, ◌<◌, ◌≤◌
+from Rattle.ch11_search.crate.given use find-given
+from Rattle.core.specs.Sequences.Slice use HasAt
+
+-- ANCHOR: invariant
+abbrev pub find {𝓁} : find-given {𝓁, _}
+find = record {
+  loop-low = λ now.
+      now.high ≤ length now.prices.now
+      × ((i x : ℕ) → HasAt now.prices.now i x → i < now.low → x < now.price)
+      × ((i x : ℕ) → HasAt now.prices.now i x → now.high ≤ i → now.price < x);
+  loop-low-measure = λ now. now.high - now.low;
+}
+-- ANCHOR_END: invariant

@@ -1,0 +1,14 @@
+from RattleGenerated.Prelude use ThisTarget
+mod invariants ⦃this_target : ThisTarget⦄ where
+
+from Prim.Native.Nat use ◌*◌, ◌+◌
+from Rattle.ch11_coins.crate.given use coins-given
+from std.Path use ◌≡◌
+
+-- ANCHOR: invariant
+abbrev pub coins {𝓁} : coins-given {𝓁, _}
+coins = record {
+  loop-left = λ now. now.coins * 200 + now.left ≡ now.cents;
+  loop-left-measure = λ now. now.left;
+}
+-- ANCHOR_END: invariant

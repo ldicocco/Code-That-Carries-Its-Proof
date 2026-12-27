@@ -1,0 +1,7 @@
+load("@rattle//bazel:rules.bzl", "rattle_binary")
+
+rattle_binary(
+    name = "ch11_total",
+    logic = "//:book",
+    deps = ["@rattle//library/std"],
+)

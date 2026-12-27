@@ -1,0 +1,122 @@
+error: `stands_still` has goals that its tactic doesn't prove
+ --> refused/ch11_search/src/lib.rt:5:1
+  |
+5 | pub fn stands_still(prices: &[u32], price: u32) -> Option<usize>
+  | ^
+    given loop-low : stands_still-loop-low → Type κ
+    given loop-low-measure : stands_still-loop-low-measure → ℕ
+      -- stands_still-loop-low is { this-call : ThisCall; args : { prices : slice-RefSlice-Value ℕ; price : ℕ; }; prices : slice-RefSlice-Value ℕ; price : ℕ; low : ℕ; low-initial : ℕ; high : ℕ; high-initial : ℕ; target : Target; }
+      -- stands_still-loop-low-measure is { args : { prices : List ℕ; price : ℕ; }; prices : List ℕ; price : ℕ; low : ℕ; high : ℕ; }
+      this-call : ThisCall
+      args : { prices : slice-RefSlice-Value ℕ; price : ℕ; }
+      requires : ⟦sorted : (i j x y : ℕ) → HasAt prices.now i x → HasAt prices.now j y → i ≤ j → x ≤ y⟧ where prices = args.prices
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      ranges : { prices-length : (2 * (length args.prices.now)) < (address_space target); prices-items : EachItem ℕ (λ item. item < (2 ^ 32)) args.prices.now; price : args.price < (2 ^ 32); }
+      len-high : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = args.prices, result = len-high.result; }; range : len-high.result < (address_space target); }
+      loop-low : { low : ℕ; high : ℕ; invariant : stands_still.loop-low { this-call = this-call; args = args; prices = args.prices; price = args.price; low = loop-low.low; high = loop-low.high; low-initial = 0; high-initial = len-high.result; target = target; }; }
+      ranges-loop-low : { low : loop-low.low < (address_space target); high : loop-low.high < (address_space target); }
+      loop-low-test : { is : loop-low.low < loop-low.high; }
+      middle : { result : ℕ; is : middle.result ≡ loop-low.low + ((loop-low.high - loop-low.low) / 2); range : middle.result < (address_space target); }
+      element-prices : { value : ℕ; is : get_elem? args.prices.now middle.result ≡ Some element-prices.value; }
+      ranges-here : { here : element-prices.value < (2 ^ 32); }
+      if-here-price : { is : element-prices.value ≡ args.price; }
+      -- no longer known: if-here-price
+      if-here-price : { is : ¬ (element-prices.value ≡ args.price); }
+      if-here-price-2 : { high : ℕ; low : ℕ; branch :
+      | inl way
+        if-here-price-2 : { is : element-prices.value < args.price; }
+        high-is : if-here-price-2.high ≡ loop-low.high
+        low-is : if-here-price-2.low ≡ middle.result
+      | inr way
+        if-here-price-2 : { is : args.price ≤ element-prices.value; }
+        high-is : if-here-price-2.high ≡ middle.result
+        low-is : if-here-price-2.low ≡ loop-low.low
+      }
+      ranges-if-here-price-2 : { high; low; }
+    goal loop-low-smaller, line 14 : (stands_still.loop-low-measure { args = { prices = args.prices.now; price = args.price; }; prices = args.prices.now; price = args.price; low = if-here-price-2.low; high = if-here-price-2.high; }) < (stands_still.loop-low-measure { args = { prices = args.prices.now; price = args.price; }; prices = args.prices.now; price = args.price; low = loop-low.low; high = loop-low.high; })
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.ch11_search.crate.needs use stands_still-loop-low-smaller-goal
+      pub stands_still-loop-low-smaller {𝓁} : stands_still-loop-low-smaller-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      stands_still-loop-low-smaller known = grind_qf
+
+error: `one_too_far` has goals that its tactic doesn't prove
+  --> refused/ch11_search/src/lib.rt:30:1
+   |
+30 | pub fn one_too_far(prices: &[u32], price: u32) -> Option<usize>
+   | ^
+    given loop-low : one_too_far-loop-low → Type κ
+    given loop-low-measure : one_too_far-loop-low-measure → ℕ
+      -- one_too_far-loop-low is { this-call : ThisCall; args : { prices : slice-RefSlice-Value ℕ; price : ℕ; }; prices : slice-RefSlice-Value ℕ; price : ℕ; low : ℕ; low-initial : ℕ; high : ℕ; high-initial : ℕ; target : Target; }
+      -- one_too_far-loop-low-measure is { args : { prices : List ℕ; price : ℕ; }; prices : List ℕ; price : ℕ; low : ℕ; high : ℕ; }
+      this-call : ThisCall
+      args : { prices : slice-RefSlice-Value ℕ; price : ℕ; }
+      requires : ⟦sorted : (i j x y : ℕ) → HasAt prices.now i x → HasAt prices.now j y → i ≤ j → x ≤ y⟧ where prices = args.prices
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      ranges : { prices-length : (2 * (length args.prices.now)) < (address_space target); prices-items : EachItem ℕ (λ item. item < (2 ^ 32)) args.prices.now; price : args.price < (2 ^ 32); }
+      len-high : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = args.prices, result = len-high.result; }; range : len-high.result < (address_space target); }
+      loop-low : { low : ℕ; high : ℕ; invariant : one_too_far.loop-low { this-call = this-call; args = args; prices = args.prices; price = args.price; low = loop-low.low; high = loop-low.high; low-initial = 0; high-initial = len-high.result; target = target; }; }
+      ranges-loop-low : { low : loop-low.low < (address_space target); high : loop-low.high < (address_space target); }
+      loop-low-test : { is : loop-low.low < loop-low.high; }
+      middle : { result : ℕ; is : middle.result ≡ loop-low.low + ((loop-low.high - loop-low.low) / 2); range : middle.result < (address_space target); }
+      element-prices : { value : ℕ; is : get_elem? args.prices.now middle.result ≡ Some element-prices.value; }
+      ranges-here : { here : element-prices.value < (2 ^ 32); }
+      if-here-price : { is : element-prices.value ≡ args.price; }
+      -- no longer known: if-here-price
+      if-here-price : { is : ¬ (element-prices.value ≡ args.price); }
+      if-here-price-2 : { is : element-prices.value < args.price; }
+      -- no longer known: if-here-price-2
+      if-here-price-2 : { is : args.price ≤ element-prices.value; }
+    goal overflow_sub-high, line 48 : 1 ≤ middle.result
+      -- no longer known: if-here-price-2
+      if-here-price-2 : { high : ℕ; low : ℕ; branch :
+      | inl way
+        if-here-price-2 : { is : element-prices.value < args.price; }
+        low : { result : ℕ; is : low.result ≡ middle.result + 1; range : low.result < (address_space target); }
+        high-is : if-here-price-2.high ≡ loop-low.high
+        low-is : if-here-price-2.low ≡ low.result
+      | inr way
+        if-here-price-2 : { is : args.price ≤ element-prices.value; }
+        high : { result : ℕ; is : high.result ≡ middle.result - 1; range : high.result < (address_space target); }
+        high-is : if-here-price-2.high ≡ high.result
+        low-is : if-here-price-2.low ≡ loop-low.low
+      }
+      ranges-if-here-price-2 : { high; low; }
+    goal loop-low-preserved, line 39 : one_too_far.loop-low { this-call = this-call; args = args; prices = args.prices; price = args.price; low = if-here-price-2.low; high = if-here-price-2.high; low-initial = 0; high-initial = len-high.result; target = target; }
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.ch11_search.crate.needs use one_too_far-overflow_sub-high-goal
+      pub one_too_far-overflow_sub-high {𝓁} : one_too_far-overflow_sub-high-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      one_too_far-overflow_sub-high known = grind_qf
+
+error: `middle` has goals that its tactic doesn't prove
+  --> refused/ch11_search/src/lib.rt:57:1
+   |
+57 | pub fn middle(low: u32, high: u32) -> u32
+   | ^
+      this-call : ThisCall
+      args : { low : ℕ; high : ℕ; }
+      requires : ⟦low ≤ high⟧ where low = args.low, high = args.high
+      ranges : { low : args.low < (2 ^ 32); high : args.high < (2 ^ 32); }
+    goal overflow_add-result, line 61 : (args.low + args.high) < (2 ^ 32)
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- The hypotheses hold, and the goal fails, where it asks for `Prim.Native.Nat.◌<◌ (Prim.Native.Nat.◌+◌ known.args.low known.args.high) (Prim.Native.Nat.◌^◌ 2 32)`, at `known.args.low`
+      -- = `2147483648`, `known.args.high` = `2147483648`
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.ch11_search.crate.needs use middle-overflow_add-result-goal
+      pub middle-overflow_add-result {𝓁} : middle-overflow_add-result-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      middle-overflow_add-result known = grind_qf
+
+found 3 errors

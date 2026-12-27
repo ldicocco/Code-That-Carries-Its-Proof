@@ -1,0 +1,3 @@
+Verdict: the bytes of ch11_total are verified.
+2080 2080
+exit status 0

@@ -1,0 +1,37 @@
+//! Chapter 11: the sum of a list of prices, with two kinds of loop.
+ghost { from book.Ch04 use sum };
+
+// ANCHOR: while
+#[total]
+pub fn total(prices: &[u32]) -> u32
+    requires { sum prices.now < 2 ^ 32 }
+    ensures { result ≡ sum prices.now }
+{
+    let mut total = 0;
+    let mut i = 0;
+    while i < prices.len() {
+        total += prices[i];
+        i += 1;
+    }
+    total
+}
+// ANCHOR_END: while
+
+// ANCHOR: for
+#[total]
+pub fn total_for(prices: &[u32]) -> u32
+    requires { sum prices.now < 2 ^ 32 }
+    ensures { result ≡ sum prices.now }
+{
+    let mut total = 0;
+    for &price in prices {
+        total += price;
+    }
+    total
+}
+// ANCHOR_END: for
+
+#[unconfined]
+fn main() {
+    println!("{} {}", total(&[1250, 480, 350]), total_for(&[1250, 480, 350]));
+}

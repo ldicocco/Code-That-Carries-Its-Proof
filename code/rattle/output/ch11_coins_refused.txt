@@ -1,0 +1,125 @@
+error: `too_weak` has goals that its tactic doesn't prove
+ --> refused/ch11_coins/src/lib.rt:4:1
+  |
+4 | pub fn too_weak(cents: u32) -> (u32, u32)
+  | ^
+    given loop-left : too_weak-loop-left → Type κ
+    given loop-left-measure : too_weak-loop-left-measure → ℕ
+      -- too_weak-loop-left is { this-call : ThisCall; args : { cents : ℕ; }; cents : ℕ; coins : ℕ; coins-initial : ℕ; left : ℕ; left-initial : ℕ; }
+      -- too_weak-loop-left-measure is { args : { cents : ℕ; }; coins : ℕ; left : ℕ; }
+      this-call : ThisCall
+      args : { cents : ℕ; }
+      ranges : { cents : args.cents < (2 ^ 32); }
+      loop-left : { coins : ℕ; left : ℕ; invariant : too_weak.loop-left { this-call = this-call; args = args; cents = args.cents; coins = loop-left.coins; left = loop-left.left; coins-initial = 0; left-initial = args.cents; }; }
+      ranges-loop-left : { coins : loop-left.coins < (2 ^ 32); left : loop-left.left < (2 ^ 32); }
+      loop-left-test : { is : 200 ≤ loop-left.left; }
+      left : { result : ℕ; is : left.result ≡ loop-left.left - 200; range : left.result < (2 ^ 32); }
+      coins : { result : ℕ; is : coins.result ≡ loop-left.coins + 1; range : coins.result < (2 ^ 32); }
+      -- no longer known: loop-left-test, left, coins
+      loop-left-test : { is : loop-left.left < 200; }
+    goal returns-clause-all, line 14 : ⟦result.0 * 200 + result.1 ≡ cents⟧ where cents = args.cents, result = (loop-left.coins, loop-left.left)
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- The hypotheses hold, and the goal fails, where it asks for `Rattle.ch11_coins.contracts.too_weak-ensures-all {𝓁} record {} known.this-call known.args.cents (known.loop-left.coins, known.loop-left.left)`
+      -- at `known.args.cents` = `1`, `known.loop-left.coins` = `0`, `known.loop-left.left` = `0`
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.ch11_coins.crate.needs use too_weak-returns-clause-all-goal
+      pub too_weak-returns-clause-all {𝓁} : too_weak-returns-clause-all-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      too_weak-returns-clause-all known = grind_qf
+
+error: `not_kept` has goals that its tactic doesn't prove
+  --> refused/ch11_coins/src/lib.rt:18:1
+   |
+18 | pub fn not_kept(cents: u32) -> (u32, u32)
+   | ^
+    given loop-left : not_kept-loop-left → Type κ
+    given loop-left-measure : not_kept-loop-left-measure → ℕ
+      -- not_kept-loop-left is { this-call : ThisCall; args : { cents : ℕ; }; cents : ℕ; coins : ℕ; coins-initial : ℕ; left : ℕ; left-initial : ℕ; }
+      -- not_kept-loop-left-measure is { args : { cents : ℕ; }; coins : ℕ; left : ℕ; }
+      this-call : ThisCall
+      args : { cents : ℕ; }
+      ranges : { cents : args.cents < (2 ^ 32); }
+      loop-left : { coins : ℕ; left : ℕ; invariant : not_kept.loop-left { this-call = this-call; args = args; cents = args.cents; coins = loop-left.coins; left = loop-left.left; coins-initial = 0; left-initial = args.cents; }; }
+      ranges-loop-left : { coins : loop-left.coins < (2 ^ 32); left : loop-left.left < (2 ^ 32); }
+      loop-left-test : { is : 200 ≤ loop-left.left; }
+      left : { result : ℕ; is : left.result ≡ loop-left.left - 200; range : left.result < (2 ^ 32); }
+      coins : { result : ℕ; is : coins.result ≡ loop-left.coins + 1; range : coins.result < (2 ^ 32); }
+    goal loop-left-preserved, line 24 : not_kept.loop-left { this-call = this-call; args = args; cents = args.cents; coins = coins.result; left = left.result; coins-initial = 0; left-initial = args.cents; }
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- The hypotheses hold, and the goal fails, where it asks for `std.Path.◌≡◌ (Prim.Native.Nat.◌+◌ known.coins.result known.left.result) known.args.cents`, at `known.args.cents` = `200`
+      -- `known.left.result` = `0`, `known.coins.result` = `1`, `known.loop-left.left` = `200`, `known.loop-left.coins` = `0`, `Prim.Native.Nat.◌-◌ known.loop-left.left 200` = `0`
+      -- long terms are shown computed here, as a hole's goal is
+      -- no longer known: loop-left-test, left, coins
+      loop-left-test : { is : loop-left.left < 200; }
+    goal returns-clause-all, line 28 : ⟦result.0 * 200 + result.1 ≡ cents⟧ where cents = args.cents, result = (loop-left.coins, loop-left.left)
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- The hypotheses hold, and the goal fails, where it asks for `Rattle.ch11_coins.contracts.not_kept-ensures-all {𝓁} record {} known.this-call known.args.cents (known.loop-left.coins, known.loop-left.left)`
+      -- at `known.args.cents` = `1`, `known.loop-left.coins` = `1`, `known.loop-left.left` = `0`
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.ch11_coins.crate.needs use not_kept-loop-left-preserved-goal
+      pub not_kept-loop-left-preserved {𝓁} : not_kept-loop-left-preserved-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      not_kept-loop-left-preserved known = grind_qf
+
+error: `not_at_first` has goals that its tactic doesn't prove
+  --> refused/ch11_coins/src/lib.rt:32:1
+   |
+32 | pub fn not_at_first(cents: u32) -> (u32, u32)
+   | ^
+    given loop-left : not_at_first-loop-left → Type κ
+    given loop-left-measure : not_at_first-loop-left-measure → ℕ
+      -- not_at_first-loop-left is { this-call : ThisCall; args : { cents : ℕ; }; cents : ℕ; coins : ℕ; coins-initial : ℕ; left : ℕ; left-initial : ℕ; }
+      -- not_at_first-loop-left-measure is { args : { cents : ℕ; }; coins : ℕ; left : ℕ; }
+      this-call : ThisCall
+      args : { cents : ℕ; }
+      ranges : { cents : args.cents < (2 ^ 32); }
+    goal loop-left-init, line 38 : not_at_first.loop-left { this-call = this-call; args = args; cents = args.cents; coins = 0; left = args.cents; coins-initial = 0; left-initial = args.cents; }
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- The hypotheses hold, and the goal fails, where it asks for `Prim.Native.Nat.◌<◌ 0 0`, at `known.args.cents` = `0`
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.ch11_coins.crate.needs use not_at_first-loop-left-init-goal
+      pub not_at_first-loop-left-init {𝓁} : not_at_first-loop-left-init-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      not_at_first-loop-left-init known = grind_qf
+
+error: `not_smaller` has goals that its tactic doesn't prove
+  --> refused/ch11_coins/src/lib.rt:46:1
+   |
+46 | pub fn not_smaller(cents: u32) -> (u32, u32)
+   | ^
+    given loop-left : not_smaller-loop-left → Type κ
+    given loop-left-measure : not_smaller-loop-left-measure → ℕ
+      -- not_smaller-loop-left is { this-call : ThisCall; args : { cents : ℕ; }; cents : ℕ; coins : ℕ; coins-initial : ℕ; left : ℕ; left-initial : ℕ; }
+      -- not_smaller-loop-left-measure is { args : { cents : ℕ; }; coins : ℕ; left : ℕ; }
+      this-call : ThisCall
+      args : { cents : ℕ; }
+      ranges : { cents : args.cents < (2 ^ 32); }
+      loop-left : { coins : ℕ; left : ℕ; invariant : not_smaller.loop-left { this-call = this-call; args = args; cents = args.cents; coins = loop-left.coins; left = loop-left.left; coins-initial = 0; left-initial = args.cents; }; }
+      ranges-loop-left : { coins : loop-left.coins < (2 ^ 32); left : loop-left.left < (2 ^ 32); }
+      loop-left-test : { is : 200 ≤ loop-left.left; }
+      left : { result : ℕ; is : left.result ≡ loop-left.left - 200; range : left.result < (2 ^ 32); }
+      coins : { result : ℕ; is : coins.result ≡ loop-left.coins + 1; range : coins.result < (2 ^ 32); }
+    goal loop-left-smaller, line 52 : (not_smaller.loop-left-measure { args = { cents = args.cents; }; coins = coins.result; left = left.result; }) < (not_smaller.loop-left-measure { args = { cents = args.cents; }; coins = loop-left.coins; left = loop-left.left; })
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- The hypotheses hold, and the goal fails, where it asks for `RattleTyping.Proofs.Citations.Less {𝓁} known.coins.result known.loop-left.coins`, at `known.loop-left.coins` = `0`
+      -- `known.coins.result` = `1`, `known.loop-left.left` = `200`, `known.args.cents` = `200`, `known.left.result` = `0`, `Prim.Native.Nat.◌-◌ known.loop-left.left 200` = `0`
+      -- long terms are shown computed here, as a hole's goal is
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.ch11_coins.crate.needs use not_smaller-loop-left-smaller-goal
+      pub not_smaller-loop-left-smaller {𝓁} : not_smaller-loop-left-smaller-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      not_smaller-loop-left-smaller known = grind_qf
+
+found 4 errors

@@ -1,0 +1,29 @@
+from RattleGenerated.Prelude use ThisTarget
+mod proofs ⦃this_target : ThisTarget⦄ where
+from book.Ch04 use sum
+from native.List use drop, drop_of_length-le, get_elem?
+from Prim.Native.Nat use ℕ, ◌+◌
+from Rattle.core.specs.Lemmas.Auto use with_elements
+from Rattle.core.specs.Lemmas.Unsafe.Elements use drop_next
+from std.List use List, [], ◌∷◌
+from std.Option use some
+from std.Path use ap, refl, ◌≡◌
+
+-- ANCHOR: lemmas
+pub sum_nil : sum [] ≡ 0
+unfolding sum
+sum_nil = refl
+
+pub sum_cons : (price : ℕ) (rest : List ℕ) → sum (price ∷ rest) ≡ price + sum rest
+unfolding sum
+sum_cons _ _ = refl
+
+-- What is left at place `i` is the price there, and what is left after it.
+pub sum_drop : (prices : List ℕ) (i price : ℕ)
+    → get_elem? prices i ≡ some price
+    → sum (drop i prices) ≡ price + sum (drop (i + 1) prices)
+unfolding sum
+sum_drop prices i price found = ap sum (drop_next prices i found)
+-- ANCHOR_END: lemmas
+
+pub ruleset default_tactic = (with_elements, sum_nil, sum_cons, sum_drop, drop_of_length-le)
