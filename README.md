@@ -20,7 +20,8 @@ explains again what matters here.
 > **First complete edition, December 2026.** All chapters and appendices are written. Rattle is young and changes
 > quickly, so everything here is pinned to one commit of it. Corrections are welcome.
 
-- **Read the whole book:** [`book/Code-That-Carries-Its-Proof.pdf`](book/Code-That-Carries-Its-Proof.pdf)
+- **Read the whole book:** the PDF of the [latest release](https://github.com/ldicocco/Code-That-Carries-Its-Proof/releases/latest),
+  or [`book/Code-That-Carries-Its-Proof.pdf`](book/Code-That-Carries-Its-Proof.pdf) with the corrections made since
 - **Read chapter by chapter:** Markdown in [`book/chapters/`](book/chapters/)
 - **Run the code:** [`code/`](code/), with Docker images in [`docker/`](docker/)
 
