@@ -241,10 +241,9 @@ fn split_into(total: u32, shares: &mut [u32])
 ```
 
 (This is a fragment. Chapter 16 writes and proves the whole function, and finds that a second
-`requires` is needed.) Nothing here is new
-except the notation. The clause after `requires` is the type of an argument that the caller
-has to supply. The clause after `ensures` is the type of a second result, which the caller
-receives. Neither exists at run time.
+`requires` is needed.) Nothing here is new except the notation. The clause after `requires` is
+the type of an argument that the caller has to supply. The clause after `ensures` is the type of
+a second result, which the caller receives. Neither exists at run time.
 
 Once contracts are types, questions about contracts have answers that can be proved. For
 instance, may you replace a contract by another one? The type says when:

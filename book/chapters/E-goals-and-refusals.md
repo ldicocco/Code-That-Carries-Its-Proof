@@ -306,8 +306,8 @@ everything is accepted and the statement says too little.
 
 | AnTT | Lean 4 |
 |---|---|
-| `TypeMismatch` | `type mismatch` |
-| `MissingCases` | `missing cases` |
+| `TypeMismatch` | `Type mismatch` |
+| `MissingCases` | `Missing cases` |
 | `NotStructural` | `fail to show termination` |
 | `NoProofFound` | the tactic's own message, with the goal |
-| `Scope` | `unknown identifier` |
+| `Scope` | `Unknown identifier` |

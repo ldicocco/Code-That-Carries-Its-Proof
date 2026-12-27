@@ -47,7 +47,7 @@ checks one:
 {{#include ../../code/rust/examples/ch15_multiples.rs:check}}
 ```
 
-All that it does is multiply and add. The search for the numbers is another matter, and ours is as
+All that it does is multiply and add, in numbers that cannot overflow. The search for the numbers is another matter, and ours is as
 clumsy as the one of the last chapter. It tries everything up to a bound:
 
 ```rust

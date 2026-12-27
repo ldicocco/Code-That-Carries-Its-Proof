@@ -1,3 +1,4 @@
 accepted: Certificate { gcd: 21, x: -3, y: 7 }
 refused: Certificate { gcd: 7, x: -3, y: 7 }
 refused: Certificate { gcd: 21, x: 1, y: -2 }
+refused: Certificate { gcd: 7, x: 6028347736506389417, y: 0 }

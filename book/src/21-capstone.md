@@ -115,7 +115,7 @@ In Lean they are:
 
 It says that good books are right and that an error means something. Yet the lazy program under it is accepted.
 It says of every mistake that it is in line 0. Sentence 5 asks for *which* line, and the contract only
-says that there is one. If you use such a contract, you do not notice. The program works, and its proof goes through.
+says that there is one. Nothing tells you so. The program works, and its proof goes through.
 We noticed only when we wrote the caller, who wants to print the number and has no fact about it.
 
 One could add a third clause about the line. It is better to have fewer. The specification itself can count:

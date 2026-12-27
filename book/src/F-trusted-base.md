@@ -121,7 +121,7 @@ want to know them (Chapter 20).
 | Verus | `assume`, `admit`, `external_body`, `assume_specification` | the option `--no-cheating` refuses them |
 | Creusot | `#[trusted]` | search for it |
 
-None of them helps against a statement that says too little.
+None of these checks helps against a statement that says too little.
 
 ## A checklist for a verdict
 

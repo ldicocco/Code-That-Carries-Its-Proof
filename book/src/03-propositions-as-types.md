@@ -124,7 +124,7 @@ several equations, one for each shape of its argument. These are its **clauses**
 take the place of `match`.
 
 What if you forget one? Then the claim would be that $A$ follows from "$A$ or $B$", which
-is false in general. The checker finds the hole:
+is false in general. The checker finds the gap:
 
 ```antt
 {{#include ../../code/antt/messages/src/ch03_a_from_or.antt:code}}

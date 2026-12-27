@@ -1,4 +1,4 @@
-//! Chapter 10: a sale that has to be booked or cancelled.
+//! Chapter 10: a sale that has to be booked or canceled.
 use std::marker::Model;
 
 // ANCHOR: type

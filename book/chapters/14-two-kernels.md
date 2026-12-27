@@ -183,8 +183,8 @@ When you write `by omega`, a program looks for a proof and writes a term. When y
 implicit argument, the elaborator fills it in. The kernel sees only the finished term.
 
 This limits what a bug can do. If the elaborator or a tactic has one, you may be refused something
-that is right, or your text may be read as a *different statement* from the one you meant. What it
-cannot do is get a wrong proof of the statement that arrived at the kernel past it. So two things
+that is right, or your text may be read as a *different statement* from the one you meant. But whatever
+statement arrives at the kernel, the bug cannot get a wrong proof of it accepted. So two things
 remain to be trusted: the kernel, and your reading of the statement. This chapter is about the
 first, and Chapter 19 about the second.
 
@@ -667,11 +667,11 @@ colleague, a student or a program. What do you do before you believe it?
 5. **Consider the source.** Does the result contradict what experts expect? A proof that a famous
    conjecture is false deserves the fourth step. A lemma about lists does not.
 
-Think it through for the Collatz file. The first step finds nothing wrong, and there is no `sorry`. The
-third accepts it. The fourth step, with a current version, says no. And the fifth would have sent
-you there. The system as a whole worked: a strange result, a search of three days, a repair within
-an hour, and new tests for all other checkers. No theorem that anybody relied on had to be
-withdrawn, as far as we know.
+Think it through for the Collatz file. The first step finds nothing wrong, and there is no
+`sorry`. The third accepts it. The fourth step, with a current version, says no. And the fifth
+would have sent you there. The system as a whole worked: a strange result, a search of three days,
+a repair within an hour, and new tests for all other checkers. No theorem that anybody relied on
+had to be withdrawn, as far as we know.
 
 This is a more modest claim than "a proof is certain", and it is still a strong one. Compare it
 with what you do for a program without a proof. There, the trusted part is all of it.

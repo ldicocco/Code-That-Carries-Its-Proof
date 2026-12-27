@@ -16,10 +16,10 @@ Sub-commands
 
 Markdown sources live in book/src and use mdBook-style includes:
     {{#include ../../code/antt/src/Ch05.antt:anchor}}
-    {{#include ../../code/lean/Book/Ch05.lean:anchor}}
-    {{#include ../../code/rattle/ch02_split/src/lib.rt:anchor}}
-    {{#include ../../code/rust/examples/ch01_x.rs}}
-    {{#include ../../code/output/ch02_split.txt:3:9}}       lines 3 to 9
+    {{#include ../../code/lean/Book/Ch05/Families.lean:anchor}}
+    {{#include ../../code/rattle/ch16_split/src/lib.rt:anchor}}
+    {{#include ../../code/rust/examples/ch19_pattern.rs}}
+    {{#include ../../code/rattle/output/ch16_bill.txt:1:3}}       lines 1 to 3
 Anchors are delimited by `// ANCHOR: name` / `// ANCHOR_END: name` lines in Rust and
 Rattle, and by `-- ANCHOR: name` / `-- ANCHOR_END: name` lines in Lean and AnTT.
 

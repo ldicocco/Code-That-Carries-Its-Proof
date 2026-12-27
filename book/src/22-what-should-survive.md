@@ -194,7 +194,7 @@ Appendix I.
 | ownership in contracts | a goal of the project for 2026, without funding of its own | clauses about who owns which memory |
 | pattern types, `u32 is 0..4096` | on nightly for the compiler's own use, and marked to stay unstable until there is a new proposal | `Percent` from above, with a compiler that understands it |
 | types that cannot be moved or forgotten | a goal for 2026 and 2027, with traits such as `Move` and `Forget`. The experiment is not approved yet | destructors that are certain to run. Values that *must* be used are further away |
-| a verified standard library | a contest of the Rust Foundation and Amazon, since November 2024. Kani, ESBMC, VeriFast and Flux are accepted, and more than 450 pull requests came from outside. Atomics and `Arc` are open | trust in the crate that everybody uses |
+| a verified standard library | a contest of the Rust Foundation and Amazon, since November 2024. Kani, VeriFast, Flux, ESBMC, KMIR and RAPx are accepted, and more than 450 pull requests came from outside. Atomics and `Arc` are open | trust in the crate that everybody uses |
 
 The first four have something in common. None of them brings a prover into the compiler. They give the language a place where a
 statement can stand, and leave the proof to others. If you believe the first of the seven ideas, that is the right way around.
@@ -220,7 +220,7 @@ property, for all inputs:
 {{#include ../../code/verifiers/discount/src/proofs.rs:harness}}
 ```
 
-The second sentence often changes while you write the first one. Here it was the word "percentage". Is 120 one? We decided that it is not, and that
+The sentence often changes while you write the property. Here the question was what counts as a percentage. Is 120 one? We decided that it is not, and that
 decision is now a line that one can read.
 
 **Give it to a tool that searches.** Kani took three seconds on our machine:

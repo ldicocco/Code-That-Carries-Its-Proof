@@ -369,7 +369,7 @@ When you open an AnTT file that you have not written, this order works well:
    there without a reason.
 
 What you do not have to read are the right-hand sides of proofs. That is the bargain of
-Chapter 1, and it applies here for the first time.
+Chapter 1 once more.
 
 ## Common confusions
 

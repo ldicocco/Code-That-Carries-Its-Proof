@@ -183,7 +183,7 @@ def Program.run : Program → Memory → Option (Nat × Memory)
 def Describes (all : Owned) (memory : Memory) : Prop :=
   ∀ place part, all place = some part → memory place = some part.value
 
-/-- Whoever owns `P` can run the program, and owns `Q` of the result afterwards. `rest` is
+/-- Whoever owns `P` can run the program, and owns `Q` of the result afterward. `rest` is
 what others own at the same time, whoever they are. -/
 def Triple (P : Assertion) (program : Program) (Q : Nat → Assertion) : Prop :=
   ∀ mine rest memory, P mine → Beside mine rest → Describes (join mine rest) memory →

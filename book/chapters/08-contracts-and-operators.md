@@ -330,7 +330,7 @@ for a statement it is a promise about the variables. Go through the lines and lo
   operator's `requires`, the second is the use that we make of its `ensures`.
 - `set x e` wants `Q` after the variable has got its new value. This is the replacement of a
   variable by an expression.
-- `seq` calculates backwards. The promise for `first` is what `second` needs.
+- `seq` calculates backward. The promise for `first` is what `second` needs.
 - `ite` has two implications. If the test is true, then what the first branch needs, and if it is
   false, then what the second needs.
 
@@ -657,8 +657,8 @@ wrong function past a proof.
 ### One statement under all the clauses
 
 The literature writes contracts as **triples**, $\{P\}\ c\ \{Q\}$, after C. A. R. Hoare, who
-introduced them in 1969: from a state with `P`, the program `c` leads to a state with `Q`. You met
-them in Chapter 12, or you will, with memory in the place of variables. `requires` and `ensures`
+introduced them in 1969: from a state with `P`, the program `c` leads to a state with `Q`. You will
+meet them again in Chapter 12, with memory in the place of variables. `requires` and `ensures`
 are `P` and `Q`, and whether the triple is partial or total has to be said in addition.
 
 Rattle keeps the word. Below its clauses, every contract is one proposition about the *run* of the
@@ -841,7 +841,7 @@ you.
    Calculate backward which condition the program needs. Then write it in the language of this
    chapter and let Lean confirm it, and as a function of Rattle with two `&mut u32`.
    *Hint:* the promise mentions the old values, so give them names. Two of the three conditions
-   follow from the first.
+   hold for all numbers.
 2. Write `percent(price: u32, rate: u32) -> u32` with the contract `result ≡ price * rate / 100`.
    What has to be required? Find a body for which `rate ≤ 100` is enough.
    *Hint:* it is not the result that does not fit. For the second body, calculate in `u64`, and

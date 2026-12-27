@@ -366,8 +366,8 @@ false
 true
 ```
 
-In Lean, and in most languages of its family, a small name in a pattern is a new variable. It does
-not matter that there is a definition of the same name:
+In Lean, and in most languages of its family, a name in a pattern that is not a constructor is a
+new variable. It does not matter that there is a definition of the same name:
 
 ```lean
 /-- The most that one guest may owe, in cents. -/

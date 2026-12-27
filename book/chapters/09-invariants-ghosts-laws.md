@@ -45,8 +45,7 @@ pub struct Receipt {
 
 The third field is a **ghost field**. It has a name and a type like the others, and its type is a
 proposition, `total ≡ sum lines`. So its value is a proof. You have seen this shape before. In
-Chapter 5 a pair of a value and a proof about it was a subset, and in Lean one writes it as a
-structure:
+Chapter 5 it was a pair, a value with a proof about it. In Lean one writes it as a structure:
 
 ```lean
 /-- A receipt, with the proof that its total is right. -/
@@ -320,10 +319,10 @@ pub fn test_the_spike(spike: &mut Spike)
 
 This is what Chapter 7 meant by "equal": equal for everyone who can only use the methods.
 
-The method is much older than Rattle, and is usually traced back to a paper by C. A. R. Hoare from
-1972. Give the abstract value as a function of the concrete one, state the invariant of the
-representation, and prove each operation against both. Today it is called **data refinement**, and
-you have now seen all of it.
+This is the rest of the method in Hoare's paper of 1972, from which Chapter 7 took the model. Give
+the abstract value as a function of the concrete one, state the invariant of the representation,
+and prove each operation against both. Today it is called **data refinement**, and you have now
+seen all of it.
 
 The other verifiers of Chapter 17 work in the same way. Verus has functions that are marked as the
 type invariant of a struct, and Creusot has a trait `Invariant` with one logical function, beside

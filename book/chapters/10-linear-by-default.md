@@ -269,7 +269,7 @@ nothing, and `Some(_) => {}` is the mistake that the rule is there to find.
 
 Vouchers are things. The same works for something that is not a thing, an activity that was begun
 and has to be finished. A till opens a sale, adds dishes, and then the sale is either booked or
-cancelled. In Rust you would use a destructor for the case that somebody forgets:
+canceled. In Rust you would use a destructor for the case that somebody forgets:
 
 ```rust
 /// A sale that is not booked when it goes out of scope.
@@ -667,8 +667,9 @@ it? Two things speak against it.
 
 The first is generic code. If "may be dropped" is what everybody assumes, then all generic code
 assumes it, and a linear type cannot be put into anything. That is the trouble with adding it to
-Rust now. A bound that every type fulfills, such as `Sized`, can be the default and still be
-visible as `?Sized`. But the code that already exists was written without the question.
+Rust now. There is a model for it: nearly every type is `Sized`, so that bound is the default, and
+`?Sized` takes it away. A default bound for dropping would work in the same way. But the code that
+already exists was written without the question.
 
 The second reason is who writes the code. A default is what happens if nobody thinks about it. For
 a type in Rust the answer to "what if this value is forgotten?" is "it is dropped". In Rattle

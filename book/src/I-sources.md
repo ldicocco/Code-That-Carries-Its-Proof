@@ -225,7 +225,8 @@ Most of these are preprints. All were read on 27 December 2026.
   <https://model-checking.github.io/kani/>, has pages on loop unwinding, on loop contracts and on
   the undefined behavior that it does not see.
 - *Verify Rust Std Lib*, <https://github.com/model-checking/verify-rust-std>. The fork of Rust's
-  repository in which the standard library is being verified.
+  repository in which the standard library is being verified. The accepted tools are listed at
+  <https://model-checking.github.io/verify-rust-std/tools.html>; read on 27 December 2026.
 - Verus `0.2026.12.20`, <https://github.com/verus-lang/verus>, and its guide,
   <https://verus-lang.github.io/verus/guide/>, with chapters on mutable references and on nonlinear
   arithmetic.

@@ -253,7 +253,7 @@ And now the statement that connects a program with what is owned before and afte
 def Describes (all : Owned) (memory : Memory) : Prop :=
   ∀ place part, all place = some part → memory place = some part.value
 
-/-- Whoever owns `P` can run the program, and owns `Q` of the result afterwards. `rest` is
+/-- Whoever owns `P` can run the program, and owns `Q` of the result afterward. `rest` is
 what others own at the same time, whoever they are. -/
 def Triple (P : Assertion) (program : Program) (Q : Nat → Assertion) : Prop :=
   ∀ mine rest memory, P mine → Beside mine rest → Describes (join mine rest) memory →
@@ -651,7 +651,7 @@ too, so nobody can end it while a borrow stands open. In the proofs of the guide
 from afar. They say `mut_open`, then come a few steps like ours, and then `mut_close`.
 
 The contract of such a borrow mentions a value from the future, `result.new`, the last value
-before the borrow ends. Chapter 17 showed that Creusot solves this with a prophecy. Rattle has
+before the borrow ends. Creusot solves this with a prophecy (Chapters 7 and 17). Rattle has
 another device. Each `&mut` has a ghost name, and who holds the borrow changes what is recorded
 under this name, step by step. When the borrow ends, the lender learns the last entry, "with no
 prophecy", as the documentation says. The idea is from RefinedRust. For whoever reads a contract

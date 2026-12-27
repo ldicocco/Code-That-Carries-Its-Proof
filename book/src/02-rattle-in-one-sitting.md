@@ -30,7 +30,7 @@ crates that are small enough to read in a minute. Chapters 3 to 13 then take the
 
 ## A crate with nothing in it
 
-This is about the smallest program about which there is something to prove:
+This is perhaps the smallest program about which there is something to prove:
 
 ```rattle
 {{#include ../../code/rattle/ch02_seven/src/main.rt:main}}
@@ -40,7 +40,7 @@ Apart from two lines it is Rust. `main` returns its exit status as a `u8`, so th
 something without printing anything. The line with `ensures` promises that the status is 7. The
 attribute `#[total]` promises that the program comes to an end and does not panic.
 
-The crate is a folder with four files:
+A crate is a folder. The one of the next example, `ch02_max`, has all the parts that there can be:
 
 ```text
 ch02_max/
@@ -50,8 +50,8 @@ ch02_max/
 └── proofs/Lib.antt      the proofs
 ```
 
-(The folder shown is that of the next example. `ch02_seven` needs no words of its own and has no
-`specs/`.) The division matters more than it looks, because each part has another reader:
+(`ch02_seven` needs no words of its own and has no `specs/`.) The division matters more than it
+looks, because each part has another reader:
 
 | Part | Written in | Who has to read it |
 |---|---|---|
@@ -64,8 +64,8 @@ The last line is the reason for the whole arrangement. A proof that a person has
 better than the program that it is about. So the compiler sees to it that nothing which matters
 can hide there. A contract can use what is in `specs/` and cannot use anything from `proofs/`. A
 proof cannot leave a hole and cannot assume an axiom that no one has asked for. If the checker is
-right, the worst that a bad proof can do is to fail. This is what makes it reasonable to let
-somebody write it whom you do not trust, or something.
+right, the worst that a bad proof can do is to fail. This is what makes it reasonable to leave the
+proofs to somebody you do not trust, or to something.
 
 `BUILD.bazel` belongs to Bazel, the build system that Rattle uses. A few lines are enough:
 
@@ -134,9 +134,10 @@ AnTT applies a function without parentheses, as Lean does. So `result ≡ specs.
 the result is equal to the larger of `x` and `y`.
 
 One thing is easy to miss. In the signature `x` is a `u8`. Inside the braces it is a *natural
-number*, the one that the byte stands for. The same holds for the other integer types, and a `Vec`
-or a slice becomes a list. A contract speaks about mathematical values and not about how they are
-stored. This is why a reader can understand it without thinking about wrapping or about pointers.
+number*, the one that the byte stands for. The same holds for the other unsigned types. A signed
+number becomes an integer, and a `Vec` or a slice becomes a list. A contract speaks about
+mathematical values and not about how they are stored. This is why a reader can understand it
+without thinking about wrapping or about pointers.
 The connection between the byte and the number is the compiler's business.
 
 ### Two that look alike
@@ -412,7 +413,7 @@ release build. Rattle wants the answer now. We can require that `total + tip` is
 `2 ^ 32`, or return an `Option` with `checked_add`, or compute in `u64`. Each of them puts
 something into the signature that a caller can see. (Exercise 3 does the first two.)
 
-### What a refusal has in common with another
+### What all refusals have in common
 
 All these messages have the same four parts, and it is worth naming them:
 
@@ -426,7 +427,7 @@ A compiler error in Rust tells you that a rule was broken. This tells you more. 
 compiler believes about your program at that line, and what it would have to believe. If a fact
 that you know is not on the list, then you know what to add, to a contract or to an invariant.
 
-It is also what a program can use that writes programs. The name says what to answer, the values
+A program that writes programs can use all of this as well. The name says what to answer, the values
 are a test case, and the next run says whether the repair worked. No person has to tell it whether
 it was right. But read the hint in the message once more: "change the statement, or bring in a
 hypothesis that rules out the values shown". Take the function that loses cents and follow that
@@ -598,8 +599,8 @@ and refuses the same crates.
 
 ### What we have read
 
-Let us look back at `ch02_bill` as a reviewer would, who trusts neither the author nor us. What
-does one have to read in order to know what `divide` does? The name `AddsUp` with its two lines,
+Let us look back at `ch02_bill` like a reviewer who trusts neither the author nor us. What do you
+have to read in order to know what `divide` does? The definition of `AddsUp`, which has two lines,
 and the two clauses of the contract. Not the body, and not the proof. For a function with a body
 of one line this is no gain, and the contract is longer than the code. But bodies grow, and are
 tuned and rewritten, and a statement such as "nothing is lost" stays as long as it is. Chapter 16

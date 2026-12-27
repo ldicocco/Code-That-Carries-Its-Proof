@@ -57,7 +57,7 @@ pub fn naive_into(total: u32, shares: &mut [u32]) {
 ```
 
 The statement is the one from Chapter 1, too. No cent is lost, and no two shares differ by more
-than one cent. The third part of `Fair` said that there is one share for each guest. Here the type
+than one cent. `Fair` also said that there is one share for each guest. Here the type
 says it: a `&mut [u32]` lets you change what is in the slice, and not how long it is.
 
 If you come from Chapter 16, you miss something: the limit on the number of places. We had
@@ -229,7 +229,7 @@ not supported.
 
 It has been used on a large scale. There is a fork of the Rust repository whose only purpose is to
 verify the standard library, piece by piece, by a public list of challenges. Kani is one of the
-five tools accepted there.
+tools accepted there.
 
 > [!TIP]
 > If you try one thing from this chapter, try this one, on a function that parses input or
@@ -403,9 +403,8 @@ With that it is done:
 verification results:: 6 verified, 0 errors
 ```
 
-It takes 0.6 seconds, including the start of rustc. We tried what happens if one leaves out a
-hint. For each of those that are left, the proof fails. So these are not ornaments, and yet they
-are only part of the proof. That no index is out of bounds, that `i + 1` fits, that a round keeps
+It takes 0.6 seconds, including the start of rustc. We left out one hint at a time, and each time
+the proof failed. So the hints are not ornaments, and yet they are only part of the proof. That no index is out of bounds, that `i + 1` fits, that a round keeps
 the first `i` places as they are: all this Z3 found alone.
 
 ### What a refusal looks like

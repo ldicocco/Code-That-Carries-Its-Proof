@@ -221,7 +221,7 @@ ensures result >= 0
 
 The task was a puzzle about packing. Whoever wrote the contract had only said that the answer is not
 negative, and zero is not negative. "The verifier reward is therefore correct relative to the
-specification", he writes, "while the specification itself is too weak". It is the lazy answer of
+specification", the thesis says, "while the specification itself is too weak". It is the lazy answer of
 Chapter 19. Training looks for lazy answers with great patience.
 
 **The checker.** The first report on DeepSeek-Prover-V2, in 2025, had a surprise in it. The small model had solved 13

@@ -445,7 +445,7 @@ theorem someone_runs {Thread : Type} (waits : Thread → Option Nat) (holder : N
   | some n => exact below n
 ```
 
-It is the argument of the last chapter again. The level is a measure. "Everybody waits for
+It is the argument of Chapter 11 again. The level is a measure. "Everybody waits for
 somebody" is a loop without an end, and a number that gets smaller excludes it.
 
 In Rattle a `Mutex<T, Leveled>` may have a level, and taking it can be total:
@@ -556,7 +556,7 @@ Its contract is true. The sum is right. Still it does something that nobody has 
 |---|---|---|---|
 | read, print, use the network? | the signature does not say | only with `#[unconfined]` or a clause about `io` | only if the type has `IO` |
 | panic? | does not say | yes, unless `#[never_panics]` | `panic!` prints a message and returns a default value |
-| run forever? | does not say | yes, unless `#[total]` | only if marked `partial` |
+| run forever? | does not say | yes, unless `#[total]` | only if marked `partial`, or with a `while` in a `do` block |
 
 One hole is left on purpose. A function that is *given* a closure, or that drops a value with a
 destructor, can cause what these do. The permission is then asked of whoever made the closure.

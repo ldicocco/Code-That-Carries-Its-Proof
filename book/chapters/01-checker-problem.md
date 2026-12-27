@@ -114,7 +114,7 @@ fn fair(total: u32, guests: u32, shares: &[u32]) -> bool {
     let least = shares.iter().min();
     let most = shares.iter().max();
     shares.len() == guests as usize
-        && shares.iter().sum::<u32>() == total
+        && shares.iter().copied().map(u64::from).sum::<u64>() == u64::from(total)
         && least
             .zip(most)
             .is_some_and(|(least, most)| most - least <= 1)
@@ -144,7 +144,7 @@ spread     passes none up to 200 cents, 12 guests
 
 The suite passes all four, and the search finds a bill for each of the three wrong ones.
 The counterexamples are tiny: one cent for two people is enough to separate `naive` from a
-correct program. This is the method of property-based testing, and if you take only one
+correct program. This is the idea behind property-based testing, and if you take only one
 habit from this chapter, take this one. A property is shorter than the examples that it
 replaces, it is harder to weaken without anyone noticing, and it says what you meant.
 
@@ -186,8 +186,9 @@ then you did not need the somebody.
 
 Now they say: "It is 21, and by the way, $-3 \cdot 1071 + 7 \cdot 462 = 21$." With those
 two extra numbers you can settle the question with two divisions and one line of
-arithmetic. Here is the reason. Any common divisor $d$ of 1071 and 462 divides every sum of multiples of them. The
-left side of the equation is such a sum, so $d$ divides 21, and so $d$ is at most 21.
+arithmetic. Here is the reason. Any common divisor $d$ of 1071 and 462 divides every sum of
+multiples of them. The left side of the equation is such a sum, so $d$ divides 21, and so $d$
+is at most 21.
 
 The program `code/rust/examples/ch01_certificate.rs` has a type for a claim of this kind:
 
@@ -208,10 +209,15 @@ and a function that decides whether to believe one:
 /// Accepts only a correct answer, whoever computed it.
 ///
 /// `gcd` divides both numbers, so it is a common divisor. Any common divisor of `a` and
-/// `b` divides `x * a + y * b`, which is `gcd`, so none is greater.
+/// `b` divides `x * a + y * b`, which is `gcd`, so none is greater. A sum that does not fit
+/// into an `i64` proves nothing, so it is refused.
 fn check(a: i64, b: i64, claim: Certificate) -> bool {
     let Certificate { gcd, x, y } = claim;
-    gcd > 0 && a % gcd == 0 && b % gcd == 0 && x * a + y * b == gcd
+    let sum = x
+        .checked_mul(a)
+        .zip(y.checked_mul(b))
+        .and_then(|(xa, yb)| xa.checked_add(yb));
+    gcd > 0 && a % gcd == 0 && b % gcd == 0 && sum == Some(gcd)
 }
 ```
 
@@ -244,12 +250,17 @@ from an accepted claim:
 accepted: Certificate { gcd: 21, x: -3, y: 7 }
 refused: Certificate { gcd: 7, x: -3, y: 7 }
 refused: Certificate { gcd: 21, x: 1, y: -2 }
+refused: Certificate { gcd: 7, x: 6028347736506389417, y: 0 }
 ```
 
 The second claim gives a common divisor that is not the greatest, and the third gives the
 right divisor with a wrong certificate. Both are refused. Notice that the third claim is
 *true*: the greatest common divisor is indeed 21. A checker of this kind may refuse a true
 claim that comes with a bad argument. What it must never do is accept a false one.
+
+The fourth claim is the reason for `checked_mul` and `checked_add` in `check`. With plain `*`
+and `+`, a release build wraps around, the sum comes out as exactly 7, and the checker accepts
+a false claim. A checker is a small program, but it is a program, and it has to be right.
 
 Three things about this arrangement are worth keeping, because they return on every page
 of this book.
@@ -523,7 +534,7 @@ moral of those numbers is not that testing beats proof. It is that the two
 look in different places.
 
 This book is about closing the second gap as well: about languages in which the theorem is
-about *the program itself*. **Rattle** is the most complete attempt at one so far. It
+about *the program itself*. Among the relatives of Rust, **Rattle** goes furthest in this direction. It
 looks like Rust, its contracts are dependent types over the values of the program, its
 proofs are written in a proof assistant called **AnTT**, and its compiler has a proof that
 the executable's bytes do what the program says. It is also a research preview, whose

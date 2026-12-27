@@ -92,7 +92,7 @@ each function:
 
 The suite passes all four, and the search finds a bill for each of the three wrong ones.
 The counterexamples are tiny: one cent for two people is enough to separate `naive` from a
-correct program. This is the method of property-based testing, and if you take only one
+correct program. This is the idea behind property-based testing, and if you take only one
 habit from this chapter, take this one. A property is shorter than the examples that it
 replaces, it is harder to weaken without anyone noticing, and it says what you meant.
 
@@ -134,8 +134,9 @@ then you did not need the somebody.
 
 Now they say: "It is 21, and by the way, $-3 \cdot 1071 + 7 \cdot 462 = 21$." With those
 two extra numbers you can settle the question with two divisions and one line of
-arithmetic. Here is the reason. Any common divisor $d$ of 1071 and 462 divides every sum of multiples of them. The
-left side of the equation is such a sum, so $d$ divides 21, and so $d$ is at most 21.
+arithmetic. Here is the reason. Any common divisor $d$ of 1071 and 462 divides every sum of
+multiples of them. The left side of the equation is such a sum, so $d$ divides 21, and so $d$
+is at most 21.
 
 The program `code/rust/examples/ch01_certificate.rs` has a type for a claim of this kind:
 
@@ -170,6 +171,10 @@ The second claim gives a common divisor that is not the greatest, and the third 
 right divisor with a wrong certificate. Both are refused. Notice that the third claim is
 *true*: the greatest common divisor is indeed 21. A checker of this kind may refuse a true
 claim that comes with a bad argument. What it must never do is accept a false one.
+
+The fourth claim is the reason for `checked_mul` and `checked_add` in `check`. With plain `*`
+and `+`, a release build wraps around, the sum comes out as exactly 7, and the checker accepts
+a false claim. A checker is a small program, but it is a program, and it has to be right.
 
 Three things about this arrangement are worth keeping, because they return on every page
 of this book.
@@ -402,7 +407,7 @@ moral of those numbers is not that testing beats proof. It is that the two
 look in different places.
 
 This book is about closing the second gap as well: about languages in which the theorem is
-about *the program itself*. **Rattle** is the most complete attempt at one so far. It
+about *the program itself*. Among the relatives of Rust, **Rattle** goes furthest in this direction. It
 looks like Rust, its contracts are dependent types over the values of the program, its
 proofs are written in a proof assistant called **AnTT**, and its compiler has a proof that
 the executable's bytes do what the program says. It is also a research preview, whose

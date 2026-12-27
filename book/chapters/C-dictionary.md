@@ -13,7 +13,7 @@ files and of AnTT's primer at the pin.
 | root module | `src/Lib.antt` | `Book.lean` | `src/lib.rs` |
 | child module | `pub mod Ch03` | `import Book.Ch03` | `pub mod ch03;` |
 | bring names in | `from M use a, b` | `open M (a b)` | `use m::{a, b};` |
-| rename | `use M as N` | | `use m as n;` |
+| rename | `use M as N` | `open M renaming a → b` | `use m as n;` |
 | visible outside | `pub` | default, `private` hides | `pub` |
 | comment | `-- …`, `{- … -}` | `-- …`, `/- … -/` | `// …`, `/* … */` |
 | check it | `antt check src` | `lake build` | `cargo check` |
@@ -78,7 +78,7 @@ files and of AnTT's primer at the pin.
 |---|---|---|
 | the statement | `a ≡ b` | `a = b` |
 | the two are the same | `refl` | `rfl` |
-| backwards | `sym p` | `p.symm` |
+| backward | `sym p` | `p.symm` |
 | one after the other | `p ∙ q` | `p.trans q` |
 | apply a function | `ap f p` | `congrArg f p` |
 | carry along an equation | `subst P p x` | `p ▸ x` |

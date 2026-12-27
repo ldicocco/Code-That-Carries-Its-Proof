@@ -104,7 +104,7 @@ example (f : Nat → Nat) (n : Nat) : f (0 + (0 + n)) = f n := by
 
 ## omega
 
-Decides linear arithmetic over natural numbers, with `+`, `-`, multiplication by constants, `/` and `%` by constants, `min` and `max`. When it fails it prints values for which the goal is false. Extra facts are listed in AnTT, and stated with `have` in Lean.
+Decides linear arithmetic over natural numbers, with `+`, `-`, multiplication by constants, `/` and `%` by constants, `min` and `max`. When it fails it prints values for which the goal would be false, as far as it has read the facts. Extra facts are listed in AnTT, and stated with `have` in Lean.
 
 ```antt
 linear : (a b c : ℕ) → a ≤ b → b < c → c - a + a ≡ c

@@ -91,7 +91,7 @@ Rewrites with the listed equations until none applies. There is no global set of
 
 ## omega
 
-Decides linear arithmetic over natural numbers, with `+`, `-`, multiplication by constants, `/` and `%` by constants, `min` and `max`. When it fails it prints values for which the goal is false. Extra facts are listed in AnTT, and stated with `have` in Lean.
+Decides linear arithmetic over natural numbers, with `+`, `-`, multiplication by constants, `/` and `%` by constants, `min` and `max`. When it fails it prints values for which the goal would be false, as far as it has read the facts. Extra facts are listed in AnTT, and stated with `have` in Lean.
 
 ```antt
 {{#include ../../code/antt/src/AppD.antt:omega}}

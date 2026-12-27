@@ -282,7 +282,7 @@ theorem doubles : (fun n : Nat => n + n) = (fun n => 2 * n) := by
 #print axioms funext
 ```
 
-The last line of the listing tells you the difference. Lean derives the theorem from the axiom
+The message in the listing tells you the difference. Lean derives the theorem from the axiom
 `Quot.sound`, one of the three that nearly every development uses, and you may accept it without a bad
 conscience. In AnTT there is no axiom, because its idea of equality had functions in mind from the
 start.
@@ -364,7 +364,8 @@ The body is not there to be computed. `withoutTip` works, because its declaratio
 
 You know this design from Rust, down to the reasons for it. A `pub fn` has a public signature and a body
 that callers must not rely on, and callers need not be checked again when only the body has changed.
-`@[expose]` corresponds to `#[inline]`, which makes the body part of the bargain.
+`@[expose]` is a little like `#[inline]`, which also hands the body on to other crates. In Lean it
+becomes part of the bargain as well.
 
 ### What this means for a specification
 
@@ -393,7 +394,7 @@ tally_sum so_far [] = omega
 tally_sum so_far (x ∷ rest) = omega (tally_sum (so_far + x) rest)
 ```
 
-`tally so_far xs` returns when the list is empty, and otherwise adds the first number to what it has and goes
+`tally so_far xs` returns `so_far` when the list is empty, and otherwise adds the first number to it and goes
 on. `tally 0` and `sum` are the same function. The theorem `tally_sum` says so, in a slightly stronger form:
 for *every* starting value. This is needed, because `so_far` changes on the way. In the second clause we call
 `tally_sum` with `so_far + x`, and a theorem about 0 would not apply there. Whenever a proof about a loop gets

@@ -19,7 +19,7 @@ mod statement {
 // ANCHOR_END: statement
 
 // ANCHOR: certificate
-/// Shares that have been checked. There is no other way to make one.
+/// Shares that have been checked. Outside this module there is no other way to make one.
 struct Fair(Vec<u32>);
 
 impl Fair {

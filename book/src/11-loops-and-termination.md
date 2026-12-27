@@ -517,9 +517,8 @@ correct. This was the line:
 
 The middle of two numbers is their sum, divided by two. If the array has a billion elements or
 more, the sum may not fit into a number of 32 bits. The proof in the book was right, about numbers
-of any size. The program had others. It was a proof about a different program, which is what the
-third part of this book was written against. Rattle has no way to overlook it, since the sum is a
-goal:
+of any size. The program had others. So it was a proof about a different program, the second gap
+that Chapter 1 described. Rattle has no way to overlook it, since the sum is a goal:
 
 ```text
 {{#include ../../code/rattle/output/ch11_search_refused.txt:109:109}}

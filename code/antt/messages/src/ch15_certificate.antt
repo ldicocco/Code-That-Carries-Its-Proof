@@ -1,5 +1,5 @@
 -- harness: nf coffee
--- The proof that `omega` writes. The constructors are named here so that they print shortly.
+-- The proof that `omega` writes. The constructors are named here so that the output is short.
 from Prim.Native.Nat use ℕ, zero-le, ◌*◌, ◌+◌, ◌≤◌
 from Prim.Native.Nat.Arith use add, at, clash, fork, le, leaf, mul, num, start
 

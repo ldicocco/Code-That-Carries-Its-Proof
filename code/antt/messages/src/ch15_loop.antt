@@ -1,5 +1,5 @@
 -- harness: refused RewriteUndetermined
--- An equation that can be used for ever.
+-- An equation that can be used forever.
 from Prim.Native.Nat use ℕ
 from std.Path use ◌≡◌
 

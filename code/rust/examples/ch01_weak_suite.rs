@@ -51,7 +51,7 @@ fn fair(total: u32, guests: u32, shares: &[u32]) -> bool {
     let least = shares.iter().min();
     let most = shares.iter().max();
     shares.len() == guests as usize
-        && shares.iter().sum::<u32>() == total
+        && shares.iter().copied().map(u64::from).sum::<u64>() == u64::from(total)
         && least
             .zip(most)
             .is_some_and(|(least, most)| most - least <= 1)

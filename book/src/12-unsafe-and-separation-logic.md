@@ -463,7 +463,7 @@ too, so nobody can end it while a borrow stands open. In the proofs of the guide
 from afar. They say `mut_open`, then come a few steps like ours, and then `mut_close`.
 
 The contract of such a borrow mentions a value from the future, `result.new`, the last value
-before the borrow ends. Chapter 17 showed that Creusot solves this with a prophecy. Rattle has
+before the borrow ends. Creusot solves this with a prophecy (Chapters 7 and 17). Rattle has
 another device. Each `&mut` has a ghost name, and who holds the borrow changes what is recorded
 under this name, step by step. When the borrow ends, the lender learns the last entry, "with no
 prophecy", as the documentation says. The idea is from RefinedRust. For whoever reads a contract
