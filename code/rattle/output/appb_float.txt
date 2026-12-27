@@ -1,0 +1,19 @@
+error: `share` has goals that its tactic doesn't prove
+ --> refused/appb_float/src/main.rt:4:1
+  |
+4 | pub fn share(total: f64, guests: f64) -> f64 {
+  | ^
+      this-call : ThisCall
+      args : { total : Float; guests : Float; }
+      ranges : { total : InRange (floats (plain_float binary64)) args.total; guests : InRange (floats (plain_float binary64)) args.guests; }
+    goal not_nan_div-result, line 5 : NotNan (float_div binary64 args.total args.guests)
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.appb_float.crate.needs use share-not_nan_div-result-goal
+      pub share-not_nan_div-result {𝓁} : share-not_nan_div-result-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      share-not_nan_div-result known = grind_qf
+
+found 1 error

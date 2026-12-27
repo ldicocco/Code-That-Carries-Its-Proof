@@ -1,0 +1,6 @@
+load("@rattle//bazel:rules.bzl", "rattle_binary")
+
+rattle_binary(
+    name = "appb_corners",
+    deps = ["@rattle//library/std"],
+)

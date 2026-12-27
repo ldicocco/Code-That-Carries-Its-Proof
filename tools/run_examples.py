@@ -540,6 +540,8 @@ CRATES = {
     "ch21_mutants": Case("mutants.sh ch21_till", False, ("SURVIVES a day may be dropped",)),
     "ch21_day": Case("verify ch21_day", True, ("Verdict", "exit status 0")),
     "ch21_wrong_day": Case("verify ch21_day wrong_day.txt", True, ("Verdict", "exit status 1")),
+    "appb_corners": Case("verify appb_corners", True, ("Verdict", "150 -2 7", "false true")),
+    "appb_float": Case("prove refused/appb_float", False, ("goal not_nan_div-result",)),
 }
 RATTLE_CONTAINER = "rattle-book-rattle"
 

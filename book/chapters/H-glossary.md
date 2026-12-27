@@ -1,4 +1,4 @@
-<!-- draft: rattle 3237c14 -->
+<!-- verified: rattle 3237c14 -->
 # Appendix H · Glossary
 
 Terms as this book uses them, with the chapter that introduces each.
@@ -75,6 +75,9 @@ are goals, and that of Rust, where they are checks at run time. (Chapter 2)
 
 **Differential testing.** Feeding the same inputs to two implementations, or to a specification and
 an implementation, and looking at the differences. (Chapter 19)
+
+**Drop bomb.** A type whose destructor panics, so that a value that nobody has finished is noticed when the
+program runs. In Rust it takes the place of a linear type. (Chapter 10)
 
 **Elaborator.** The part of a proof assistant that turns what you write into terms that the
 kernel checks. It fills in implicit arguments and runs tactics. (Chapter 14)

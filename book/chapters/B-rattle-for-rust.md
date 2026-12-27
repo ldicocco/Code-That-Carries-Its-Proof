@@ -1,12 +1,13 @@
-<!-- draft: rattle 3237c14 -->
+<!-- verified: rattle 3237c14 -->
 # Appendix B · Rattle for Rust Programmers
 
 A summary of what differs, for looking things up while you read. The facts are from
 Rattle's guide and reference at the book's pin. Chapters 2 and 7 to 13 explain them.
 
-> [!NOTE]
-> **Draft.** The tables follow Rattle's documentation. Those about crates, contracts and operators have
-> been tried in Chapters 2, 7 to 13 and 16.
+Nearly everything here has been tried in the book's crates. What stands here on the word of the
+documentation alone is this: the two `bazel run` commands, the file `specs/Allows.antt`, how generics are
+compiled, `mem::forget_linear`, the table about unsafe code, of which Chapter 12 only reads an example, and
+the last section.
 
 ## Two dialects
 
@@ -269,6 +270,18 @@ abbrev pub PrintsPrice : List Exchange → Type 0
 PrintsPrice calls = io.Writes 1 [ 52, 56, 48, 10 ] [] calls
 ```
 
+## Input, output and text
+
+A program at its edge looks nearly as in Rust. These are the parts that Chapter 21 needs to read a day
+from its input:
+
+| You write | Note |
+|---|---|
+| `println!("{what:<9}{:>8}.{:02}", …)` | the usual formats; the function has to be `#[unconfined]` |
+| `for line in io::stdin().lines()` | each `line` is a `Result`, and `let Ok(line) = line else { … }` takes it apart |
+| `line.split_once(' ')?`, `cents.parse().ok()?` | need no mark, since they do no input or output |
+| `fn main() -> u8` | the result is the exit status of the program |
+
 ## Unsafe code
 
 | | Rust | Rattle |
@@ -281,6 +294,102 @@ PrintsPrice calls = io.Writes 1 [ 52, 56, 48, 10 ] [] calls
 
 Chapter 12 explains the logic and reads one of these proofs.
 
+## Parts that no chapter uses
+
+They are here so that you recognize them. The crate `appb_corners` has them all, with its verdict.
+
+**A fact in the middle.** `prove!` adds a goal, and what it states is known from there on. Nothing of it is
+left in the program:
+
+```rattle
+pub fn halves(food: u8, drinks: u8) -> u8
+    ensures { result ≡ food / 2 + drinks / 2 }
+{
+    let (left, right) = (food / 2, drinks / 2);
+    prove! { left + right < 256 };
+    left + right
+}
+```
+
+**Signed numbers.** Their model is an integer, `ℤ`, whose operators carry the letter with them. In a clause a
+literal needs `pos`, and the body is written as usual:
+
+```rattle
+pub fn after_refund(balance: i32) -> i32
+    requires { pos 0 ≤ℤ balance }
+    ensures { result ≡ balance -ℤ pos 5 }
+{
+    balance - 5
+}
+```
+
+**A second `impl` with a name.** Rust allows one `impl` of a trait for a type. Rattle allows more if they have
+names, and the caller chooses, as in `higher::<ByGuests>(a, b)`:
+
+```rattle
+#[derive(Clone, Copy)]
+pub struct Table {
+    number: u8,
+    guests: u8,
+}
+
+pub trait Rank {
+    fn rank(&self) -> u8;
+}
+
+impl Rank for Table {
+    fn rank(&self) -> u8 {
+        self.number
+    }
+}
+
+impl Rank for Table as ByGuests {
+    fn rank(&self) -> u8 {
+        self.guests
+    }
+}
+
+pub fn higher<T: Rank + Drop>(a: T, b: T) -> T {
+    if a.rank() < b.rank() { b } else { a }
+}
+```
+
+The named `impl` owes the trait's laws like any other. Our first attempt was `impl Ord for Table as ByGuests`
+beside a derived `Eq`, and the compiler asked for all the laws of `Ord`. One of them cannot be proved: two
+tables with the same number of guests would have to be equal.
+
+**Floats.** In plain Rattle an operation on floats must not result in NaN. Since an argument may be NaN already,
+even a division of two of them is refused:
+
+```text
+goal not_nan_div-result, line 5 : NotNan (float_div binary64 args.total args.guests)
+```
+
+If NaN is acceptable, the type `MaybeNan` says so to everyone who gets the result:
+
+```rattle
+pub fn share(total: f64, guests: f64) -> MaybeNan<f64> {
+    MaybeNan::new(total) / MaybeNan::new(guests)
+}
+```
+
+In the Rust dialect the same division of two `f64` is accepted, and `share(0.0, 0.0)` prints `NaN`.
+
+**A default for the crate, and its exception.** With `#![total]` at the top of the crate every function has to
+be total. `#[partial]` takes one out:
+
+```rattle
+#[partial]
+pub fn first(prices: &[u8]) -> u8 {
+    match prices.first() {
+        Some(price) => *price,
+        None => panic!("no prices"),
+    }
+}
+```
+
+Without the mark the goal `panic!abort-allowed` stays open.
+
 ## Common goals and what they ask
 
 | Goal's name | It asks |
@@ -289,6 +398,7 @@ Chapter 12 explains the logic and reads one of these proofs.
 | `f-requires`, `f-x-requires` | the `requires` of a call to `f`; `x` is what gets the result |
 | `overflow…`, `cast-x` | an arithmetic result, or a number after `as`, fits |
 | `nonzero_div…`, `nonzero_rem…` | the divisor is not zero |
+| `not_nan_div…`, … | the result of an operation on floats is not NaN |
 | `in_bounds…` | an index is inside the slice |
 | `loop-i-init`, `loop-i-preserved` | the invariant of the loop over `i` holds at first, and after each round |
 | `loop-i-smaller` | the loop's measure gets smaller, so the loop ends |

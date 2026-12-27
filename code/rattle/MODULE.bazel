@@ -2,8 +2,9 @@
 
     bazel build --override_module=rattle=/path/to/rattle/rattle //ch02_max
 
-The compiler has to be bootstrapped there. The crates of Chapter 16 also need the logic `//:book`, that
-is `code/antt/src`, which is not declared here. `check.sh` proves those without Bazel.
+The compiler has to be bootstrapped there. The crates that split a sum fairly, in Chapters 9, 11, 16, 20
+and 21, also need the logic `//:book`, that is `code/antt/src`, which is not declared here. `check.sh`
+proves those without Bazel.
 """
 
 bazel_dep(name = "rattle")

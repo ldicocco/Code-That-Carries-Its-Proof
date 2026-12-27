@@ -1,12 +1,10 @@
-<!-- draft: rattle 3237c14 -->
+<!-- verified: rattle 3237c14 -->
 # Reading Goals and Refusals
 
 A proof checker's messages are longer than a compiler's, and most of their length is
 context. This appendix shows how they are built, so that you find the one line that
-matters. All AnTT messages here are captured from the files in `code/antt/messages`.
-
-> [!NOTE]
-> **Draft.** The section on Rattle has captured goals from the crates of Chapters 2, 7 to 13 and 16.
+matters. All messages that are printed here are captured, AnTT's from the files in `code/antt/messages` and
+Rattle's from the crates in `code/rattle`.
 
 ## The parts of a goal
 
@@ -81,6 +79,10 @@ goal fails. Check the values against what you know (Chapter 15):
 
 ## Kinds of errors
 
+Most of these occur in the book's files. `ExpectedRecord`, `CannotInfer`, `DependsOnUnadmitted`,
+`ResourceLimit`, `Parse` and `Layout` are here because you will meet them as soon as you write proofs
+yourself. AnTT's primer explains them.
+
 | Kind | Meaning | First thing to try |
 |---|---|---|
 | `Scope` | a name is unknown | the `use` line that the message prints; spaces |
@@ -121,6 +123,7 @@ known at that place in the program. The names are made from the code:
 | `loop-i-finite` | that the iterator of a `for` ends; the library knows this for a slice |
 | `f-smaller` | that the size is smaller when `f` calls itself |
 | `overflow_shl-x` | that a shift is less than the width |
+| `not_nan_div-x`, … | that an operation on floats does not give NaN (Appendix B) |
 | `invariant_of-x` | that the changed value `x` meets the invariant of its type; the line below the goal quotes it |
 | `prove` | the fact in a `prove!` |
 | `…-allowed` | that a call that may panic, not end or ask the system is allowed here: `panic!abort-allowed` for a `panic!` |

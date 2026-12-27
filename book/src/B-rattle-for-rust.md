@@ -1,12 +1,13 @@
-<!-- draft: rattle 3237c14 -->
+<!-- verified: rattle 3237c14 -->
 # Rattle for Rust Programmers
 
 A summary of what differs, for looking things up while you read. The facts are from
 Rattle's guide and reference at the book's pin. Chapters 2 and 7 to 13 explain them.
 
-> [!NOTE]
-> **Draft.** The tables follow Rattle's documentation. Those about crates, contracts and operators have
-> been tried in Chapters 2, 7 to 13 and 16.
+Nearly everything here has been tried in the book's crates. What stands here on the word of the
+documentation alone is this: the two `bazel run` commands, the file `specs/Allows.antt`, how generics are
+compiled, `mem::forget_linear`, the table about unsafe code, of which Chapter 12 only reads an example, and
+the last section.
 
 ## Two dialects
 
@@ -223,6 +224,18 @@ function from `List Exchange` to types:
 {{#include ../../code/rattle/ch13_print/specs/Lib.antt:5:7}}
 ```
 
+## Input, output and text
+
+A program at its edge looks nearly as in Rust. These are the parts that Chapter 21 needs to read a day
+from its input:
+
+| You write | Note |
+|---|---|
+| `println!("{what:<9}{:>8}.{:02}", …)` | the usual formats; the function has to be `#[unconfined]` |
+| `for line in io::stdin().lines()` | each `line` is a `Result`, and `let Ok(line) = line else { … }` takes it apart |
+| `line.split_once(' ')?`, `cents.parse().ok()?` | need no mark, since they do no input or output |
+| `fn main() -> u8` | the result is the exit status of the program |
+
 ## Unsafe code
 
 | | Rust | Rattle |
@@ -235,6 +248,59 @@ function from `List Exchange` to types:
 
 Chapter 12 explains the logic and reads one of these proofs.
 
+## Parts that no chapter uses
+
+They are here so that you recognize them. The crate `appb_corners` has them all, with its verdict.
+
+**A fact in the middle.** `prove!` adds a goal, and what it states is known from there on. Nothing of it is
+left in the program:
+
+```rattle
+{{#include ../../code/rattle/appb_corners/src/main.rt:prove}}
+```
+
+**Signed numbers.** Their model is an integer, `ℤ`, whose operators carry the letter with them. In a clause a
+literal needs `pos`, and the body is written as usual:
+
+```rattle
+{{#include ../../code/rattle/appb_corners/src/main.rt:signed}}
+```
+
+**A second `impl` with a name.** Rust allows one `impl` of a trait for a type. Rattle allows more if they have
+names, and the caller chooses, as in `higher::<ByGuests>(a, b)`:
+
+```rattle
+{{#include ../../code/rattle/appb_corners/src/main.rt:named}}
+```
+
+The named `impl` owes the trait's laws like any other. Our first attempt was `impl Ord for Table as ByGuests`
+beside a derived `Eq`, and the compiler asked for all the laws of `Ord`. One of them cannot be proved: two
+tables with the same number of guests would have to be equal.
+
+**Floats.** In plain Rattle an operation on floats must not result in NaN. Since an argument may be NaN already,
+even a division of two of them is refused:
+
+```text
+{{#include ../../code/rattle/output/appb_float.txt:9:9}}
+```
+
+If NaN is acceptable, the type `MaybeNan` says so to everyone who gets the result:
+
+```rattle
+{{#include ../../code/rattle/appb_corners/src/main.rt:float}}
+```
+
+In the Rust dialect the same division of two `f64` is accepted, and `share(0.0, 0.0)` prints `NaN`.
+
+**A default for the crate, and its exception.** With `#![total]` at the top of the crate every function has to
+be total. `#[partial]` takes one out:
+
+```rattle
+{{#include ../../code/rattle/appb_corners/src/main.rt:partial}}
+```
+
+Without the mark the goal `panic!abort-allowed` stays open.
+
 ## Common goals and what they ask
 
 | Goal's name | It asks |
@@ -243,6 +309,7 @@ Chapter 12 explains the logic and reads one of these proofs.
 | `f-requires`, `f-x-requires` | the `requires` of a call to `f`; `x` is what gets the result |
 | `overflow…`, `cast-x` | an arithmetic result, or a number after `as`, fits |
 | `nonzero_div…`, `nonzero_rem…` | the divisor is not zero |
+| `not_nan_div…`, … | the result of an operation on floats is not NaN |
 | `in_bounds…` | an index is inside the slice |
 | `loop-i-init`, `loop-i-preserved` | the invariant of the loop over `i` holds at first, and after each round |
 | `loop-i-smaller` | the loop's measure gets smaller, so the loop ends |

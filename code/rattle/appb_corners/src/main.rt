@@ -1,0 +1,77 @@
+//! Appendix B: parts of the language that no chapter uses.
+
+#![total]
+
+use std::num::MaybeNan;
+
+// ANCHOR: prove
+pub fn halves(food: u8, drinks: u8) -> u8
+    ensures { result ≡ food / 2 + drinks / 2 }
+{
+    let (left, right) = (food / 2, drinks / 2);
+    prove! { left + right < 256 };
+    left + right
+}
+// ANCHOR_END: prove
+
+// ANCHOR: signed
+pub fn after_refund(balance: i32) -> i32
+    requires { pos 0 ≤ℤ balance }
+    ensures { result ≡ balance -ℤ pos 5 }
+{
+    balance - 5
+}
+// ANCHOR_END: signed
+
+// ANCHOR: named
+#[derive(Clone, Copy)]
+pub struct Table {
+    number: u8,
+    guests: u8,
+}
+
+pub trait Rank {
+    fn rank(&self) -> u8;
+}
+
+impl Rank for Table {
+    fn rank(&self) -> u8 {
+        self.number
+    }
+}
+
+impl Rank for Table as ByGuests {
+    fn rank(&self) -> u8 {
+        self.guests
+    }
+}
+
+pub fn higher<T: Rank + Drop>(a: T, b: T) -> T {
+    if a.rank() < b.rank() { b } else { a }
+}
+// ANCHOR_END: named
+
+// ANCHOR: float
+pub fn share(total: f64, guests: f64) -> MaybeNan<f64> {
+    MaybeNan::new(total) / MaybeNan::new(guests)
+}
+// ANCHOR_END: float
+
+// ANCHOR: partial
+#[partial]
+pub fn first(prices: &[u8]) -> u8 {
+    match prices.first() {
+        Some(price) => *price,
+        None => panic!("no prices"),
+    }
+}
+// ANCHOR_END: partial
+
+#[partial]
+#[unconfined]
+fn main() {
+    let (window, bar) = (Table { number: 1, guests: 9 }, Table { number: 2, guests: 3 });
+    println!("{} {} {}", halves(200, 100), after_refund(3), first(&[7, 8]));
+    println!("{} {}", higher(window, bar).number, higher::<ByGuests>(window, bar).number);
+    println!("{} {}", share(9.5, 2.0).is_nan(), share(0.0, 0.0).is_nan());
+}

@@ -82,14 +82,14 @@ explains again what matters here.
 | | Chapter | Status |
 |---|---|---|
 | A | [Setting Up](book/chapters/A-setup.md) | draft |
-| B | [Rattle for Rust Programmers](book/chapters/B-rattle-for-rust.md) | draft |
-| C | [An AnTT, Lean and Rust Dictionary](book/chapters/C-dictionary.md) | draft |
+| B | [Rattle for Rust Programmers](book/chapters/B-rattle-for-rust.md) | verified |
+| C | [An AnTT, Lean and Rust Dictionary](book/chapters/C-dictionary.md) | verified |
 | D | [Tactics Side by Side](book/chapters/D-tactics.md) | verified |
-| E | [Reading Goals and Refusals](book/chapters/E-goals-and-refusals.md) | draft |
-| F | [What Each Toolchain Trusts](book/chapters/F-trusted-base.md) | draft |
-| G | [Concordance with Types, Proofs and Ownership](book/chapters/G-concordance.md) | draft |
-| H | [Glossary](book/chapters/H-glossary.md) | draft |
-| I | [Sources and Further Reading](book/chapters/I-sources.md) | draft |
+| E | [Reading Goals and Refusals](book/chapters/E-goals-and-refusals.md) | verified |
+| F | [What Each Toolchain Trusts](book/chapters/F-trusted-base.md) | verified |
+| G | [Concordance with Types, Proofs and Ownership](book/chapters/G-concordance.md) | verified |
+| H | [Glossary](book/chapters/H-glossary.md) | verified |
+| I | [Sources and Further Reading](book/chapters/I-sources.md) | verified |
 <!-- toc:end -->
 
 ## Running the code

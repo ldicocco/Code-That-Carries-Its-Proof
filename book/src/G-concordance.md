@@ -1,4 +1,4 @@
-<!-- draft: rattle 3237c14 -->
+<!-- verified: rattle 3237c14 -->
 # Concordance with Types, Proofs and Ownership
 
 *Types, Proofs and Ownership* (TPO) develops the theory that this book uses. You do not have
@@ -28,9 +28,9 @@ where the long version is.
 | 17 Verifying Rust in Place | 31, "The landscape"; 26 | an overview of the tools; why a `&mut` is alone |
 | 18 From MIR to Bytes | 9 Type Safety, Proved | a proof by induction over programs, for a whole small language |
 | 19 What the Proof Does Not Say | 31, "What a proof gives you"; 2 | theorem and code as two things; subtraction that stops at zero |
-| 20 Agents That Prove | 31, "The landscape" | |
+| 20 Agents That Prove | 31, "What a proof gives you" | what a proof says, whoever has written it |
 | 21 Capstone: a Till with a Proof | 20, 25, 31 | `?` as `bind`, types with states, proofs about a model |
-| 22 What Should Survive | 33 The Verdict | |
+| 22 What Should Survive | 33 The Verdict | the other question: which theory describes the Rust that exists; where to read on |
 
 ## By idea
 
@@ -47,6 +47,10 @@ where the long version is.
 | proof irrelevance | 10 | 14 |
 | semantic types and `unsafe` | 32 | 12 |
 | an effect as a part of the type | 20 | 13 |
+| `?` as `bind`, and a loop that may stop | 20 | 21 |
+| the gap between a theorem and the code | 31 | 16, 18, 19 |
+| `sorry`, axioms and `native_decide` | 1, 2, 31 | 14, 20 |
+| types that exclude states | 25 | 10, 21, 22 |
 
 ## Terms that differ
 

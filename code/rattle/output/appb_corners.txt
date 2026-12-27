@@ -1,0 +1,5 @@
+Verdict: the bytes of appb_corners are verified.
+150 -2 7
+2 1
+false true
+exit status 0

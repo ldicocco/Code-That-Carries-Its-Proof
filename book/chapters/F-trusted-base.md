@@ -1,14 +1,13 @@
-<!-- draft: rattle 3237c14 -->
+<!-- verified: rattle 3237c14 -->
 # Appendix F · What Each Toolchain Trusts
 
 A proof replaces trust in a program by trust in what checked it. This appendix lists what
 that is for each toolchain in the book, and how to reduce it. Chapters 14, 18 and 19 give
 the reasons.
 
-> [!NOTE]
-> **Draft.** Line counts are those that AnTT's overview gives, counted on 16 December 2026. We have not
-> counted them again. The book's own verdicts were made with the compiler's steps run by a script.
-> Rattle's own build has confirmed those of Chapter 2, and not yet that of Chapter 16.
+Where the book's own verdicts are concerned, one more thing is on the list. They were made with the steps of
+Rattle's compiler, run one by one by a script. Rattle's own build has confirmed those of Chapter 2, and only
+those.
 
 ## AnTT
 
@@ -19,6 +18,9 @@ the reasons.
 | the same, with the cache | also the cache's folder and the rules for skipping (another 24,000 lines) |
 | "this text means this statement" | the elaborator (410,123 lines) |
 | "none of these terms proves falsity" (`antt-core`) | the statement of a theorem in Lean about a second kernel, and the tools that connect the two; the proof is unpublished |
+
+The line counts are those of AnTT's overview. We counted again at the book's pin, with the program that its
+authors use for this, and got the same numbers.
 
 Things to know before you rely on a verdict, all from AnTT's own documentation:
 
@@ -62,7 +64,7 @@ The borrow checker and the generator of proofs are *not* on the list. If they ar
 proof fails. A verdict also needs the theorem of every crate below the program. We left one out to
 see, and the compiler refused.
 
-Three events add to the list:
+Four things add to the list:
 
 - **Foreign code.** Each foreign function's contract becomes an axiom. "One false axiom voids
   every guarantee", and the guarantee ends at MIR instead of the executable.
@@ -129,4 +131,7 @@ None of them helps against a statement that says too little.
 4. Are there modules that are listed as unproved?
 5. Is there foreign code?
 6. Who wrote the statement, and who has read it? Chapter 19 has a second list for that.
-7. Does the build fail if you give it a false theorem? Keep one in it.
+7. Which types and models does the statement mention? What do they derive, and who may change them? They are
+   part of it (Chapter 21).
+8. Does the build fail if you give it a false theorem? Keep one in it.
+9. Which mistakes in the program does the statement let pass? Put some in and see (Chapter 21).

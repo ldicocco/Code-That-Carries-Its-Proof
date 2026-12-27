@@ -1,0 +1,12 @@
+//! Appendix B: a float that must not be NaN.
+
+// ANCHOR: share
+pub fn share(total: f64, guests: f64) -> f64 {
+    total / guests
+}
+// ANCHOR_END: share
+
+#[unconfined]
+fn main() {
+    println!("{}", share(9.5, 2.0));
+}

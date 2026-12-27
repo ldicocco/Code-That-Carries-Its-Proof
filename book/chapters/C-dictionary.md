@@ -1,12 +1,9 @@
-<!-- draft: rattle 3237c14 -->
+<!-- verified: rattle 3237c14 -->
 # Appendix C · An AnTT, Lean and Rust Dictionary
 
 Read a row from the column that you know. An empty cell means that there is nothing
 corresponding, which is information too. The AnTT forms are those of the book's checked
 files and of AnTT's primer at the pin.
-
-> [!NOTE]
-> **Draft.** The tables will grow with the chapters.
 
 ## Files and names
 
@@ -92,6 +89,35 @@ files and of AnTT's primer at the pin.
 | related things are equal in it | the path constructor | the axiom `Quot.sound` |
 | equality of values with a proof inside | `Σ_prop_path prop p` | `Subtype.ext p` |
 | two types with an invertible map | equal, by `ua` | not equal in general |
+
+## Results, and stopping early
+
+The AnTT forms are those of `RattleGenerated.Prelude`, which Rattle's `specs/` use. They stand for the values
+of Rust's types, so the constructors have Rust's names.
+
+| | AnTT, in Rattle's prelude | Lean 4 | Rust |
+|---|---|---|---|
+| a value or none | `Option A`: `Some x`, `None` | `Option α`: `some x`, `none` | `Some(x)`, `None` |
+| a result or an error | `Result A E`: `Ok x`, `Err e` | `Except ε α`: `.ok x`, `.error e` | `Ok(x)`, `Err(e)` |
+| stop at the first failure | `elim (f x) [ None ↦ Err e \| Some y ↦ … ]` | `match`, or `let y ← f x` in a `do` | `let y = f(x)?;` |
+| the same along a list | a recursive function | `xs.foldlM step start` | `for` with `?` |
+| a choice by a test | `cond (leb a b) x y` | `if a ≤ b then x else y` | `if a <= b { x } else { y }` |
+
+## Asking about a definition or a proof
+
+| You want to know | AnTT | Lean 4 |
+|---|---|---|
+| its type | `antt type FILE f` | `#check f` |
+| its text | `antt print FILE f` | `#print f` |
+| what it computes to | `antt nf FILE f` | `#reduce f`, `#eval f` |
+| whether a computation has this result | `check : f 2 ≡ 3`, proved by `refl` | `#guard f 2 = 3` |
+| what is still open | `antt check FILE` prints each hole with its goal | the editor; a warning for each `sorry` |
+| what it rests on | `antt report FILE`: "axioms" and "trust" | `#print axioms f` |
+| the same verdict without a cache | `antt check --no-cache` | `lake env leanchecker MODULE` |
+| the opinion of another kernel | `antt-core CACHE_FOLDER` | an external checker (Appendix F) |
+
+A lemma that a tactic should always use is marked where it stands in Lean, with `@[simp]` or `@[grind]`.
+AnTT collects lemmas under a name, `ruleset default_tactic = (auto, law)`, and whoever wants them imports it.
 
 ## Contracts, in four notations
 

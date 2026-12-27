@@ -97,6 +97,8 @@ goal. `output/` has what the compiler printed, written by the harness.
 | `ch21_till` | 21 | the core of the till: a statement, types that remove work, a law |
 | `ch21_day` | 21 | the program around it, which reads `input.txt` and prints what is in the drawer |
 | `refused/ch21_first_invariant` | 21 | the same till with an invariant that does not say how the lines are counted |
+| `appb_corners` | B | `prove!`, signed numbers, a named `impl`, `MaybeNan`, `#[partial]` |
+| `refused/appb_float` | B | a division of floats whose result may be NaN |
 
 [`gate.sh`](gate.sh) hands a folder like those of Chapter 20 to `ch20_claim`. [`mutants.sh`](mutants.sh) changes a
 crate in one place after the other, as its `mutants.txt` says, and prints what refuses each change (Chapter 21).

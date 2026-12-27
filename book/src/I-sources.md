@@ -1,8 +1,13 @@
-<!-- draft: rattle 3237c14 -->
+<!-- verified: rattle 3237c14 -->
 # Sources and Further Reading
 
-Where the book's facts come from, and where to read on. Web pages were read on 26 December
+Where the book's facts come from, and where to read on. Web pages were read on 26 and 27 December
 2026.
+
+## The earlier book
+
+- Luciano Di Cocco, *Types, Proofs and Ownership*, <https://github.com/ldicocco/types-proofs-ownership>. The
+  book called TPO here. Appendix G says what is where.
 
 ## Rattle and AnTT
 
