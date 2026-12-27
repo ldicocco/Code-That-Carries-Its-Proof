@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       antt:
-        description: Build AnTT from source and check its proofs (about an hour)
+        description: Build AnTT from source and check its proofs (about 20 minutes)
         type: boolean
         default: false
 
