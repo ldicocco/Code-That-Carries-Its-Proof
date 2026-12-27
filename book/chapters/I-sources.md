@@ -77,6 +77,11 @@ Most of these are preprints. All were read on 27 December 2026.
 - The release notes of Lean 4.35, <https://lean-lang.org/doc/reference/latest/releases/v4.35.0/>, for
   `lake check` and `lake comparator`.
 
+## Programs in two parts
+
+- Gary Bernhardt, *Boundaries*, talk at SCNA 2012, <https://www.destroyallsoftware.com/talks/boundaries>. The
+  functional core and the imperative shell of Chapter 21.
+
 ## Type theory
 
 - Philip Wadler, *Propositions as Types*, Communications of the ACM, 2015. The best short

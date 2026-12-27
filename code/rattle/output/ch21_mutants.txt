@@ -1,0 +1,10 @@
+refused  a tip belongs to the house       returns-clause-entered
+refused  a voucher can be used again      invariant_of-self + 1
+refused  a refund out of guests' vouchers overflow_sub-earned + 2
+refused  a voucher's last cent is refused returns-then-cents-vouchers-clause-refused
+refused  the drawer misses a refund       invariant_of-self
+refused  a day begins with a coin         invariant_of-result
+refused  lines are counted from 0         returns-then-not-enter-clause-books
+refused  a wrong day is thrown away       a value that can't be dropped is lost here
+refused  the drawer need not add up       returns-else-checked_add-clause-refused + 9
+SURVIVES a day may be dropped             

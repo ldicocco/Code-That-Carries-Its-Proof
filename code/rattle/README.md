@@ -94,8 +94,12 @@ goal. `output/` has what the compiler printed, written by the harness.
 | `refused/ch20_own_name` | 20 | the same body, and `sum` means something else |
 | `refused/ch20_forever` | 20 | a body that never returns |
 | `refused/ch20_axiom` | 20 | a proof that takes the goal for granted |
+| `ch21_till` | 21 | the core of the till: a statement, types that remove work, a law |
+| `ch21_day` | 21 | the program around it, which reads `input.txt` and prints what is in the drawer |
+| `refused/ch21_first_invariant` | 21 | the same till with an invariant that does not say how the lines are counted |
 
-[`gate.sh`](gate.sh) hands a folder like these to `ch20_claim`, as Chapter 20 explains.
+[`gate.sh`](gate.sh) hands a folder like those of Chapter 20 to `ch20_claim`. [`mutants.sh`](mutants.sh) changes a
+crate in one place after the other, as its `mutants.txt` says, and prints what refuses each change (Chapter 21).
 
 ```sh
 docker/rattle.sh                                 # once: a container with the compiler

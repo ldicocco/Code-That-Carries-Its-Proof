@@ -1,0 +1,38 @@
+from RattleGenerated.Prelude use ThisTarget
+mod proofs ⦃this_target : ThisTarget⦄ where
+
+from Rattle.ch21_till.specs use apply, cash, nothing, paid_in, paid_out, run, total
+from Rattle.ch21_till.types use Books, Event, Redeem, Refund, Sale, Tip, Voucher
+from Rattle.core.specs.Lemmas.Auto use auto
+from RattleGenerated.Prelude use Err, List, None, Ok, Option, Result, Some, [], ℕ, ◌+◌, ◌∷◌, ◌≡◌, refl
+
+-- ANCHOR: one_event
+-- One event moves as much money as it says.
+pub one_event : (event : Event) (before after : Books)
+    → apply event before ≡ Some after
+    → cash before + paid_in event ≡ cash after + paid_out event
+one_event (Sale cents) before after done = grind (done)
+one_event (Voucher cents) before after done = grind (done)
+one_event (Tip cents) before after done = grind (done)
+one_event (Refund cents) before after done = grind (done)
+one_event (Redeem cents) before after done = grind (done)
+-- ANCHOR_END: one_event
+
+-- ANCHOR: law
+-- No cent is lost: what was there and what came in is what is there and what went out.
+pub law : (line : ℕ) (events : List Event) (before after : Books)
+    → run line events before ≡ Ok after
+    → cash before + total paid_in events ≡ cash after + total paid_out events
+-- ANCHOR_END: law
+law line [] before after done = grind (done)
+law line (event ∷ rest) before after done =
+    step (apply event before) refl done (λ next. law (line + 1) rest next after) where
+  step : (next : Option Books) → apply event before ≡ next
+      → elim next [ None ↦ Err line | Some books ↦ run (line + 1) rest books ] ≡ Ok after
+      → ((next : Books) → run (line + 1) rest next ≡ Ok after
+          → cash next + total paid_in rest ≡ cash after + total paid_out rest)
+      → cash before + total paid_in (event ∷ rest) ≡ cash after + total paid_out (event ∷ rest)
+  step None _ done _ = grind (done)
+  step (Some next) this done later = grind (one_event event before next this, later next done)
+
+pub ruleset default_tactic = (auto, law)

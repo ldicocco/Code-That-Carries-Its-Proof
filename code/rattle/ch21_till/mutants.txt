@@ -1,0 +1,11 @@
+# meaning | text in src/lib.rt | other text
+a tip belongs to the house | self.books.tips += cents; | self.books.earned += cents;
+a voucher can be used again | self.books.vouchers -= cents; |
+a refund out of guests' vouchers | if cents > self.books.earned { | if cents > self.cash {
+a voucher's last cent is refused | if cents > self.books.vouchers { | if cents >= self.books.vouchers {
+the drawer misses a refund | self.cash -= cents; |
+a day begins with a coin | cash: 0 } | cash: 1 }
+lines are counted from 0 | Err(i + 1) | Err(i)
+a wrong day is thrown away | let _ = day.close(); |
+the drawer need not add up | ghost adds_up: { cash ≡ specs.cash books }, |
+a day may be dropped | pub struct Day { | #[derive(Drop)] pub struct Day {

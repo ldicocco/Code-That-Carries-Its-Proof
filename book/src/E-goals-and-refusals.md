@@ -185,6 +185,7 @@ Some refusals come from the front end, before there are any goals:
 | "this kind of clause can't read a parameter's `new`" | a `requires` speaks about the value after the call |
 | "this impl owes `Ord`'s `total: …`; export …" | a law of the trait has no proof; the message says under which name the compiler looks for it |
 | "a value that can't be dropped is lost here" | a linear value is still there at this `?`, `return` or end of a scope; the note says where it came from (Chapter 10) |
+| "write the clause `apply (… .Expense field-0) books = …`" | a type has a new constructor, and a definition or a proof does not know it yet (Chapter 21) |
 | "this rests on the axiom `…`" | a proof uses an axiom that the crate's build file does not list (Chapter 20) |
 | "the contract of `f` lets it run forever or panic" | a `#[total]` function calls one that is not; the goals are `f-ends` and `f-allowed` |
 | "this assignment would lose a value …" | the old value of a linear type is overwritten; use `mem::replace` |
@@ -208,6 +209,9 @@ Three causes account for most of the goals that stay open:
    such a state, then the reason why it does not is what the invariant forgot to say.
 3. **A callee that says too little.** A call is known only by its contract. If `count()` says
    nothing about its result, nothing follows. Chapter 8 has the smallest example, `ch08_silent`.
+
+If many goals are open, take them in this order: false ones first, then arithmetic, then invariants, then the
+clauses. Chapter 21 does this with a list of 38.
 
 ## Refusals by the verifiers of Chapter 17
 

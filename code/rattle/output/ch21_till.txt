@@ -1,0 +1,2 @@
+The theorem of ch21_till is checked.
+The types of its code are checked.

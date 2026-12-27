@@ -1,0 +1,43 @@
+error: `whole_day` has goals that its tactic doesn't prove
+   --> ch21_till/src/lib.rt:104:1
+    |
+104 | pub fn whole_day(events: &[Event]) -> Result<Day, usize>
+    | ^
+    given loop-i : whole_day-loop-i → Type κ
+      -- whole_day-loop-i is { this-call : ThisCall; args : { events : slice-RefSlice-Value Event-Value; }; events : slice-RefSlice-Value Event-Value; day : Day-Value; day-initial : Day-Value; i-iterator : iter-counting-Enumerate-Value (slice-iter-Iter-Value Event-Value); i-iterator-initial : iter-counting-Enumerate-Value (slice-iter-Iter-Value Event-Value); target : Target; }
+      this-call : ThisCall
+      args : { events : slice-RefSlice-Value Event-Value; }
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      wide_words : { pointer_size : target.pointer_size ≡ bits64; address_space : address_space target ≡ 2 ^ 64; }
+      ranges : { events-length : (length args.events.now) < (address_space target); }
+      open-day : { result : Day-Value; ensures : { value : ⟦result ≡ specs.nothing⟧ where result = open-day.result; }; }
+      iter : { result : slice-iter-Iter-Value Event-Value; ensures : { value : ⟦result ≡ self.now⟧ where self = args.events, result = iter.result; }; }
+      enumerate : { result : iter-counting-Enumerate-Value (slice-iter-Iter-Value Event-Value); ensures : { value : ⟦result ≡ record { source = self; count = 0 }⟧ where self = iter.result, result = enumerate.result; }; }
+      loop-i : { day : Day-Value; i-iterator : iter-counting-Enumerate-Value (slice-iter-Iter-Value Event-Value); is-finite : ((iter-counting-impl-Iterator-for-Enumerate-I-members (RefValue Event-Value) (slice-iter-Iter-Value Event-Value) (slice-iter-impl-Iterator-for-Iter-a-T-members Event-Value)).remaining.at_most loop-i.i-iterator) < endless; invariant : whole_day.loop-i { this-call = this-call; args = args; events = args.events; day = loop-i.day; i-iterator = loop-i.i-iterator; day-initial = open-day.result; i-iterator-initial = enumerate.result; target = target; }; }
+      borrow-next : { new : iter-counting-Enumerate-Value (slice-iter-Iter-Value Event-Value); }
+      next : { result : option-Option-Value (TupleOf (cons ℕ (cons (RefValue Event-Value) nil))); ensures : { value : ⟦next_gives self.old result self.new⟧ where self = { old = loop-i.i-iterator; new = borrow-next.new; }, result = next.result; }; range-variants : { Some : (this-field-0 : TupleOf (cons ℕ (cons (RefValue Event-Value) nil))) → (next.result ≡ option-Option-make-Some (TupleOf (cons ℕ (cons (RefValue Event-Value) nil))) this-field-0) → this-field-0.0 < (address_space target); }; }
+      in-Some : { field-0 : TupleOf (cons ℕ (cons (RefValue Event-Value) nil)); is : next.result ≡ option-Option-make-Some (TupleOf (cons ℕ (cons (RefValue Event-Value) nil))) in-Some.field-0; }
+      ranges-i : { i : in-Some.field-0.0 < (address_space target); }
+      ranges-event : { event-variants : { Sale : (this-field-0 : ℕ) → (in-Some.field-0.1.now ≡ Event-make-Sale this-field-0) → this-field-0 < (2 ^ 32); .. }; }
+      borrow-enter : { new : Day-Value; }
+      enter : { result : Bool; ensures : ⟦entered : result ≡ true → specs.apply event self.old ≡ Some self.new; refused : result ≡ false → specs.apply event self.old ≡ None; untouched : result ≡ false → self.new ≡ self.old⟧ where self = { old = loop-i.day; new = borrow-enter.new; }, event = in-Some.field-0.1.now, result = enter.result; }
+      if-not-enter : { is : enter.result ≡ false; }
+      close : { result : TupleOf (cons ℕ (cons Books-Value nil)); ensures : { value : ⟦(result.0 ≡ specs.cash self) × (result.1 ≡ self)⟧ where self = borrow-enter.new, result = close.result; }; range-field-0 : close.result.0 < (2 ^ 32); range-field-1-earned : close.result.1.earned < (2 ^ 32); range-field-1-vouchers : close.result.1.vouchers < (2 ^ 32); range-field-1-tips : close.result.1.tips < (2 ^ 32); }
+      drop-i-iterator : ⟦dropped self⟧ where self = borrow-next.new
+      -- no longer known: if-not-enter, close, drop-i-iterator
+      if-not-enter : { is : enter.result ≡ true; }
+      -- no longer known: in-Some, ranges-i, ranges-event, borrow-enter, enter, if-not-enter
+      in-None : { is : next.result ≡ option-Option-make-None (TupleOf (cons ℕ (cons (RefValue Event-Value) nil))); }
+      drop-i-iterator : ⟦dropped self⟧ where self = borrow-next.new
+    goal returns-clause-no_cent_lost, line 119 : ⟦(books : _) → result ≡ Ok books → specs.total specs.paid_in events.now ≡ specs.cash books + specs.total specs.paid_out events.now⟧ where events = args.events, result = result-Result-make-Ok Day-Value ℕ loop-i.day
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.ch21_till.crate.needs use whole_day-returns-clause-no_cent_lost-goal
+      pub whole_day-returns-clause-no_cent_lost {𝓁} : whole_day-returns-clause-no_cent_lost-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      whole_day-returns-clause-no_cent_lost known = grind_qf
+
+found 1 error

@@ -33,11 +33,14 @@ unless it is marked. (Chapter 13)
 **Congruence closure.** A procedure that sorts terms into classes of equals, and merges the
 results of calls whose arguments are in the same classes. (Chapter 15)
 
+**Contract.** The statement attached to a function: what it requires of its caller and what
+it ensures. In Rattle, both are types in AnTT. (Chapters 2 and 8)
+
 **Contraction, weakening.** The rules of logic by which a hypothesis may be used twice, or not at all.
 An affine type system refuses the first, a linear one both. (Chapter 10)
 
-**Contract.** The statement attached to a function: what it requires of its caller and what
-it ensures. In Rattle, both are types in AnTT. (Chapters 2 and 8)
+**Core and edge.** The division of a program into a part that computes and is proved, and a thin part that
+reads and prints and is tested. (Chapter 21)
 
 **Counterexample.** Values for which a statement does not hold. A tactic that fails may print some,
 and nobody has checked them. (Chapters 1 and 2)
@@ -51,8 +54,6 @@ and a proof for each operation. (Chapter 9)
 **De Bruijn criterion.** The design in which a proof assistant writes complete proofs that a small,
 independent program can check. (Chapter 14)
 
-**Delivery.** In Chapter 20, code and proofs from an author whom you do not trust.
-
 **Deadlock.** A circle of threads, each of which waits for a lock that the next one holds. (Chapter 13)
 
 **Decision procedure.** A program that answers every question of a certain form, with a proof or
@@ -63,6 +64,8 @@ names it in `proofs/Lib.antt`. (Chapter 2)
 
 **Definitional equality.** Two terms are definitionally equal if the checker sees that they
 compute to the same thing. No proof is needed. Compare *propositional equality*. (Chapter 6)
+
+**Delivery.** In Chapter 20, code and proofs from an author whom you do not trust.
 
 **Dependent type.** A type that mentions a value, such as the type of lists of length `n`.
 (Chapters 1 and 5)
@@ -106,11 +109,11 @@ know something about data that others change. (Chapter 13)
 
 **Goal.** A statement that remains to be proved, together with what is known. (Chapters 2 and 4)
 
-**Higher inductive type.** A data type that has constructors for equations between its values,
-besides those for values. (Chapter 14)
-
 **Harness.** For Kani, a function without arguments from which the checker starts, much like a test.
 In this book also the script that runs all examples. (Chapter 17)
+
+**Higher inductive type.** A data type that has constructors for equations between its values,
+besides those for values. (Chapter 14)
 
 **Hole.** A place in a proof, written `?`, that is not filled in. The checker answers with
 its goal. (Chapter 4)
@@ -135,7 +138,7 @@ Everything else may contain mistakes without making a false statement provable. 
 
 **Law.** A proposition that every implementation of a trait has to satisfy, such as that an order is
 transitive. Rust states laws in the documentation, Rattle and Lean as members that need a proof.
-(Chapter 9)
+Also a second statement about a specification, which tests it. (Chapters 9 and 21)
 
 **Level.** A number for a lock. If every thread takes its locks in falling order, no deadlock is possible.
 (Chapter 13)
@@ -162,7 +165,7 @@ which Rattle's proofs speak. Rattle's is similar to rustc's. (Chapter 18)
 number for a `u8`, a list for a `Vec`. Contracts see it and nothing else. (Chapter 7)
 
 **Mutant.** A program with a mistake put in on purpose, to see whether the tests or the contract
-notice. (Chapter 19)
+notice. (Chapters 19 and 21)
 
 **Obligation.** A statement that a tool requires you to prove, for example that an addition
 does not overflow. (Chapter 8)
@@ -181,11 +184,11 @@ are the two sides. (Chapter 6)
 
 **Postcondition, precondition.** What a function ensures, and what it requires. (Chapter 8)
 
-**Proof-carrying code.** Necula's idea that a program comes with a proof that the consumer
-checks before running it. (Chapter 1)
-
 **Proof irrelevance.** The principle that any two proofs of a proposition are equal. Lean has
 it by definition for `Prop`. (Chapters 3 and 14)
+
+**Proof-carrying code.** Necula's idea that a program comes with a proof that the consumer
+checks before running it. (Chapter 1)
 
 **Prophecy.** A name for a value that will be known only later, such as what a `&mut` will hold when
 its borrow ends. (Chapters 7 and 17)

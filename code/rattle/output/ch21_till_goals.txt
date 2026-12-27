@@ -1,0 +1,38 @@
+goal invariant_of-result, line 46 : Day-invariant-Day-as-written { … } 0
+goal returns, line 46 : ⟦result ≡ specs.nothing⟧ where result = Day-make-Day { … } 0
+goal returns-else-checked_add-clause-entered, line 58 : ⟦result ≡ true → specs.apply event self.old ≡ Some self.new⟧ where self = args.self, event = args.event, result = false
+goal returns-else-checked_add-clause-refused, line 58 : ⟦result ≡ false → specs.apply event self.old ≡ None⟧ where self = args.self, event = args.event, result = false
+goal returns-else-checked_add-clause-untouched, line 58 : ⟦result ≡ false → self.new ≡ self.old⟧ where self = args.self, result = false
+goal overflow_add-earned, line 60 : (fields_of-self.books.earned + in-Sale.field-0) < (2 ^ 32)
+goal returns-then-cents-earned-clause-entered, line 64 : ⟦result ≡ true → specs.apply event self.old ≡ Some self.new⟧ where self = args.self, event = args.event, result = false
+goal returns-then-cents-earned-clause-refused, line 64 : ⟦result ≡ false → specs.apply event self.old ≡ None⟧ where self = args.self, event = args.event, result = false
+goal returns-then-cents-earned-clause-untouched, line 64 : ⟦result ≡ false → self.new ≡ self.old⟧ where self = args.self, result = false
+goal overflow_sub-cash, line 66 : in-Refund.field-0 ≤ fields_of-self.cash
+goal overflow_sub-earned, line 67 : in-Refund.field-0 ≤ fields_of-self.books.earned
+goal returns-else-checked_add-2-clause-entered, line 70 : ⟦result ≡ true → specs.apply event self.old ≡ Some self.new⟧ where self = args.self, event = args.event, result = false
+goal returns-else-checked_add-2-clause-refused, line 70 : ⟦result ≡ false → specs.apply event self.old ≡ None⟧ where self = args.self, event = args.event, result = false
+goal returns-else-checked_add-2-clause-untouched, line 70 : ⟦result ≡ false → self.new ≡ self.old⟧ where self = args.self, result = false
+goal overflow_add-vouchers, line 72 : (fields_of-self.books.vouchers + in-Voucher.field-0) < (2 ^ 32)
+goal returns-then-cents-vouchers-clause-entered, line 76 : ⟦result ≡ true → specs.apply event self.old ≡ Some self.new⟧ where self = args.self, event = args.event, result = false
+goal returns-then-cents-vouchers-clause-refused, line 76 : ⟦result ≡ false → specs.apply event self.old ≡ None⟧ where self = args.self, event = args.event, result = false
+goal returns-then-cents-vouchers-clause-untouched, line 76 : ⟦result ≡ false → self.new ≡ self.old⟧ where self = args.self, result = false
+goal overflow_sub-vouchers, line 78 : in-Redeem.field-0 ≤ fields_of-self.books.vouchers
+goal overflow_add-earned-in-Redeem, line 79 : (fields_of-self.books.earned + in-Redeem.field-0) < (2 ^ 32)
+goal returns-else-checked_add-3-clause-entered, line 82 : ⟦result ≡ true → specs.apply event self.old ≡ Some self.new⟧ where self = args.self, event = args.event, result = false
+goal returns-else-checked_add-3-clause-refused, line 82 : ⟦result ≡ false → specs.apply event self.old ≡ None⟧ where self = args.self, event = args.event, result = false
+goal returns-else-checked_add-3-clause-untouched, line 82 : ⟦result ≡ false → self.new ≡ self.old⟧ where self = args.self, result = false
+goal overflow_add-tips, line 84 : (fields_of-self.books.tips + in-Tip.field-0) < (2 ^ 32)
+goal invariant_of-self, line 87 : Day-invariant-Day-as-written { … } match-event.self-cash
+goal returns-clause-entered, line 87 : ⟦result ≡ true → specs.apply event self.old ≡ Some self.new⟧ where self = args.self, event = args.event, result = true
+goal returns-clause-refused, line 87 : ⟦result ≡ false → specs.apply event self.old ≡ None⟧ where self = args.self, event = args.event, result = true
+goal returns-clause-untouched, line 87 : ⟦result ≡ false → self.new ≡ self.old⟧ where self = args.self, result = true
+goal returns, line 96 : ⟦(result.0 ≡ specs.cash self) × (result.1 ≡ self)⟧ where self = args.self, result = (fields_of-value.cash, fields_of-value.books)
+goal loop-i-finite, line 113 : ((iter-counting-impl-Iterator-for-Enumerate-I-members (RefValue Event-Value) (slice-iter-Iter-Value Event-Value) (slice-iter-impl-Iterator-for-Iter-a-T-members Event-Value)).remaining.at_most enumerate.result) < endless
+goal loop-i-init, line 113 : whole_day.loop-i { … }
+goal overflow_add-result, line 116 : (in-Some.field-0.0 + 1) < (address_space target)
+goal returns-then-not-enter-clause-books, line 116 : ⟦result ≡ specs.run 1 events.now specs.nothing⟧ where events = args.events, result = result-Result-make-Err Day-Value ℕ (in-Some.field-0.0 + 1)
+goal returns-then-not-enter-clause-no_cent_lost, line 116 : ⟦(books : _) → result ≡ Ok books → specs.total specs.paid_in events.now ≡ specs.cash books + specs.total specs.paid_out events.now⟧ where events = args.events, result = result-Result-make-Err Day-Value ℕ (in-Some.field-0.0 + 1)
+goal loop-i-preserved, line 113 : whole_day.loop-i { … }
+goal loop-i-smaller, line 113 : ((iter-counting-impl-Iterator-for-Enumerate-I-members (RefValue Event-Value) (slice-iter-Iter-Value Event-Value) (slice-iter-impl-Iterator-for-Iter-a-T-members Event-Value)).remaining.at_most borrow-next.new) < ((iter-counting-impl-Iterator-for-Enumerate-I-members (RefValue Event-Value) (slice-iter-Iter-Value Event-Value) (slice-iter-impl-Iterator-for-Iter-a-T-members Event-Value)).remaining.at_most loop-i.i-iterator)
+goal returns-clause-books, line 119 : ⟦result ≡ specs.run 1 events.now specs.nothing⟧ where events = args.events, result = result-Result-make-Ok Day-Value ℕ loop-i.day
+goal returns-clause-no_cent_lost, line 119 : ⟦(books : _) → result ≡ Ok books → specs.total specs.paid_in events.now ≡ specs.cash books + specs.total specs.paid_out events.now⟧ where events = args.events, result = result-Result-make-Ok Day-Value ℕ loop-i.day

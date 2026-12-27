@@ -1,0 +1,58 @@
+from Rattle.ch21_till.types use Books, Event, Redeem, Refund, Sale, Tip, Voucher
+from RattleGenerated.Prelude use
+    Err, List, None, Ok, Option, Result, Some, [], cond, leb, ltb, ℕ, ◌+◌, ◌-◌, ◌^◌, ◌∷◌
+
+-- ANCHOR: cash
+-- What lies in the drawer: ours, that of the guests with vouchers, and that of the staff.
+abbrev pub cash : Books → ℕ
+cash books = books.earned + books.vouchers + books.tips
+
+abbrev pub nothing : Books
+nothing = record { earned = 0; vouchers = 0; tips = 0 }
+-- ANCHOR_END: cash
+
+-- ANCHOR: apply
+-- The till counts up to 42,949,672.95.
+abbrev pub if_it_fits : Books → Option Books
+if_it_fits books = cond (ltb (cash books) (2 ^ 32)) (Some books) None
+
+abbrev pub apply : Event → Books → Option Books
+apply (Sale cents) books =
+    if_it_fits record { earned = books.earned + cents; vouchers = books.vouchers; tips = books.tips }
+apply (Voucher cents) books =
+    if_it_fits record { earned = books.earned; vouchers = books.vouchers + cents; tips = books.tips }
+apply (Tip cents) books =
+    if_it_fits record { earned = books.earned; vouchers = books.vouchers; tips = books.tips + cents }
+apply (Refund cents) books = cond (leb cents books.earned)
+    (Some record { earned = books.earned - cents; vouchers = books.vouchers; tips = books.tips }) None
+apply (Redeem cents) books = cond (leb cents books.vouchers)
+    (Some record { earned = books.earned + cents; vouchers = books.vouchers - cents; tips = books.tips })
+    None
+-- ANCHOR_END: apply
+
+-- ANCHOR: run
+-- The books after a list of events, or the number of the first line that cannot be.
+abbrev pub run : ℕ → List Event → Books → Result Books ℕ
+run _ [] books = Ok books
+run line (event ∷ rest) books = elim (apply event books) [
+    None ↦ Err line
+  | Some next ↦ run (line + 1) rest next
+  ]
+-- ANCHOR_END: run
+
+-- ANCHOR: money
+-- What an event puts into the drawer, and what it takes out.
+abbrev pub paid_in : Event → ℕ
+paid_in (Sale cents) = cents
+paid_in (Voucher cents) = cents
+paid_in (Tip cents) = cents
+paid_in _ = 0
+
+abbrev pub paid_out : Event → ℕ
+paid_out (Refund cents) = cents
+paid_out _ = 0
+
+abbrev pub total : (Event → ℕ) → List Event → ℕ
+total _ [] = 0
+total of_one (event ∷ rest) = of_one event + total of_one rest
+-- ANCHOR_END: money

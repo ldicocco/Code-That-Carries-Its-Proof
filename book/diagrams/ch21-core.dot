@@ -1,0 +1,18 @@
+digraph G {
+  graph [bgcolor="white", fontname="Helvetica", fontsize=11, pad=0.2, nodesep=0.35, ranksep=0.55, rankdir=LR];
+  node  [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11,
+         color="#475569", fillcolor="#f1f5f9", penwidth=1.2, margin="0.14,0.07"];
+  edge  [color="#475569", fontname="Helvetica", fontsize=10, arrowsize=0.7];
+  input  [label="lines of text", shape=plaintext, style="", fillcolor="white"];
+  output [label="lines of text", shape=plaintext, style="", fillcolor="white"];
+  read   [label="event\ntested", fillcolor="#fef3c7", color="#b45309"];
+  show   [label="show\ntested", fillcolor="#fef3c7", color="#b45309"];
+  day    [label="whole_day\nproved", fillcolor="#dcfce7", color="#15803d"];
+  split  [label="split_into\nproved", fillcolor="#dcfce7", color="#15803d"];
+  input -> read;
+  read  -> day   [label="a list of events"];
+  day   -> show  [label="what is in the drawer"];
+  day   -> split [label="tips"];
+  split -> show  [label="shares"];
+  show  -> output;
+}

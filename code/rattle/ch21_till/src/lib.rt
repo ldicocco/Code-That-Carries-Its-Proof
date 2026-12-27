@@ -1,0 +1,121 @@
+//! Chapter 21: a day at the till. `specs/Lib.antt` says what it has to do.
+#![targets("x86_64-linux")]
+
+use std::marker::Model;
+
+// ANCHOR: event
+/// What can happen at the till, in cents.
+#[derive(Drop, Clone, Copy)]
+pub enum Event {
+    Sale(u32),
+    Refund(u32),
+    Voucher(u32),
+    Redeem(u32),
+    Tip(u32),
+}
+
+/// Whose money it is that lies in the drawer.
+#[derive(Drop, Clone, Copy)]
+pub struct Books {
+    pub earned: u32,
+    pub vouchers: u32,
+    pub tips: u32,
+}
+// ANCHOR_END: event
+
+// ANCHOR: day
+/// A day that is not over. It cannot be dropped: somebody has to close it.
+pub struct Day {
+    books: Books,
+    cash: u32,
+    ghost adds_up: { cash ≡ specs.cash books },
+}
+
+impl Model for Day {
+    ghost Value = { types.Books };
+    ghost Day = { λ books cash. books };
+}
+// ANCHOR_END: day
+
+// ANCHOR: methods
+impl Day {
+    #[total]
+    pub fn open() -> Day
+        ensures { result ≡ specs.nothing }
+    {
+        Day { books: Books { earned: 0, vouchers: 0, tips: 0 }, cash: 0 }
+    }
+
+    /// Enters an event, or refuses it and changes nothing.
+    #[total]
+    pub fn enter(&mut self, event: Event) -> bool
+        ensures entered { result ≡ true → specs.apply event self.old ≡ Some self.new }
+        ensures refused { result ≡ false → specs.apply event self.old ≡ None }
+        ensures untouched { result ≡ false → self.new ≡ self.old }
+    {
+        match event {
+            Event::Sale(cents) => {
+                let Some(cash) = self.cash.checked_add(cents) else { return false };
+                self.cash = cash;
+                self.books.earned += cents;
+            }
+            Event::Refund(cents) => {
+                if cents > self.books.earned {
+                    return false;
+                }
+                self.cash -= cents;
+                self.books.earned -= cents;
+            }
+            Event::Voucher(cents) => {
+                let Some(cash) = self.cash.checked_add(cents) else { return false };
+                self.cash = cash;
+                self.books.vouchers += cents;
+            }
+            Event::Redeem(cents) => {
+                if cents > self.books.vouchers {
+                    return false;
+                }
+                self.books.vouchers -= cents;
+                self.books.earned += cents;
+            }
+            Event::Tip(cents) => {
+                let Some(cash) = self.cash.checked_add(cents) else { return false };
+                self.cash = cash;
+                self.books.tips += cents;
+            }
+        }
+        true
+    }
+
+    /// What has to lie in the drawer, and whose it is.
+    #[total]
+    pub fn close(self) -> (u32, Books)
+        ensures { (result.0 ≡ specs.cash self) × (result.1 ≡ self) }
+    {
+        let Day { books, cash } = self;
+        (cash, books)
+    }
+}
+// ANCHOR_END: methods
+
+// ANCHOR: whole_day
+/// A whole day, or the number of the first line that cannot be. People count from 1.
+#[total]
+pub fn whole_day(events: &[Event]) -> Result<Day, usize>
+    ensures books { result ≡ specs.run 1 events.now specs.nothing }
+    ensures no_cent_lost {
+        (books : _) → result ≡ Ok books →
+        specs.total specs.paid_in events.now
+            ≡ specs.cash books + specs.total specs.paid_out events.now
+    }
+{
+    let mut day = Day::open();
+    for (i, &event) in events.iter().enumerate() {
+        if !day.enter(event) {
+            let _ = day.close();
+            return Err(i + 1);
+        }
+    }
+    Ok(day)
+}
+// ANCHOR_END: whole_day

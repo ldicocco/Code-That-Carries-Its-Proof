@@ -1,0 +1,4 @@
+drawer         94.90
+earned         58.40
+vouchers       31.50
+tips            5.00

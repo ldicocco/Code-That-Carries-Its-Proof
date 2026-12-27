@@ -355,7 +355,7 @@ def run_antt_messages(box: Box, only: str | None, bless: bool) -> Iterator[Resul
 
 @dataclass
 class Case:
-    command: str                # what follows `check.sh`, or `gate.sh FOLDER`
+    command: str                # what follows `check.sh`, or another script with its arguments
     accepted: bool
     texts: tuple[str, ...] = ()     # what the output must contain
 
@@ -379,10 +379,10 @@ VERIFIERS_IMAGE = "rattle-book/verifiers"
 
 
 def check_case(kind: str, name: str, case: Case, box: Box, folder: Path, bless: bool) -> Result:
-    """Runs one case with the folder's check.sh, or a gate, which has to end as the case says."""
+    """Runs one case with a script of the folder, which has to end as the case says."""
     start = time.time()
     words = case.command.split()
-    script = ["./gate.sh", *words[1:]] if words[0] == "gate.sh" else ["./check.sh", *words]
+    script = [f"./{words[0]}", *words[1:]] if words[0].endswith(".sh") else ["./check.sh", *words]
     res = box.run(folder, *script)
     missing = [text for text in case.texts if text not in res.stdout]
     if (res.returncode == 0) != case.accepted or missing:
@@ -530,6 +530,14 @@ CRATES = {
                          ("goal payments_until_full-ends",)),
     "ch20_forever_alone": Case("prove refused/ch20_forever", True),
     "ch20_axiom": Case("gate.sh refused/ch20_axiom", False, ("this rests on the axiom",)),
+    "ch21_till": Case("prove ch21_till", True),
+    "ch21_till_goals": Case("goals ch21_till", False, ("goal overflow_sub-cash",)),
+    "ch21_till_left": Case("left ch21_till", False, ("goal returns-clause-no_cent_lost",)),
+    "ch21_first_invariant": Case("prove refused/ch21_first_invariant", False,
+                                 ("goal overflow_add-result",)),
+    "ch21_mutants": Case("mutants.sh ch21_till", False, ("SURVIVES a day may be dropped",)),
+    "ch21_day": Case("verify ch21_day", True, ("Verdict", "exit status 0")),
+    "ch21_wrong_day": Case("verify ch21_day wrong_day.txt", True, ("Verdict", "exit status 1")),
 }
 RATTLE_CONTAINER = "rattle-book-rattle"
 

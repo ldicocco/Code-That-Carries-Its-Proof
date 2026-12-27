@@ -9,6 +9,8 @@
 #   check.sh verify CRATE    all theorems below a program and its own, a verdict for its bytes,
 #                            and then run it
 #   check.sh run CRATE       compile a program and all below it with no proofs, and run it
+#                            (`verify` and `run` give it the crate's input.txt to read, or another
+#                            file of the crate that follows the name)
 #   check.sh prepare         what the others need first: the logic and the contracts of `core`
 #   check.sh library         the contracts and theorems of all of Rattle's library
 #   check.sh versions        which compiler this is
@@ -243,13 +245,15 @@ verify() {
         $(for below in "${reached[@]}"; do echo "$cache/library/$below.theorem"; done) \
         "${theorems[@]}" "$work/$name.theorem" 2>&1 || return
     echo "Verdict: the bytes of $name are verified."
-    start_program "$work/$name"
+    start_program "$work/$name" "$1/${2-input.txt}"
 }
 
 # The program's status is part of what it says. What the shell says about a panic has a process
 # number in it, and is left out.
 start_program() {
-    { chmod +x "$1" && "$1" 2>&1; } 2>/dev/null
+    local input=$2
+    [ -e "$input" ] || input=/dev/null
+    { chmod +x "$1" && "$1" < "$input" 2>&1; } 2>/dev/null
     echo "exit status $?"
 }
 
@@ -288,7 +292,7 @@ run() {
         "heap=$library/heap/src/lib.rt,core,access,os" \
         "global=$library/global/src/lib.rt,core" "alloc=$library/alloc/src/lib.rt,core,global" \
         "std=$library/std/src/lib.rt,core,access,alloc,global,heap,os" "${crates[@]}" 2>&1 || return
-    start_program "$work/$name"
+    start_program "$work/$name" "$1/${2-input.txt}"
 }
 
 versions() {

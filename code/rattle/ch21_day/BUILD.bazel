@@ -1,0 +1,11 @@
+load("@rattle//bazel:rules.bzl", "rattle_binary")
+
+rattle_binary(
+    name = "ch21_day",
+    logic = "//:book",
+    deps = [
+        "//ch16_split",
+        "//ch21_till",
+        "@rattle//library/std",
+    ],
+)

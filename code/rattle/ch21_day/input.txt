@@ -1,0 +1,7 @@
+sale 2750
+voucher 5000
+sale 1890
+tip 300
+redeem 1850
+refund 650
+tip 200

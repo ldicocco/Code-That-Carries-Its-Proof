@@ -29,7 +29,8 @@ where the long version is.
 | 18 From MIR to Bytes | 9 Type Safety, Proved | a proof by induction over programs, for a whole small language |
 | 19 What the Proof Does Not Say | 31, "What a proof gives you"; 2 | theorem and code as two things; subtraction that stops at zero |
 | 20 Agents That Prove | 31, "The landscape" | |
-| 21 to 22 | 33 The Verdict | |
+| 21 Capstone: a Till with a Proof | 20, 25, 31 | `?` as `bind`, types with states, proofs about a model |
+| 22 What Should Survive | 33 The Verdict | |
 
 ## By idea
 

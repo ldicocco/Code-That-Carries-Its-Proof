@@ -1,0 +1,58 @@
+//! Chapter 21: the edge. It reads a day from the input, hands it to the core and prints the result.
+use std::io;
+
+use ch16_split::split_into;
+use ch21_till::{whole_day, Event};
+
+// ANCHOR: read
+/// `sale 2750`, `refund 650`, `voucher 5000`, `redeem 1850`, `tip 300`
+fn event(line: &str) -> Option<Event> {
+    let (word, cents) = line.split_once(' ')?;
+    let cents = cents.parse().ok()?;
+    match word {
+        "sale" => Some(Event::Sale(cents)),
+        "refund" => Some(Event::Refund(cents)),
+        "voucher" => Some(Event::Voucher(cents)),
+        "redeem" => Some(Event::Redeem(cents)),
+        "tip" => Some(Event::Tip(cents)),
+        _ => None,
+    }
+}
+// ANCHOR_END: read
+
+#[unconfined]
+fn show(what: &str, cents: u32) {
+    println!("{what:<9}{:>8}.{:02}", cents / 100, cents % 100);
+}
+
+// ANCHOR: main
+#[unconfined]
+fn main() -> u8 {
+    let mut events = Vec::new();
+    for line in io::stdin().lines() {
+        let Ok(line) = line else { return 2 };
+        let Some(event) = event(&line) else {
+            println!("I can't read this: {line}");
+            return 2;
+        };
+        events.push(event);
+    }
+    match whole_day(&events) {
+        Err(line) => {
+            println!("line {line} cannot be");
+            1
+        }
+        Ok(day) => {
+            let (cash, books) = day.close();
+            show("drawer", cash);
+            show("earned", books.earned);
+            show("vouchers", books.vouchers);
+            show("tips", books.tips);
+            let mut staff = [0; 3];
+            split_into(books.tips, &mut staff);
+            println!("for each of the staff: {staff:?}");
+            0
+        }
+    }
+}
+// ANCHOR_END: main

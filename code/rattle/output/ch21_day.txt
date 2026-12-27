@@ -1,0 +1,7 @@
+Verdict: the bytes of ch21_day are verified.
+drawer         94.90
+earned         58.40
+vouchers       31.50
+tips            5.00
+for each of the staff: [167, 167, 166]
+exit status 0

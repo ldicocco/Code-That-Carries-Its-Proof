@@ -1,0 +1,16 @@
+from RattleGenerated.Prelude use ThisTarget
+mod invariants ⦃this_target : ThisTarget⦄ where
+
+from Rattle.ch21_till.crate.given use whole_day-given
+from Rattle.ch21_till.specs use nothing, run
+from RattleGenerated.Prelude use ◌+◌, ◌≡◌
+
+-- ANCHOR: invariant
+-- What is left to do has the result of the whole.
+abbrev pub whole_day {𝓁} : whole_day-given {𝓁, _}
+whole_day = record {
+  loop-i = λ now.
+      run (now.i-iterator.count + 1) now.i-iterator.source now.day
+        ≡ run 1 now.events.now nothing;
+}
+-- ANCHOR_END: invariant

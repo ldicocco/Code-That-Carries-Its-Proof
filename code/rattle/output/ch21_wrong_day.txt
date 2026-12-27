@@ -1,0 +1,3 @@
+Verdict: the bytes of ch21_day are verified.
+line 4 cannot be
+exit status 1
