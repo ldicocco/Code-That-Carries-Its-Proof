@@ -252,7 +252,7 @@ need. If code is written for you by a model, take the first one as well, before 
 ## Bets that are still open
 
 The seven ideas are safe. Rattle also makes decisions with which reasonable people disagree. For each of them we say what would settle it, and we
-do not predict.
+do not predict, except in the personal view at the end of this section.
 
 **A language of its own, or annotations for Rust?** Chapter 17 has four tools that stay with Rust and its crates. Rattle left, and got a
 proof that goes down to the bytes and types that rustc does not have. *What would settle it:* a program of some size that somebody maintains for two years in both ways. If the
@@ -275,6 +275,27 @@ pays attackers, it may not be. *What would settle it:* the price. If it costs no
 
 There is a sixth bet, and it is not Rattle's alone: that people will read statements if there are few enough of them. This book has assumed it on
 every page. We do not know it.
+
+### A personal view
+
+The rest of this book says "we" and leaves the bets open. This section is my own opinion.
+
+I expect Rattle to lose the first bet. Few teams will give up rustc and crates.io for a guarantee
+that they have lived without, and the tools of Chapter 17 ask for much less. But what it tried will
+come back in pieces: a contract at the function, a goal at every `+`, a value that must not be
+forgotten. I would like to see them in Rust, and the notation matters little to me.
+
+On the second bet I side with the small checkers. A model that is rewarded for a green result will
+try every way to get one, so the judge has to be something that people can read and repair. This
+book had a lesson of its own. Three checkers in its examples accepted false claims, because a sum
+could wrap around, and this was noticed only when the finished book was read once more. They had
+about ten lines each. I do not want to take a large one at its word.
+
+The sixth bet worries me most. When proofs cost nothing, the statement is all that is left to read,
+and it will be tempting to let a machine write that too, and to nod. Both mistakes in the till of
+Chapter 21 were in the statement, and each was found only because somebody asked a question that no
+tool had asked. So that is where I would spend my time: less on learning one prover well, and more
+on saying exactly what I want.
 
 ## What may come to Rust
 

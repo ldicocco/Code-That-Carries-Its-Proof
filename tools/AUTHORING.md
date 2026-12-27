@@ -14,7 +14,8 @@ describes the plans of chapters that are not written yet.
 - The reader knows **nothing of AnTT, Rattle or separation logic**.
 - **Why before how.** Say what problem a feature solves before you show it. Prefer one
   example worked out completely to three that are sketched.
-- Address the reader as "you", and use "we" for what we do together. No "I". American
+- Address the reader as "you", and use "we" for what we do together. No "I", except in the
+  section "A personal view" of Chapter 22. American
   spelling. No hype, no emojis, no exclamation marks. Few callouts.
 - **Rattle is a case study, not a recommendation.** Its authors call it a research preview.
   Say what is an idea and what is a detail of this implementation.
