@@ -6,9 +6,11 @@ natively on almost any machine. Chapters 17 and 22 add verifiers for Rust. Rattl
 x86-64 Linux that has to be built from source. This appendix gives you Docker images, so that you can
 run everything on any computer that has Docker, including a Mac with Apple silicon.
 
-All of it has been run on one machine, a Mac with an Apple M4 Pro, and all times are from there. What is
-compiled for x86-64 ran on it under Rosetta. On computers with an x86-64 processor only the Rust and the Lean
-examples have run so far, on GitHub's machines after every change.
+All of it has been run on one machine, a Mac with an Apple M4 Pro, and the times are from there
+unless we say otherwise. What is compiled for x86-64 ran on it under Rosetta. GitHub's machines have
+x86-64 processors. The Rust and the Lean examples run there after every change, and the AnTT proofs
+have run there once, on 27 December 2026. Rattle and the verifiers have not been tried on such a
+computer yet.
 
 ## What you need for which chapter
 
@@ -71,6 +73,11 @@ The compiler is emulated here too, but under Rosetta that cost nothing that we c
 minutes again. With this image all proofs of the book were accepted, by both kernels, and each file that must
 be refused was refused with the same message as in the native one. It is still the same Mac below, and
 Rosetta between the program and the processor.
+
+So we ran the same 28 checks on a computer that has an x86-64 processor, one of GitHub's, at commit
+`7aa523b` of this book's repository. The image took 18 minutes to build there, and all 28 passed,
+both kernels and the messages included. In a copy of the repository on GitHub you can repeat this:
+start the workflow `CI` by hand and switch on the option that builds AnTT from source.
 
 ### Rattle's demo compiler
 
