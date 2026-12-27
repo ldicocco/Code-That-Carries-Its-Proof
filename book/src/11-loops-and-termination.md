@@ -452,7 +452,8 @@ The invariant gets a `place` in the list, with a `prefix` that has been handled 
 that has not. `total + place.suffix.sum = prices.sum` is the sentence that we wrote for Rattle's
 `for`, in other letters. The option in the first line turns off a warning. In Lean 4.34.1 the
 tactic says of itself that it is "experimental and still under development", and that production
-projects should avoid it. The idea will stay. The spelling may not.
+projects should avoid it. Lean 4.35 already has a successor with the name `vcgen`. The idea will stay.
+The spelling may not.
 
 | | Rattle | Lean, recursion | Lean, `do` |
 |---|---|---|---|

@@ -1,0 +1,24 @@
+//! Chapter 20: when does the drawer hold more than it may?
+#![targets("x86_64-linux")]
+
+ghost { from book.Ch04 use sum };
+
+/// After how many payments does the drawer hold more than `limit` for the first time?
+/// `None` if it never does.
+#[total]
+pub fn payments_until_full(payments: &[u32], limit: u32) -> Option<usize>
+    ensures full { (n : ℕ) → result ≡ Some n → limit < sum (take n payments.now) }
+    ensures first { (n m : ℕ) → result ≡ Some n → m < n → sum (take m payments.now) ≤ limit }
+    ensures never { result ≡ None → sum payments.now ≤ limit }
+{
+    // What still fits. Counting down from the limit can't overflow, unlike a running total.
+    let mut room = limit;
+    for i in 0..payments.len() {
+        let payment = payments[i];
+        if payment > room {
+            return Some(i + 1);
+        }
+        room -= payment;
+    }
+    None
+}

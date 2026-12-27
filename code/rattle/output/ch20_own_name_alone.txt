@@ -1,0 +1,2 @@
+The theorem of ch20_own_name is checked.
+The types of its code are checked.

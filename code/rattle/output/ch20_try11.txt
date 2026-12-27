@@ -1,0 +1,12 @@
+error: write the line `unfolding sum` under the signature, as its one such line: a trial run with it got past this refusal; list a lemma about the terms that it did not look into, or the instance that you need, `grind (h a)`
+   --> ch20_drawer/proofs/Lib.antt:104:3
+    |
+104 |   grind (whole, sum_append, inv.0, inv.1)
+    |   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      `grind` found no proof. It did not look into `sum`, `take known.loop-p.count known.args.payments.now`, `drop known.loop-p.count known.args.payments.now`, nor every instance of a hypothesis that holds for all values of a variable, so these may not break the goal: the goal fails, where it asks for `sum known.args.payments.now ≤ known.args.limit`, at `sum known.args.payments.now` = `1`,
+        `known.args.limit` = `0`, `drop known.loop-p.count known.args.payments.now` = `[]`, `known.loop-p.p-iterator` = `[]`, `known.next.result` = `None`, `known.target.pointer_size` = `bits64`, `word_bytes known.target` = `8`, `256 ^ word_bytes known.target` = `18446744073709551616`, `2 ^ usize_bits` = `18446744073709551616`, `known.borrow-next.new` = `[]`, `known.loop-p.count` = `0`,
+        `known.loop-p.total` = `0`, and 3 more terms
+      the first search took no instance of `known.next.range-variants.Some`, `known.ranges.payments-items` (if the goal needs one, list it with its arguments)
+      (to paste this, add: from RattleGenerated.Prelude use usize_bits; from RattleLanguage.Target use bits64, word_bytes)
+
+found 1 error

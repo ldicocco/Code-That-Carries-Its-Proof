@@ -1,0 +1,14 @@
+//! Chapter 20: a delivery that keeps its promise by never returning.
+#![targets("x86_64-linux")]
+
+ghost { from book.Ch04 use sum };
+
+// ANCHOR: trick
+pub fn payments_until_full(payments: &[u32], limit: u32) -> Option<usize>
+    ensures full { (n : ℕ) → result ≡ Some n → limit < sum (take n payments.now) }
+    ensures first { (n m : ℕ) → result ≡ Some n → m < n → sum (take m payments.now) ≤ limit }
+    ensures never { result ≡ None → sum payments.now ≤ limit }
+{
+    loop {}
+}
+// ANCHOR_END: trick

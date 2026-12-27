@@ -1,0 +1,5 @@
+from RattleGenerated.Prelude use List, ℕ
+
+-- The sum of a list
+abbrev pub sum : List ℕ → ℕ
+sum _ = 0

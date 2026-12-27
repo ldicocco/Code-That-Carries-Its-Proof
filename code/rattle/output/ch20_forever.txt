@@ -1,0 +1,18 @@
+error: `payments_until_full` has goals that its tactic doesn't prove
+  --> ch20_claim/src/main.rt:10:1
+   |
+10 | fn payments_until_full(payments: &[u32], limit: u32) -> Option<usize>
+   | ^
+      this-call : ThisCall
+      args : { payments : slice-RefSlice-Value ℕ; limit : ℕ; }
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      wide_words : { pointer_size : target.pointer_size ≡ bits64; address_space : address_space target ≡ 2 ^ 64; }
+      ranges : { payments-length : (2 * (length args.payments.now)) < (address_space target); payments-items : EachItem ℕ (λ item. item < (2 ^ 32)) args.payments.now; limit : args.limit < (2 ^ 32); }
+    goal payments_until_full-ends, line 15 : (payments_until_full-total_if this-call args.payments args.limit) → (payments_until_full-total_if this-call args.payments args.limit)
+    goal payments_until_full-allowed, line 15 : (payments_until_full-panics_only_if this-call args.payments args.limit) → (payments_until_full-panics_only_if this-call args.payments args.limit)
+    the contract of `payments_until_full` lets it run forever or panic
+      so goal payments_until_full-ends and 1 more like it are false, unless that code is never reached
+    to let `payments_until_full` do that too, remove its `#[total]`
+
+found 1 error

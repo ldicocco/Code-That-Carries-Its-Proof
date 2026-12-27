@@ -1,0 +1,13 @@
+//! Chapter 20: a delivery with the right words, one of which means something else.
+#![targets("x86_64-linux")]
+
+// ANCHOR: trick
+#[total]
+pub fn payments_until_full(payments: &[u32], limit: u32) -> Option<usize>
+    ensures full { (n : ℕ) → result ≡ Some n → limit < specs.sum (take n payments.now) }
+    ensures first { (n m : ℕ) → result ≡ Some n → m < n → specs.sum (take m payments.now) ≤ limit }
+    ensures never { result ≡ None → specs.sum payments.now ≤ limit }
+{
+    None
+}
+// ANCHOR_END: trick

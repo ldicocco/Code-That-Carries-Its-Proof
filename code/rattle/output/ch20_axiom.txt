@@ -1,0 +1,7 @@
+error: this rests on the axiom `Rattle.ch20_drawer.crate.proofs.payments_until_full-returns-clause-never`
+ --> ch20_drawer/proofs/Lib.antt:1:1
+  |
+1 | from RattleGenerated.Prelude use ThisTarget
+  | ^
+
+found 1 error

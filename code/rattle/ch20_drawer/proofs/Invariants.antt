@@ -1,0 +1,14 @@
+from RattleGenerated.Prelude use ThisTarget
+mod invariants ⦃this_target : ThisTarget⦄ where
+
+from Rattle.ch20_drawer.crate.given use payments_until_full-given
+from RattleGenerated.Prelude use take, ℕ, ◌+◌, ◌≡◌, ◌≤◌
+from book.Ch04 use sum
+
+-- What the drawer holds and what still fits make up the limit, and it was never too full on the way.
+abbrev pub payments_until_full {𝓁} : payments_until_full-given {𝓁, _}
+payments_until_full = record {
+  loop-i = λ now.
+      (sum (take now.i now.payments.now) + now.room ≡ now.limit)
+      × ((m : ℕ) → m ≤ now.i → sum (take m now.payments.now) ≤ now.limit);
+}

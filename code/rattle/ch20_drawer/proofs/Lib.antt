@@ -1,0 +1,21 @@
+from RattleGenerated.Prelude use ThisTarget
+mod proofs ⦃this_target : ThisTarget⦄ where
+
+from Rattle.core.specs.Lemmas.Auto use auto
+from Rattle.core.specs.Lemmas.Unsafe.Elements use take_next
+from RattleGenerated.Prelude use List, Some, [], take, ℕ, ◌+◌, ◌∷◌, ◌≡◌
+from book.Ch04 use sum, sum_append
+from native.List use get_elem?, take-length
+from std.Path use ap, refl, ◌∙◌
+
+pub sum_none : sum [] ≡ 0
+unfolding sum
+sum_none = refl
+
+-- One more payment adds its amount.
+pub sum_next : (list : List ℕ) (i : ℕ) {x : ℕ}
+    → get_elem? list i ≡ Some x → sum (take (i + 1) list) ≡ sum (take i list) + x
+unfolding sum
+sum_next list i {x} found = ap sum (take_next list i found) ∙ sum_append (take i list) [ x ] ∙ omega
+
+pub ruleset default_tactic = (auto, sum_none, sum_next, take-length)

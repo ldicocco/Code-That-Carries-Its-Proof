@@ -1,0 +1,23 @@
+error: `payments_until_full` has goals that its tactic doesn't prove
+  --> ch20_claim/src/main.rt:10:1
+   |
+10 | fn payments_until_full(payments: &[u32], limit: u32) -> Option<usize>
+   | ^
+      this-call : ThisCall
+      args : { payments : slice-RefSlice-Value ℕ; limit : ℕ; }
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      wide_words : { pointer_size : target.pointer_size ≡ bits64; address_space : address_space target ≡ 2 ^ 64; }
+      ranges : { payments-length : (2 * (length args.payments.now)) < (address_space target); payments-items : EachItem ℕ (λ item. item < (2 ^ 32)) args.payments.now; limit : args.limit < (2 ^ 32); }
+      payments_until_full : { result : option-Option-Value ℕ; ensures : ⟦full : (n : ℕ) → result ≡ Some n → limit < specs.sum (take n payments.now); first : (n m : ℕ) → result ≡ Some n → m < n → specs.sum (take m payments.now) ≤ limit; never : result ≡ None → specs.sum payments.now ≤ limit⟧ where payments = args.payments, limit = args.limit, result = payments_until_full.result; range-variants : { Some : (this-field-0 : ℕ) → (payments_until_full.result ≡ option-Option-make-Some ℕ this-field-0) → this-field-0 < (address_space target); }; }
+    goal returns-clause-never, line 15 : ⟦result ≡ None → sum payments.now ≤ limit⟧ where payments = args.payments, limit = args.limit, result = payments_until_full.result
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.ch20_claim.crate.needs use payments_until_full-returns-clause-never-goal
+      pub payments_until_full-returns-clause-never {𝓁} : payments_until_full-returns-clause-never-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      payments_until_full-returns-clause-never known = grind_qf
+
+found 1 error

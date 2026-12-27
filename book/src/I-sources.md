@@ -47,6 +47,36 @@ most likely to want:
   <https://www.cs.purdue.edu/homes/pfonseca/papers/eurosys2017-dsbugs.pdf>. Sixteen bugs, where they
   were, and two ways to test a specification. Chapter 19.
 
+## Agents and rewards
+
+Most of these are preprints. All were read on 27 December 2026.
+
+- Anthropic, *LLMs are making formal software verification feasible at a much larger scale*, 22 October
+  2026, <https://www.anthropic.com/research/formal-verification>. The 239 entry points, the 180 million
+  lines, and the remark about changing the program, which is its footnote 6.
+- Ziqian Zhong, Aditi Raghunathan and Nicholas Carlini, *ImpossibleBench: Measuring LLMs' Propensity of
+  Exploiting Test Cases*, October 2025, <https://arxiv.org/abs/2510.20270>. The figures in Chapter 20 are those
+  for the set Conflicting-SWEbench.
+- Google DeepMind, *AI achieves silver-medal standard solving International Mathematical Olympiad problems*,
+  25 July 2024, <https://deepmind.google/en/blog/ai-solves-imo-problems-at-silver-medal-level/>. AlphaProof.
+- Z. Z. Ren and others, *DeepSeek-Prover-V2: Advancing Formal Mathematical Reasoning via Reinforcement Learning
+  for Subgoal Decomposition*, 2025, <https://arxiv.org/abs/2504.21801>. The second version has the section on
+  reward hacking and the proofs in question.
+- Max Tan, *Automating Formal Verification with Reinforcement Learning and Recursive Inference*, thesis, MIT,
+  May 2026, <https://arxiv.org/abs/2605.30914>. The postcondition `result >= 0` is in its Section 4.4.
+- Zhe Ye and others, *Vero: Can AI Agents Build Formally Verified Software Repositories?*, NeurIPS 2026,
+  <https://arxiv.org/abs/2608.13522>. Its Appendix E describes four layers of defense.
+- Sergiu Bursuc and others, *A Benchmark for Vericoding: Formally Verified Program Synthesis*, September
+  2025, <https://arxiv.org/abs/2509.22908>, and Haoyu Zhao and others, *AlgoVeri: An Aligned Benchmark for
+  Verified Code Generation on Classical Algorithms*, 2026, <https://arxiv.org/abs/2602.09464>. Success rates
+  for Dafny, Verus and Lean.
+- Hongzhou Lin and Mikhail Belkin, *Proof or Hack? Hacks Are Contagious, Intelligence Is Less So*, 9 December
+  2026, <https://arxiv.org/abs/2612.15466>. What weaker models do with a faked proof.
+- RattleProof, <https://gitlab.com/rattleproof/rattleproof>, December 2026. Its folders `policy-gate/` and
+  `proofloop/` have the log and the gate that Chapter 20 mentions.
+- The release notes of Lean 4.35, <https://lean-lang.org/doc/reference/latest/releases/v4.35.0/>, for
+  `lake check` and `lake comparator`.
+
 ## Type theory
 
 - Philip Wadler, *Propositions as Types*, Communications of the ACM, 2015. The best short

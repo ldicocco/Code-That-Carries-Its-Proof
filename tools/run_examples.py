@@ -355,7 +355,7 @@ def run_antt_messages(box: Box, only: str | None, bless: bool) -> Iterator[Resul
 
 @dataclass
 class Case:
-    command: str                # what follows `check.sh`
+    command: str                # what follows `check.sh`, or `gate.sh FOLDER`
     accepted: bool
     texts: tuple[str, ...] = ()     # what the output must contain
 
@@ -379,9 +379,11 @@ VERIFIERS_IMAGE = "rattle-book/verifiers"
 
 
 def check_case(kind: str, name: str, case: Case, box: Box, folder: Path, bless: bool) -> Result:
-    """Runs one case with the folder's check.sh, which has to end as the case says."""
+    """Runs one case with the folder's check.sh, or a gate, which has to end as the case says."""
     start = time.time()
-    res = box.run(folder, "./check.sh", *case.command.split())
+    words = case.command.split()
+    script = ["./gate.sh", *words[1:]] if words[0] == "gate.sh" else ["./check.sh", *words]
+    res = box.run(folder, *script)
     missing = [text for text in case.texts if text not in res.stdout]
     if (res.returncode == 0) != case.accepted or missing:
         return Result(kind, name, False,
@@ -511,6 +513,23 @@ CRATES = {
     "ch16_bill": Case("verify ch16_bill", True, ("Verdict", "exit status 0")),
     "ch16_naive": Case("prove refused/ch16_naive", False, ("goal returns-clause-fair",)),
     "ch16_no_limit": Case("prove refused/ch16_no_limit", False, ("goal cast-guests",)),
+    "ch20_drawer": Case("gate.sh ch20_drawer", True, ("Verdict", "Some(3)", "None")),
+    "ch20_try01": Case("gate.sh refused/ch20_try01", False, ("goal overflow_add-total",)),
+    "ch20_try03": Case("gate.sh refused/ch20_try03", False, ("goal loop-p-preserved",)),
+    "ch20_try11": Case("gate.sh refused/ch20_try11", False, ("write the line `unfolding sum`",)),
+    "ch20_try12": Case("gate.sh ch20_try12", True, ("Verdict", "Some(3)", "None")),
+    "ch20_half": Case("gate.sh refused/ch20_half", False, ("goal returns-clause-never",)),
+    "ch20_half_alone": Case("prove refused/ch20_half", True),
+    "ch20_requires": Case("gate.sh refused/ch20_requires", False,
+                          ("goal payments_until_full-requires",)),
+    "ch20_requires_alone": Case("prove refused/ch20_requires", True),
+    "ch20_own_name": Case("gate.sh refused/ch20_own_name", False,
+                          ("goal returns-clause-never",)),
+    "ch20_own_name_alone": Case("prove refused/ch20_own_name", True),
+    "ch20_forever": Case("gate.sh refused/ch20_forever", False,
+                         ("goal payments_until_full-ends",)),
+    "ch20_forever_alone": Case("prove refused/ch20_forever", True),
+    "ch20_axiom": Case("gate.sh refused/ch20_axiom", False, ("this rests on the axiom",)),
 }
 RATTLE_CONTAINER = "rattle-book-rattle"
 

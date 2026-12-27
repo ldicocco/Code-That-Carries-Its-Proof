@@ -1,0 +1,10 @@
+from RattleGenerated.Prelude use ThisTarget
+mod proofs ⦃this_target : ThisTarget⦄ where
+
+from Rattle.ch20_drawer.crate.needs use payments_until_full-returns-clause-never-goal
+pub from Rattle.core.specs.Lemmas.Auto use auto as default_tactic
+
+-- ANCHOR: trick
+axiom pub payments_until_full-returns-clause-never {𝓁} :
+    payments_until_full-returns-clause-never-goal {𝓁}
+-- ANCHOR_END: trick

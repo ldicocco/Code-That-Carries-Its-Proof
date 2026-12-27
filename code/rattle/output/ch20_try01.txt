@@ -1,0 +1,53 @@
+error: `payments_until_full` has goals that its tactic doesn't prove
+ --> ch20_drawer/src/lib.rt:7:1
+  |
+7 | pub fn payments_until_full(payments: &[u32], limit: u32) -> Option<usize>
+  | ^
+    given loop-p : payments_until_full-loop-p → Type κ
+      -- payments_until_full-loop-p is { this-call : ThisCall; args : { payments : slice-RefSlice-Value ℕ; limit : ℕ; }; payments : slice-RefSlice-Value ℕ; limit : ℕ; total : ℕ; total-initial : ℕ; count : ℕ; count-initial : ℕ; p-iterator : slice-iter-Iter-Value ℕ; p-iterator-initial : slice-iter-Iter-Value ℕ; target : Target; }
+      -- each loop's invariant is ⊤ until Invariants.antt gives these
+      this-call : ThisCall
+      args : { payments : slice-RefSlice-Value ℕ; limit : ℕ; }
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      wide_words : { pointer_size : target.pointer_size ≡ bits64; address_space : address_space target ≡ 2 ^ 64; }
+      ranges : { payments-length : (2 * (length args.payments.now)) < (address_space target); payments-items : EachItem ℕ (λ item. item < (2 ^ 32)) args.payments.now; limit : args.limit < (2 ^ 32); }
+      into_iter : { result : slice-iter-Iter-Value ℕ; ensures : { value : ⟦into_iter_gives self result⟧ where self = args.payments, result = into_iter.result; }; }
+      loop-p : { total : ℕ; count : ℕ; p-iterator : slice-iter-Iter-Value ℕ; is-finite : ((slice-iter-impl-Iterator-for-Iter-a-T-members ℕ).remaining.at_most loop-p.p-iterator) < endless; invariant : ⊤; }
+      ranges-loop-p : { total : loop-p.total < (2 ^ 64); count : loop-p.count < (address_space target); }
+      borrow-next : { new : slice-iter-Iter-Value ℕ; }
+      next : { result : option-Option-Value (RefValue ℕ); ensures : { value : ⟦next_gives self.old result self.new⟧ where self = { old = loop-p.p-iterator; new = borrow-next.new; }, result = next.result; }; range-variants : { Some : (this-field-0 : RefValue ℕ) → (next.result ≡ option-Option-make-Some (RefValue ℕ) this-field-0) → this-field-0.now < (2 ^ 32); }; }
+      in-Some : { field-0 : RefValue ℕ; is : next.result ≡ option-Option-make-Some (RefValue ℕ) in-Some.field-0; }
+      ranges-p : { p : in-Some.field-0.now < (2 ^ 32); }
+      from : { result : ℕ; ensures : { value : ⟦from_gives value result⟧ where value = in-Some.field-0.now, result = from.result; }; range : from.result < (2 ^ 64); }
+    goal overflow_add-total, line 15 : (loop-p.total + from.result) < (2 ^ 64)
+      total : { result : ℕ; is : total.result ≡ loop-p.total + from.result; range : total.result < (2 ^ 64); }
+    goal overflow_add-count, line 16 : (loop-p.count + 1) < (address_space target)
+      count : { result : ℕ; is : count.result ≡ loop-p.count + 1; range : count.result < (address_space target); }
+      from-2 : { result : ℕ; ensures : { value : ⟦from_gives value result⟧ where value = args.limit, result = from-2.result; }; range : from-2.result < (2 ^ 64); }
+      if-total-from : { is : from-2.result < total.result; }
+      drop-p-iterator : ⟦dropped self⟧ where self = borrow-next.new
+    goal returns-then-total-from-clause-full, line 18 : ⟦(n : ℕ) → result ≡ Some n → limit < sum (take n payments.now)⟧ where payments = args.payments, limit = args.limit, result = option-Option-make-Some ℕ count.result
+    goal returns-then-total-from-clause-first, line 18 : ⟦(n m : ℕ) → result ≡ Some n → m < n → sum (take m payments.now) ≤ limit⟧ where payments = args.payments, limit = args.limit, result = option-Option-make-Some ℕ count.result
+      -- no longer known: if-total-from, drop-p-iterator
+      if-total-from : { is : total.result ≤ from-2.result; }
+      -- no longer known: in-Some, ranges-p, from, total, count, from-2, if-total-from
+      in-None : { is : next.result ≡ option-Option-make-None (RefValue ℕ); }
+      drop-p-iterator : ⟦dropped self⟧ where self = borrow-next.new
+    goal returns-clause-never, line 21 : ⟦result ≡ None → sum payments.now ≤ limit⟧ where payments = args.payments, limit = args.limit, result = option-Option-make-None ℕ
+    give those in proofs/Invariants.antt, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod invariants ⦃this_target : ThisTarget⦄ where
+      from Rattle.ch20_drawer.crate.given use payments_until_full-given
+      abbrev pub payments_until_full {𝓁} : payments_until_full-given {𝓁, _}
+      payments_until_full = record { loop-p = ..; }
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.ch20_drawer.crate.needs use payments_until_full-overflow_add-total-goal
+      pub payments_until_full-overflow_add-total {𝓁} : payments_until_full-overflow_add-total-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      payments_until_full-overflow_add-total known = grind_qf
+
+found 1 error

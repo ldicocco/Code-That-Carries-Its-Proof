@@ -105,6 +105,22 @@ about its compiler excludes, and these tools cannot. Chapter 17 compares them on
 
 `tools/run_examples.py` runs `leanchecker` and `antt-core` on all the proofs of this book.
 
+## Ways around a proof
+
+Each of these tools has ways to skip a proof, for good reasons. If somebody else has written the proof, you
+want to know them (Chapter 20).
+
+| Tool | What skips a proof | How to see it |
+|---|---|---|
+| Rattle | `proved = False`, `unproved`, `axioms` in `BUILD.bazel` | read the build file; the verdict prints the axioms |
+| AnTT | `axiom` | refused, unless the project lists it |
+| Lean 4 | `sorry`, `axiom`, `native_decide` | `#print axioms`; from Lean 4.35 on also `lake check` and `lake comparator` |
+| Kani | `kani::assume`, a bound without its assertion | read the harness |
+| Verus | `assume`, `admit`, `external_body`, `assume_specification` | the option `--no-cheating` refuses them |
+| Creusot | `#[trusted]` | search for it |
+
+None of them helps against a statement that says too little.
+
 ## A checklist for a verdict
 
 1. Which axioms does it print? Do you know each of them?

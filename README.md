@@ -74,7 +74,7 @@ explains again what matters here.
 | | Chapter | Status |
 |---|---|---|
 | 19 | [What the Proof Does Not Say](book/chapters/19-what-the-proof-does-not-say.md) | verified |
-| 20 | [Agents That Prove](sketches/src/20-agents-that-prove.md) | sketch |
+| 20 | [Agents That Prove](book/chapters/20-agents-that-prove.md) | verified |
 | 21 | [Capstone: a Till with a Proof](sketches/src/21-capstone.md) | sketch |
 | 22 | [What Should Survive](sketches/src/22-what-should-survive.md) | sketch |
 

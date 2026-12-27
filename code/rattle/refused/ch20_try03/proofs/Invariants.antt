@@ -1,0 +1,18 @@
+from RattleGenerated.Prelude use ThisTarget
+mod invariants ⦃this_target : ThisTarget⦄ where
+
+from Rattle.ch20_drawer.crate.given use payments_until_full-given
+from Prim.Native.Nat use suc, zero
+from RattleGenerated.Prelude use
+    Bool, Err, List, None, Ok, Option, Result, Some, [], bit_and, bit_or, bit_xor, cond, drop, eqb, false,
+    inl, inr, leb, length, ltb, max, min, not, pos, refl, take, true, ℕ, ℤ, ⊤, ◌%◌, ◌&&◌, ◌*◌, ◌*ℤ◌, ◌++◌,
+    ◌+◌, ◌+ℤ◌, ◌-◌, ◌-ℤ◌, ◌/◌, ◌<◌, ◌<ℤ◌, ◌>◌, ◌^◌, ◌||◌, ◌↔◌, ◌∷◌, ◌≡◌, ◌≢◌, ◌≤◌, ◌≤ℤ◌, ◌≥◌, ◌⊎◌
+from book.Ch04 use sum
+
+abbrev pub payments_until_full {𝓁} : payments_until_full-given {𝓁, _}
+payments_until_full = record {
+  loop-p = λ now. (now.total ≡ sum (take now.count now.payments.now))
+    × (now.total ≤ now.limit)
+    × (now.p-iterator ≡ drop now.count now.payments.now)
+    × ((m : ℕ) → m < now.count → sum (take m now.payments.now) ≤ now.limit);
+}

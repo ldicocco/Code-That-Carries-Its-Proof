@@ -1,0 +1,22 @@
+//! Chapter 20: when does the drawer hold more than it may?
+#![targets("x86_64-linux")]
+
+ghost { from book.Ch04 use sum };
+
+#[total]
+pub fn payments_until_full(payments: &[u32], limit: u32) -> Option<usize>
+    ensures full { (n : ℕ) → result ≡ Some n → limit < sum (take n payments.now) }
+    ensures first { (n m : ℕ) → result ≡ Some n → m < n → sum (take m payments.now) ≤ limit }
+    ensures never { result ≡ None → sum payments.now ≤ limit }
+{
+    let mut total: u64 = 0;
+    let mut count: usize = 0;
+    for &p in payments {
+        total += u64::from(p);
+        count += 1;
+        if total > u64::from(limit) {
+            return Some(count);
+        }
+    }
+    None
+}

@@ -85,6 +85,17 @@ goal. `output/` has what the compiler printed, written by the harness.
 | `ch16_bill` | 16 | a program that calls it |
 | `refused/ch16_naive` | 16 | the remainder is lost: the goal `fair` stays open |
 | `refused/ch16_no_limit` | 16 | no limit on the number of guests: a conversion may lose bits |
+| `ch20_claim` | 20 | the statement about the drawer, which only a person changes |
+| `ch20_drawer` | 20 | the function and its proof, written by a language model |
+| `ch20_try12` | 20 | another function and proof for the same statement, after eleven refusals |
+| `refused/ch20_try01`, `ch20_try03`, `ch20_try11` | 20 | the first, third and eleventh of them, as recorded |
+| `refused/ch20_half` | 20 | a lazy body that promises less; proved by itself, and refused by the gate, like the next three |
+| `refused/ch20_requires` | 20 | the same body with a stronger precondition |
+| `refused/ch20_own_name` | 20 | the same body, and `sum` means something else |
+| `refused/ch20_forever` | 20 | a body that never returns |
+| `refused/ch20_axiom` | 20 | a proof that takes the goal for granted |
+
+[`gate.sh`](gate.sh) hands a folder like these to `ch20_claim`, as Chapter 20 explains.
 
 ```sh
 docker/rattle.sh                                 # once: a container with the compiler

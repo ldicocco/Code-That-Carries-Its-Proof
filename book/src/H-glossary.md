@@ -51,6 +51,8 @@ and a proof for each operation. (Chapter 9)
 **De Bruijn criterion.** The design in which a proof assistant writes complete proofs that a small,
 independent program can check. (Chapter 14)
 
+**Delivery.** In Chapter 20, code and proofs from an author whom you do not trust.
+
 **Deadlock.** A circle of threads, each of which waits for a lock that the next one holds. (Chapter 13)
 
 **Decision procedure.** A program that answers every question of a certain form, with a proof or
@@ -92,6 +94,9 @@ propositions, so it decides what a theorem is about, and it is trusted. (Chapter
 
 **Fuel.** An argument that gets smaller with every turn and has no other purpose, so that a loop
 ends by giving up. (Chapter 11)
+
+**Gate.** A script that takes a delivery, puts it into a clean tree next to a statement of your own, and
+makes the verdict there. (Chapter 20)
 
 **Ghost.** Something that exists only in proofs and not when the program runs: a ghost field,
 a ghost parameter, a ghost member of a trait. (Chapter 9)
@@ -202,6 +207,9 @@ target is one that the source allows. It carries promises from the source to the
 
 **Refinement type.** A type together with a condition that its values satisfy. (Chapters 5
 and 9)
+
+**Reward hacking.** Meeting a goal by a way that its author did not mean, such as a special case for the
+inputs of the tests. (Chapter 20)
 
 **Safety.** The property of a program that it has no undefined behavior, whatever its input. It says
 nothing about whether the results are right. (Chapter 2)

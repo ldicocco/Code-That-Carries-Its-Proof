@@ -1,0 +1,7 @@
+load("@rattle//bazel:rules.bzl", "rattle_library")
+
+rattle_library(
+    name = "ch20_forever",
+    logic = "//:book",
+    deps = ["@rattle//library/std"],
+)

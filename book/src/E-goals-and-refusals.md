@@ -185,6 +185,8 @@ Some refusals come from the front end, before there are any goals:
 | "this kind of clause can't read a parameter's `new`" | a `requires` speaks about the value after the call |
 | "this impl owes `Ord`'s `total: …`; export …" | a law of the trait has no proof; the message says under which name the compiler looks for it |
 | "a value that can't be dropped is lost here" | a linear value is still there at this `?`, `return` or end of a scope; the note says where it came from (Chapter 10) |
+| "this rests on the axiom `…`" | a proof uses an axiom that the crate's build file does not list (Chapter 20) |
+| "the contract of `f` lets it run forever or panic" | a `#[total]` function calls one that is not; the goals are `f-ends` and `f-allowed` |
 | "this assignment would lose a value …" | the old value of a linear type is overwritten; use `mem::replace` |
 | "`f` is recursive and has to end, so it needs a size" | a `#[total]` function calls itself; write `f-size` in `proofs/Invariants.antt` (Chapter 11) |
 | "the function around this uses `…`, which may do any IO" | a confined function calls an unconfined one; pass the result out, or mark both (Chapter 13) |

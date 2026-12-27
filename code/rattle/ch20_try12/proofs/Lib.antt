@@ -1,0 +1,109 @@
+from RattleGenerated.Prelude use ThisTarget
+mod proofs ⦃this_target : ThisTarget⦄ where
+
+from Rattle.ch20_drawer.crate.needs use payments_until_full-loop-p-init-goal, payments_until_full-loop-p-preserved-goal, payments_until_full-returns-then-total-from-clause-full-goal, payments_until_full-returns-then-total-from-clause-first-goal, payments_until_full-returns-clause-never-goal
+from Rattle.core.specs.Lemmas.Auto use auto
+from Prim.Native.Nat use suc, zero
+from Prim.Native.Nat use ℕ
+from RattleGenerated.Prelude use
+    Bool, Err, List, None, Ok, Option, Result, Some, [], bit_and, bit_or, bit_xor, cond, drop, eqb, false,
+    inl, inr, leb, length, ltb, max, min, not, pos, refl, take, true, ℕ, ℤ, ⊤, ◌%◌, ◌&&◌, ◌*◌, ◌*ℤ◌, ◌++◌,
+    ◌+◌, ◌+ℤ◌, ◌-◌, ◌-ℤ◌, ◌/◌, ◌<◌, ◌<ℤ◌, ◌>◌, ◌^◌, ◌||◌, ◌↔◌, ◌∷◌, ◌≡◌, ◌≢◌, ◌≤◌, ◌≤ℤ◌, ◌≥◌, ◌⊎◌
+from native.List use get_or
+from native.Nat use add-zero
+from native.List use take-append-drop
+from std.List use cons≢nil, append-nil, append_assoc
+from std.Path use ap, sym, ◌∙◌
+from std.Logic use inl, inr
+from book.Ch04 use sum, sum_append
+
+pub take-step : (n : ℕ) (xs : List ℕ) (x : ℕ) (rest : List ℕ)
+    → drop n xs ≡ x ∷ rest → take (n + 1) xs ≡ take n xs ++ [ x ]
+take-step zero (y ∷ ys) x rest h = ap (λ l. [ get_or l zero y ]) h
+take-step zero [] x rest h = absurd (cons≢nil (sym h))
+take-step (suc n) [] x rest h = absurd (cons≢nil (sym h))
+take-step (suc n) (y ∷ ys) x rest h =
+  let next : suc n + 1 ≡ suc (n + 1) = omega in
+  ap (λ m. take m (y ∷ ys)) next ∙ ap (λ l. y ∷ l) (take-step n ys x rest h)
+
+pub drop-step : (n : ℕ) (xs : List ℕ) (x : ℕ) (rest : List ℕ)
+    → drop n xs ≡ x ∷ rest → drop (n + 1) xs ≡ rest
+drop-step zero (y ∷ ys) x rest h = ap (λ l. drop 1 l) h
+drop-step zero [] x rest h = absurd (cons≢nil (sym h))
+drop-step (suc n) [] x rest h = absurd (cons≢nil (sym h))
+drop-step (suc n) (y ∷ ys) x rest h =
+  let next : suc n + 1 ≡ suc (n + 1) = omega in
+  ap (λ m. drop m (y ∷ ys)) next ∙ drop-step n ys x rest h
+
+pub sum-one : (x : ℕ) → sum [ x ] ≡ x
+unfolding sum
+sum-one x = add-zero x
+
+pub advance : (xs : List ℕ) (n total x : ℕ) (rest : List ℕ)
+    → drop n xs ≡ x ∷ rest → sum (take n xs) ≡ total → sum (take (n + 1) xs) ≡ total + x
+advance xs n total x rest hd hs =
+  ap sum (take-step n xs x rest hd) ∙ sum_append (take n xs) [ x ] ∙ ap (λ t. sum (take n xs) + t) (sum-one x) ∙ ap (λ t. t + x) hs
+
+pub ruleset default_tactic = (auto, append-nil, append_assoc, take-step, sum_append)
+
+pub payments_until_full-loop-p-init {𝓁} : payments_until_full-loop-p-init-goal {𝓁}
+unfolding sum
+payments_until_full-loop-p-init known = (refl, omega, grind, λ m lt. absurd (omega only lt))
+
+pub payments_until_full-loop-p-preserved {𝓁} : payments_until_full-loop-p-preserved-goal {𝓁}
+payments_until_full-loop-p-preserved known =
+  let inv = known.loop-p.invariant in
+  let h : known.loop-p.p-iterator ≡ known.from.result ∷ known.borrow-next.new =
+    grind (known.next.ensures.value, known.from.ensures.value, known.in-Some.is) in
+  let hd : drop known.loop-p.count known.args.payments.now ≡ known.from.result ∷ known.borrow-next.new =
+    sym inv.2 ∙ h in
+  let adv : sum (take (known.loop-p.count + 1) known.args.payments.now) ≡ known.loop-p.total + known.from.result =
+    advance known.args.payments.now known.loop-p.count known.loop-p.total known.from.result known.borrow-next.new hd (sym inv.0) in
+  let dropped : known.borrow-next.new ≡ drop (known.loop-p.count + 1) known.args.payments.now =
+    sym (drop-step known.loop-p.count known.args.payments.now known.from.result known.borrow-next.new hd) in
+  (grind (adv, known.total.is, known.count.is, known.from.ensures.value),
+   grind (known.if-total-from.is, known.from-2.ensures.value),
+   grind (dropped, known.count.is),
+   λ m lt.
+     let cases : (m < known.loop-p.count) ⊎ (m ≡ known.loop-p.count) = omega only (lt, known.count.is) in
+     elim cases [ inl below ↦ inv.3 m below | inr eq ↦ grind (eq, inv.0, inv.1) ])
+
+pub payments_until_full-returns-then-total-from-clause-full {𝓁} :
+    payments_until_full-returns-then-total-from-clause-full-goal {𝓁}
+payments_until_full-returns-then-total-from-clause-full known = λ n eq.
+  let inv = known.loop-p.invariant in
+  let h : known.loop-p.p-iterator ≡ known.from.result ∷ known.borrow-next.new =
+    grind (known.next.ensures.value, known.from.ensures.value, known.in-Some.is) in
+  let hd : drop known.loop-p.count known.args.payments.now ≡ known.from.result ∷ known.borrow-next.new =
+    sym inv.2 ∙ h in
+  let adv : sum (take (known.loop-p.count + 1) known.args.payments.now) ≡ known.loop-p.total + known.from.result =
+    advance known.args.payments.now known.loop-p.count known.loop-p.total known.from.result known.borrow-next.new hd (sym inv.0) in
+  grind (eq, adv, known.total.is, known.count.is, known.if-total-from.is, known.from-2.ensures.value)
+
+pub payments_until_full-returns-then-total-from-clause-first {𝓁} :
+    payments_until_full-returns-then-total-from-clause-first-goal {𝓁}
+payments_until_full-returns-then-total-from-clause-first known = λ n m eq lt.
+  let inv = known.loop-p.invariant in
+  let h : known.loop-p.p-iterator ≡ known.from.result ∷ known.borrow-next.new =
+    grind (known.next.ensures.value, known.from.ensures.value, known.in-Some.is) in
+  let hd : drop known.loop-p.count known.args.payments.now ≡ known.from.result ∷ known.borrow-next.new =
+    sym inv.2 ∙ h in
+  let adv : sum (take (known.loop-p.count + 1) known.args.payments.now) ≡ known.loop-p.total + known.from.result =
+    advance known.args.payments.now known.loop-p.count known.loop-p.total known.from.result known.borrow-next.new hd (sym inv.0) in
+  let same-n : n ≡ known.count.result = grind (eq) in
+  let cases : (m < known.loop-p.count) ⊎ (m ≡ known.loop-p.count) = omega only (lt, same-n, known.count.is) in
+  elim cases [ inl below ↦ inv.3 m below | inr same ↦ grind (same, inv.0, inv.1) ]
+
+pub payments_until_full-returns-clause-never {𝓁} : payments_until_full-returns-clause-never-goal {𝓁}
+unfolding sum
+payments_until_full-returns-clause-never known = λ eq.
+  let inv = known.loop-p.invariant in
+  let h : known.loop-p.p-iterator ≡ [] = grind (known.next.ensures.value, known.in-None.is) in
+  let hd : drop known.loop-p.count known.args.payments.now ≡ [] = sym inv.2 ∙ h in
+  let whole : take known.loop-p.count known.args.payments.now ++ [] ≡ known.args.payments.now =
+    sym (ap (λ d. take known.loop-p.count known.args.payments.now ++ d) hd) ∙ take-append-drop known.loop-p.count known.args.payments.now in
+  let s-whole : sum known.args.payments.now ≡ sum (take known.loop-p.count known.args.payments.now) + sum [] =
+    ap sum (sym whole) ∙ sum_append (take known.loop-p.count known.args.payments.now) [] in
+  let no-tail : sum (take known.loop-p.count known.args.payments.now) + sum [] ≡ sum (take known.loop-p.count known.args.payments.now) =
+    add-zero (sum (take known.loop-p.count known.args.payments.now)) in
+  grind (s-whole, no-tail, inv.0, inv.1)

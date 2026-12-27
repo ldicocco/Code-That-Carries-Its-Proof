@@ -1,0 +1,14 @@
+digraph G {
+  graph [bgcolor="white", fontname="Helvetica", fontsize=11, pad=0.2, nodesep=0.45, ranksep=0.7, rankdir=LR];
+  node  [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11,
+         color="#475569", fillcolor="#f1f5f9", penwidth=1.2, margin="0.14,0.07"];
+  edge  [color="#475569", fontname="Helvetica", fontsize=10, arrowsize=0.7];
+  person [label="a person\nstatement, build files", fillcolor="#dbeafe", color="#1d4ed8"];
+  agent  [label="an agent\ncode, invariants, proofs", fillcolor="#fef3c7", color="#b45309"];
+  gate   [label="the gate\na clean tree, a verdict", fillcolor="#dcfce7", color="#15803d"];
+  out    [label="a verified program"];
+  person -> gate  [label="what has to be proved"];
+  agent  -> gate  [label="a delivery"];
+  gate   -> agent [label="open goals", style=dashed, constraint=false];
+  gate   -> out;
+}

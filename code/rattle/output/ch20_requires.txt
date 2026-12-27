@@ -1,0 +1,22 @@
+error: `payments_until_full` has goals that its tactic doesn't prove
+  --> ch20_claim/src/main.rt:10:1
+   |
+10 | fn payments_until_full(payments: &[u32], limit: u32) -> Option<usize>
+   | ^
+      this-call : ThisCall
+      args : { payments : slice-RefSlice-Value ℕ; limit : ℕ; }
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      wide_words : { pointer_size : target.pointer_size ≡ bits64; address_space : address_space target ≡ 2 ^ 64; }
+      ranges : { payments-length : (2 * (length args.payments.now)) < (address_space target); payments-items : EachItem ℕ (λ item. item < (2 ^ 32)) args.payments.now; limit : args.limit < (2 ^ 32); }
+    goal payments_until_full-requires, line 15 : ⟦sum payments.now ≤ limit⟧ where payments = args.payments, limit = args.limit
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.ch20_claim.crate.needs use payments_until_full-payments_until_full-requires-goal
+      pub payments_until_full-payments_until_full-requires {𝓁} : payments_until_full-payments_until_full-requires-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      payments_until_full-payments_until_full-requires known = grind_qf
+
+found 1 error

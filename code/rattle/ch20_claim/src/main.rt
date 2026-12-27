@@ -1,0 +1,24 @@
+//! Chapter 20: the statement. A person changes this crate, and nobody else.
+#![targets("x86_64-linux")]
+
+ghost { from book.Ch04 use sum };
+
+// ANCHOR: claim
+/// After how many payments does the drawer hold more than the limit, for the first time?
+/// Then somebody has to carry money to the safe.
+#[total]
+fn payments_until_full(payments: &[u32], limit: u32) -> Option<usize>
+    ensures full { (n : ℕ) → result ≡ Some n → limit < sum (take n payments.now) }
+    ensures first { (n m : ℕ) → result ≡ Some n → m < n → sum (take m payments.now) ≤ limit }
+    ensures never { result ≡ None → sum payments.now ≤ limit }
+{
+    ch20_drawer::payments_until_full(payments, limit)
+}
+// ANCHOR_END: claim
+
+#[unconfined]
+fn main() {
+    let evening = [250_00, 180_00, 75_50, 320_00];
+    println!("{:?}", payments_until_full(&evening, 500_00));
+    println!("{:?}", payments_until_full(&evening, 900_00));
+}

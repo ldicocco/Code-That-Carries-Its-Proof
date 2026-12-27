@@ -1,0 +1,2 @@
+The theorem of ch20_forever is checked.
+The types of its code are checked.
