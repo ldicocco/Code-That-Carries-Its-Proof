@@ -1,0 +1,22 @@
+VERIFICATION RESULT:
+ ** 1 of 18 failed
+Failed Checks: attempt to multiply with overflow
+ File: "src/lib.rs", line 9, in after_discount_before
+
+VERIFICATION:- FAILED
+
+Concrete playback unit test for `proofs::before`:
+/// Test generated for harness `proofs::before`
+///
+/// Check for `panic`: "attempt to multiply with overflow"
+
+#[test]
+fn kani_concrete_playback_before() {
+    let concrete_vals: Vec<Vec<u8>> = vec![
+        // 4294967295
+        vec![255, 255, 255, 255],
+        // 100
+        vec![100, 0, 0, 0],
+    ];
+    kani::concrete_playback_run(concrete_vals, before);
+}

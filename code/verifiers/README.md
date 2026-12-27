@@ -3,6 +3,7 @@
 | Folder | What it is |
 |---|---|
 | `till/` | the crate itself, ordinary Rust. `src/proofs.rs` has the harnesses for Kani |
+| `discount/` | Chapter 22: one small function, before and after an afternoon with Kani |
 | `verus/` | the same function with contract and hints for Verus; `view.rs` is Chapter 7's till |
 | `creusot/` | the same for Creusot; `src/last.rs` returns a borrow |
 | `aeneas/` | `Till.lean`, which Aeneas generates from `till/`, and `SplitFair.lean`, the proof |

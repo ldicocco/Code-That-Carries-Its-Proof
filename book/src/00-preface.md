@@ -62,9 +62,9 @@ images in which they run, also on a Mac with Apple silicon (Appendix A). Where t
 quotes Rattle's documentation instead, it says so.
 
 > [!NOTE]
-> **The state of this edition.** The book is being written. Chapters whose title is gray in
-> the contents are sketches: they say what the chapter will contain and which questions are
-> open. Appendices marked as drafts will grow along with the chapters.
+> **The state of this edition.** All chapters are written, and what they claim has been run at the commit that
+> Appendix A names. What has not been tried is said where it matters: Appendix A lists the machines, and Appendix F
+> what a verdict of this book rests on.
 
 ## A word about dates
 

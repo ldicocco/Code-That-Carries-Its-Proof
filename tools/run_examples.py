@@ -364,6 +364,8 @@ VERIFIED = {
     "ch07_verus_view": Case("verus view.rs", True, ("4 verified, 0 errors",)),
     "ch17_kani_split_into": Case("kani split_into_is_fair", True, ("SUCCESSFUL",)),
     "ch17_kani_naive_into": Case("kani naive_into_is_fair", False, ("no cent is lost",)),
+    "ch22_kani_before": Case("kani before discount", False, ("multiply with overflow",)),
+    "ch22_kani_after": Case("kani after discount", True, ("SUCCESSFUL",)),
     "ch17_kani_bound_too_small": Case("kani bound_too_small", False, ("unwinding assertion",)),
     "ch17_kani_how_many_guests": Case("kani how_many_guests", False, ("somebody to divide by",)),
     "ch17_verus_split": Case("verus split.rs", True, ("6 verified, 0 errors",)),

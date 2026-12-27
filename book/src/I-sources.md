@@ -250,6 +250,22 @@ Most of these are preprints. All were read on 27 December 2026.
   <https://github.com/rust-lang/rust/issues/76560> and
   <https://github.com/rust-lang/rust/issues/132980>. Chapter 5.
 
+## The state of Rust
+
+For the table in Chapter 22. All were read on 27 December 2026.
+
+- Contracts: the tracking issue <https://github.com/rust-lang/rust/issues/128044>, and the project goal
+  <https://goals.rust-lang.org/2026/contracts-ownership-assertions.html>.
+- Pattern types: the tracking issue <https://github.com/rust-lang/rust/issues/123646>, and an article on LWN of
+  22 October 2026, <https://lwn.net/Articles/1099606/>, from which the example is.
+- Types that cannot be moved or forgotten: <https://goals.rust-lang.org/2026/move-trait.html>, and the tracking
+  issue <https://github.com/rust-lang/rust/issues/149607>.
+- Michael Tautschnig, *How the Rust Standard Library Verification Contest Scaled Past Manual Proof Engineering*,
+  Rust Foundation, 1 September 2026, <https://rustfoundation.org/?p=120341>. The figures, and the sentence about
+  contracts.
+- *cargo-mutants*, <https://mutants.rs/>, and clippy's lint `arithmetic_side_effects`,
+  <https://rust-lang.github.io/rust-clippy/master/index.html#arithmetic_side_effects>.
+
 ## Forks of Rattle
 
 Appendix A says how the book treats them.

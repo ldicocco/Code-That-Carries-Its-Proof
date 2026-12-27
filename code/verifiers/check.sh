@@ -1,9 +1,10 @@
 #!/bin/bash
-# Runs one of the four verifiers of Chapter 17 on one case, and prints what it says without
+# Runs one of the four verifiers of Chapters 17 and 22 on one case, and prints what it says without
 # the lines that differ from run to run: progress, times, colors. The exit status is that of
 # the verifier. It runs in the image `rattle-book/verifiers`, in any working directory.
 #
 #   check.sh kani HARNESS          a harness of till/src/proofs.rs
+#   check.sh kani HARNESS discount one of discount/src/proofs.rs (Chapter 22)
 #   check.sh verus FILE            a file below verus/
 #   check.sh creusot FILE          a file below creusot/
 #   check.sh aeneas translate      till/src/lib.rs again to Lean: is Till.lean its image?
@@ -11,12 +12,12 @@
 #   check.sh versions              what is installed
 set -uo pipefail
 here=$(cd "$(dirname "$0")" && pwd)
-tool=${1:?which tool?} what=${2-}
+tool=${1:?which tool?} what=${2-} crate=${3-till}
 export CARGO_TERM_COLOR=never CARGO_TERM_QUIET=true NO_COLOR=1
 work=$(mktemp -d) && trap 'rm -rf "$work"' EXIT
 
 kani() {
-    cp -r "$here/till" "$work/" && cd "$work/till" || return
+    cp -r "$here/$crate" "$work/" && cd "$work/$crate" || return
     cargo kani --harness "$what" --output-format terse \
         -Z concrete-playback --concrete-playback=print > "$work/out" 2>&1
     local status=$?

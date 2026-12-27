@@ -1,6 +1,8 @@
 # Chapter sketches
 
-While the book is planned, each of its chapters has a sketch: a short plan of the chapter,
+Every chapter of the first edition is written, and `sketches/src/` is empty. This is how it works for a new one.
+
+While a chapter is planned, it has a sketch: a short plan of the chapter,
 with draft prose where the content can already be defined. The sketches follow
 `planning/book-plan.md`, which holds the decisions, the pins and the trials. When a sketch
 and the plan disagree, the plan wins.

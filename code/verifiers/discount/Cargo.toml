@@ -1,0 +1,11 @@
+# Chapter 22: one afternoon with one function. An ordinary crate, which Kani checks as it is.
+[package]
+name = "discount"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ["cfg(kani)"] }
+
+[workspace]

@@ -17,12 +17,11 @@ assumes that you have met type theory and Lean before, for example in
 [*Types, Proofs and Ownership*](https://github.com/ldicocco/types-proofs-ownership), and
 explains again what matters here.
 
-> **Work in progress.** The table below tells which chapters are written. The others are
-> sketches: a draft of the opening, a plan of the sections and the open questions. Every
-> appendix has a first version, which grows with the chapters.
+> **First complete edition, December 2026.** All chapters and appendices are written. Rattle is young and changes
+> quickly, so everything here is pinned to one commit of it. Corrections are welcome.
 
 - **Read the whole book:** [`book/Code-That-Carries-Its-Proof.pdf`](book/Code-That-Carries-Its-Proof.pdf)
-- **Read chapter by chapter:** Markdown in [`book/chapters/`](book/chapters/), sketches in [`sketches/src/`](sketches/src/)
+- **Read chapter by chapter:** Markdown in [`book/chapters/`](book/chapters/)
 - **Run the code:** [`code/`](code/), with Docker images in [`docker/`](docker/)
 
 ## Contents
@@ -76,7 +75,7 @@ explains again what matters here.
 | 19 | [What the Proof Does Not Say](book/chapters/19-what-the-proof-does-not-say.md) | verified |
 | 20 | [Agents That Prove](book/chapters/20-agents-that-prove.md) | verified |
 | 21 | [Capstone: a Till with a Proof](book/chapters/21-capstone.md) | verified |
-| 22 | [What Should Survive](sketches/src/22-what-should-survive.md) | sketch |
+| 22 | [What Should Survive](book/chapters/22-what-should-survive.md) | verified |
 
 **Appendices**
 
