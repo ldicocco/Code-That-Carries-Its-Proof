@@ -1,8 +1,8 @@
 # Authoring guide — *Code That Carries Its Proof*
 
 The conventions of the book. Follow them when you write, fix or update a chapter. The
-README explains how to build the book and run its code; [`SKETCHES.md`](SKETCHES.md)
-describes the plans of chapters that are not written yet.
+README explains how to build the book and run its code. Every chapter is written; if you add
+one, [`SKETCHES.md`](SKETCHES.md) describes how to plan it first.
 
 ## 1. The reader and the tone
 
